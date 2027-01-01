@@ -1,0 +1,12 @@
+$ playwright test workbench.spec.ts --grep "standalone contacts remain|workbench desktop" "--reporter=list" "--output=/workspace/shalimar-crm/docs/crm/workbench/evidence/browser-targeted-results/release"
+
+Running 2 tests using 1 worker
+
+(node:4243) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4243) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 workbench.spec.ts:434:1 › workbench desktop and mobile controls fit the viewport and produce review artifacts (18.0s)
+  ✓  2 workbench.spec.ts:711:1 › standalone contacts remain searchable and exportable by their displayed Independent company (3.1s)
+
+  2 passed (24.0s)

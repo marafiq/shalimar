@@ -1,0 +1,6 @@
+9f75619bff8c9e18d569aee73d3128717165714e8ca175b92c4dab5f763d6c02  samples/Shalimar.Crm/Client/views/report-model.ts
+6cc51bc0c8683f42c682e40d74277d861a4d1335d154f6b9b9ee54195327dba9  samples/Shalimar.Crm/tests/report-model.test.ts
+65347e4d1b63ec30c4ece881b53236df22989f5acf0e1a1345d9f630b2344dd4  samples/Shalimar.Crm/Client/views/Reports.tsx
+0afaf667a029fa31a1e6bcc296ddafe3558f7ccc15912a1a9e025e0a423d3b62  samples/Shalimar.Crm/Client/views/report-ui.tsx
+b9a4d7189065bffef6b51341cb6a9cff41a703bcfd96c5ae561fc7c5f75822bd  samples/Shalimar.Crm/package.json
+0d5092c4b75511a99400132711bd0ddf67e019d14f8696148accfd5074654e9f  samples/Shalimar.Crm/bun.lock

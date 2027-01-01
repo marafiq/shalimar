@@ -1,0 +1,51 @@
+$ playwright test workbench.spec.ts --grep "standalone contacts remain" "--reporter=list" "--output=/workspace/shalimar-crm/docs/crm/workbench/evidence/browser-targeted-results/independent-red"
+
+Running 1 test using 1 worker
+
+(node:3794) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3794) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 workbench.spec.ts:710:1 › standalone contacts remain searchable and exportable by their displayed Independent company (15.6s)
+
+
+  1) workbench.spec.ts:710:1 › standalone contacts remain searchable and exportable by their displayed Independent company 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByRole('row').filter({ has: getByRole('button', { name: 'Rowan Vale', exact: true }) })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 10000ms[22m
+    [2m  - waiting for getByRole('row').filter({ has: getByRole('button', { name: 'Rowan Vale', exact: true }) })[22m
+
+
+      387 |   await expect(row).toContainText('Independent')
+      388 |   await page.getByLabel('Search contacts', { exact: true }).fill('Independent')
+    > 389 |   await expect(row).toBeVisible()
+          |                     ^
+      390 |   const exported = csvObjects((await downloadCsv(page, 'Export contacts')).rows)
+      391 |   expect(exported).toContainEqual(expect.objectContaining({ Name: 'Rowan Vale', Email: 'rowan.vale@example.test', Company: 'Independent' }))
+      392 | })
+        at /workspace/shalimar-crm/samples/Shalimar.Crm/tests/workbench.spec.ts:389:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../docs/crm/workbench/evidence/browser-targeted-results/independent-red/workbench-standalone-conta-c9522-splayed-Independent-company/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../docs/crm/workbench/evidence/browser-targeted-results/independent-red/workbench-standalone-conta-c9522-splayed-Independent-company/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../docs/crm/workbench/evidence/browser-targeted-results/independent-red/workbench-standalone-conta-c9522-splayed-Independent-company/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../docs/crm/workbench/evidence/browser-targeted-results/independent-red/workbench-standalone-conta-c9522-splayed-Independent-company/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    workbench.spec.ts:710:1 › standalone contacts remain searchable and exportable by their displayed Independent company 
+error: script "test" exited with code 1

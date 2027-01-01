@@ -1,0 +1,68 @@
+bun test v1.5.0 (9749a871a)
+
+samples/Shalimar.Crm/tests/report-model.test.ts:
+(pass) calendar windows > quarter containing 2024-02-29 includes both endpoints [6.00ms]
+(pass) calendar windows > quarter containing 2024-06-30 includes both endpoints [3.74ms]
+(pass) calendar windows > quarter containing 2024-07-01 includes both endpoints [0.52ms]
+(pass) calendar windows > quarter containing 2024-12-31 includes both endpoints [0.66ms]
+(pass) calendar windows > annual buckets include leap day and year endpoints, excluding adjacent years [0.82ms]
+53 |         expect(report.trend[2]?.count).toBe(0)
+54 |     })
+55 |     test('all dates sorts sparse months across years', () => {
+56 |         const report = buildReport(snapshot([deal('later', { closeDate: '2025-01-31' }), deal('middle', { closeDate: '2024-01-01' }), deal('earlier', { closeDate: '2023-12-31' }), deal('same-month', { closeDate: '2024-01-31' })]), 'all', null)
+57 |         expect(report.trend.map(row => [row.key, row.count])).toEqual([['2023-12', 1], ['2024-01', 2], ['2025-01', 1]])
+58 |         expect(report.trend.map(row => row.label)).toEqual(['Dec 23', 'Jan 24', 'Jan 25'])
+                                                        ^
+error: expect(received).toEqual(expected)
+
+  [
+-   "Dec 23",
+-   "Jan 24",
+-   "Jan 25",
++   "Dec ’23",
++   "Jan ’24",
++   "Jan ’25",
+  ]
+
+- Expected  - 3
++ Received  + 3
+
+      at <anonymous> (/workspace/shalimar-crm/samples/Shalimar.Crm/tests/report-model.test.ts:58:52)
+(fail) calendar windows > all dates sorts sparse months across years [3.05ms]
+57 |         expect(report.trend.map(row => [row.key, row.count])).toEqual([['2023-12', 1], ['2024-01', 2], ['2025-01', 1]])
+58 |         expect(report.trend.map(row => row.label)).toEqual(['Dec 23', 'Jan 24', 'Jan 25'])
+59 |     })
+60 |     test('DateOnly years below 100 are not remapped to the twentieth century', () => {
+61 |         const report = buildReport(snapshot([deal('ancient', { closeDate: '0099-02-28' })], '0099-02-01'), 'quarter', null)
+62 |         expect([report.start, report.end]).toEqual(['0099-01-01', '0099-03-31'])
+                                                ^
+error: expect(received).toEqual(expected)
+
+  [
+-   "0099-01-01",
+-   "0099-03-31",
++   "1999-01-01",
++   "1999-03-31",
+  ]
+
+- Expected  - 2
++ Received  + 2
+
+      at <anonymous> (/workspace/shalimar-crm/samples/Shalimar.Crm/tests/report-model.test.ts:62:44)
+(fail) calendar windows > DateOnly years below 100 are not remapped to the twentieth century [1.76ms]
+(pass) financial definitions and shared filter scope > wins use closed-deal denominator; probabilities apply only to open value [2.92ms]
+(pass) financial definitions and shared filter scope > owner null scopes every aggregate [0.79ms]
+(pass) financial definitions and shared filter scope > owner 00000000-0000-0000-0000-000000000001 scopes every aggregate [2.48ms]
+(pass) financial definitions and shared filter scope > owner 00000000-0000-0000-0000-000000000002 scopes every aggregate [5.07ms]
+(pass) financial definitions and shared filter scope > server metadata defines won semantics, not English stage names [1.45ms]
+(pass) financial definitions and shared filter scope > risk lists use strict thresholds and exclude closed or other-owner deals [0.26ms]
+(pass) financial definitions and shared filter scope > does not mutate input records, arrays, or metadata [1.23ms]
+(pass) empty and zero denominators > empty quarter has null rates, zero values and complete month buckets [0.93ms]
+(pass) empty and zero denominators > open-only data has no win rate despite having deals [0.38ms]
+(pass) empty and zero denominators > zero-dollar win is a real win; loss-only data has a zero rate [0.19ms]
+(pass) empty and zero denominators > owner with no deals has empty scoped results and null rate [0.16ms]
+
+ 16 pass
+ 2 fail
+ 86 expect() calls
+Ran 18 tests across 1 file. [241.00ms]

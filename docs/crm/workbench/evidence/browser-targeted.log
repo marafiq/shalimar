@@ -1,0 +1,19 @@
+$ playwright test settings-storage.spec.ts workbench.spec.ts keyboard-mobile.spec.ts visuals-search.spec.ts --grep "saved .*falls back safely|report tabs expose|reports recompute|workbench desktop|workspace pages fit|production visual review artifacts" "--reporter=list" "--output=/workspace/shalimar-crm/docs/crm/workbench/evidence/browser-targeted-results"
+
+Running 9 tests using 1 worker
+
+(node:3370) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3370) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 keyboard-mobile.spec.ts:28:3 › workspace pages fit a 320px mobile viewport (9.4s)
+  ✓  2 keyboard-mobile.spec.ts:28:3 › workspace pages fit a 390px mobile viewport (7.3s)
+  ✓  3 settings-storage.spec.ts:94:3 › saved malformed JSON falls back safely to seed (5.5s)
+  ✓  4 settings-storage.spec.ts:94:3 › saved unknown contact enum falls back safely to seed (5.6s)
+  ✓  5 settings-storage.spec.ts:94:3 › saved broken relationship falls back safely to seed (3.9s)
+  ✓  6 visuals-search.spec.ts:33:1 › production visual review artifacts (11.4s)
+  ✓  7 workbench.spec.ts:434:1 › workbench desktop and mobile controls fit the viewport and produce review artifacts (21.5s)
+  ✓  8 workbench.spec.ts:532:1 › report tabs expose exact seeded period and owner totals through accessible tables and CSV (6.4s)
+  ✓  9 workbench.spec.ts:657:1 › reports recompute after a real stage edit and distinguish no closed deals from zero win rate (7.9s)
+
+  9 passed (1.4m)

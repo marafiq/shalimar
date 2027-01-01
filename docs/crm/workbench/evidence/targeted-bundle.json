@@ -1,0 +1,26 @@
+{
+  "sourceHead": "b70442365f91eed6c0bdcba0d9830f9736357455",
+  "sourceNote": "Published final source includes uncommitted report-ui legend text contrast change; calendar fix committed in this HEAD. Parent owns build.",
+  "assets": [
+    {
+      "file": "assets/main-QgDS8tkC.js",
+      "sha256": "c7668782bc12712eaacbf3f17b9aa3c37db01eedb5ffdd8d1dc7e854274ca1e1"
+    },
+    {
+      "file": "assets/Contacts-zD7qh4mA.js",
+      "sha256": "dc9793faa698a35ffca23c838cec97d23172357dbc91900e869bf6dab957d9c1"
+    },
+    {
+      "file": "assets/Pipeline-LOVt-bdO.js",
+      "sha256": "6960aa71f17c6b33bc7bb73e42ae7cf0b0d5bc02d5f53ef175fa3dc639f11d0c"
+    },
+    {
+      "file": "assets/Reports-Cx-fWIbw.js",
+      "sha256": "67c47c48b3e7a3b575a29bfaf48d0a8ef141a0b241e701f7facf733ac5a74274"
+    },
+    {
+      "file": "assets/main-C1y8asir.css",
+      "sha256": "6ea60f72337bafab84a93e9101a901072c36c25cc24d51e006577a5ea3c1c290"
+    }
+  ]
+}
