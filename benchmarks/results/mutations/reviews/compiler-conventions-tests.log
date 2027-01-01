@@ -1,0 +1,56 @@
+  Shalimar.MSBuildTasks -> /workspace/scratch/judge-mutations/src/Shalimar.MSBuildTasks/bin/Debug/netstandard2.0/Shalimar.MSBuildTasks.dll
+  Shalimar.Runtime -> /workspace/scratch/judge-mutations/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.SourceGenerator -> /workspace/scratch/judge-mutations/src/Shalimar.SourceGenerator/bin/Debug/netstandard2.0/Shalimar.SourceGenerator.dll
+  Shalimar.SourceGenerator.Tests -> /workspace/scratch/judge-mutations/tests/Shalimar.SourceGenerator.Tests/bin/Debug/net10.0/Shalimar.SourceGenerator.Tests.dll
+Test run for /workspace/scratch/judge-mutations/tests/Shalimar.SourceGenerator.Tests/bin/Debug/net10.0/Shalimar.SourceGenerator.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.0.0+e341b939fe (64-bit .NET 10.0.1)
+[xUnit.net 00:00:00.12]   Discovering: Shalimar.SourceGenerator.Tests
+[xUnit.net 00:00:00.27]   Discovered:  Shalimar.SourceGenerator.Tests
+[xUnit.net 00:00:00.40]   Starting:    Shalimar.SourceGenerator.Tests
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.MutationBuilderResultsCannotEscapeConventionValidation(statement: "var alias=(Microsoft.AspNetCore.Builder.RouteHandl"···) [6 s]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationConventionTests.ParenthesesCannotHideForbiddenEndpointMetadata(pattern: "({0}.AddEndpointFilter((context,next)=>next(contex"···) [6 s]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationConventionEscapeTests.CastOrArgumentEscapeIsRejected(pattern: "((RouteHandlerBuilder){0}).WithMetadata(new Micros"···) [6 s]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.MutationBuilderResultsCannotEscapeConventionValidation(statement: "Consume(REGISTRATION); void Consume(Microsoft.AspN"···) [275 ms]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationConventionEscapeTests.CastOrArgumentEscapeIsRejected(pattern: "var alias=(RouteHandlerBuilder){0}; alias.WithMeta"···) [324 ms]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationConventionTests.ParenthesesCannotHideForbiddenEndpointMetadata(pattern: "var alias=({0}.AddEndpointFilter((context,next)=>n"···) [405 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.MutationBuilderResultsCannotEscapeConventionValidation(statement: "Microsoft.AspNetCore.Builder.RouteHandlerBuilder B"···) [188 ms]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationConventionEscapeTests.CastOrArgumentEscapeIsRejected(pattern: "Wrapper.Decorate({0});") [335 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.MutationBuilderResultsCannotEscapeConventionValidation(statement: "Microsoft.AspNetCore.Builder.RouteHandlerBuilder a"···) [245 ms]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationConventionTests.ParenthesesCannotHideForbiddenEndpointMetadata(pattern: "({0}).WithMetadata(new Microsoft.AspNetCore.Routin"···) [385 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.MutationBuilderResultsCannotEscapeConventionValidation(statement: "var alias=(REGISTRATION.AddEndpointFilter((context"···) [508 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.MutationBuilderResultsCannotEscapeConventionValidation(statement: "(REGISTRATION).WithMetadata(new Microsoft.AspNetCo"···) [167 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.MutationBuilderResultsCannotEscapeConventionValidation(statement: "(REGISTRATION.AddEndpointFilter((context,next)=>ne"···) [172 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.DetachedGroupFilterResultsCannotEscapeAsUncheckedAliases [742 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.NamespaceAndTypeLookalikesCannotImpersonateFrameworkConventions(convention: ".AddEndpointFilter(42)", ns: "Microsoft.AspNetCore.Http", type: "EndpointFilterExtensions", method: "AddEndpointFilter") [971 ms]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationConventionEscapeTests.VoidExpressionBodyAndUnusedLocalRemainSupported [2 s]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.NamespaceAndTypeLookalikesCannotImpersonateFrameworkConventions(convention: ".AddEndpointFilterFactory(42)", ns: "Microsoft.AspNetCore.Http", type: "EndpointFilterExtensions", method: "AddEndpointFilterFactory") [167 ms]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationConventionTests.RealFiltersSupportedOnEndpointAndNestedGroups(suffix: ".AddEndpointFilterFactory((context,next)=>next).Ca"···) [2 s]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationConventionEscapeTests.CastGroupFilterAliasIsRejected [263 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.NamespaceAndTypeLookalikesCannotImpersonateFrameworkConventions(convention: ".CacheOutput(42)", ns: "Microsoft.Extensions.DependencyInjection", type: "OutputCacheConventionBuilderExtensions", method: "CacheOutput") [257 ms]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationConventionTests.RealFiltersSupportedOnEndpointAndNestedGroups(suffix: ".AddEndpointFilter<Filter>()") [399 ms]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationConventionTests.DetachedGroupChainsCannotHideMetadataOrAliases(action: "var alias=group.CacheOutput().AddEndpointFilter<Fi"···) [325 ms]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationConventionTests.DetachedGroupChainsCannotHideMetadataOrAliases(action: "group.CacheOutput().WithMetadata(new Microsoft.Asp"···) [525 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.RealFrameworkGroupConventionsWorkInlineAndThroughRetainedGroups(convention: ".CacheOutput()") [2 s]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.RealFrameworkGroupConventionsWorkInlineAndThroughRetainedGroups(convention: ".AddEndpointFilter((context,next)=>next(context))") [1 s]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.RealFrameworkGroupConventionsWorkInlineAndThroughRetainedGroups(convention: ".AddEndpointFilter((context,next)=>next(context))."···) [940 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.RealFrameworkGroupConventionsWorkInlineAndThroughRetainedGroups(convention: ".AddEndpointFilterFactory((context,next)=>next)") [2 s]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.MutationGroupCacheDoesNotExpandTheExistingPageConventionProfile [267 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.RealFrameworkEndpointConventionsPreserveTypedMutationContracts(convention: ".AddEndpointFilter((context,next)=>next(context))") [283 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.RealFrameworkEndpointConventionsPreserveTypedMutationContracts(convention: ".CacheOutput()") [348 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.RealFrameworkEndpointConventionsPreserveTypedMutationContracts(convention: ".AddEndpointFilter((context,next)=>next(context))."···) [348 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.RealFrameworkEndpointConventionsPreserveTypedMutationContracts(convention: ".AddEndpointFilterFactory((context,next)=>next)") [399 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.ParenthesizedSupportedChainsAndDiscardedVoidBodiesRemainValid [1 s]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.DetachedGroupFiltersCannotHideArbitraryMetadata [68 ms]
+[xUnit.net 00:00:20.93]   Finished:    Shalimar.SourceGenerator.Tests
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.GroupConventionResultsCannotEscapeThroughWrappers(statement: "(group.AddEndpointFilter((context,next)=>next(cont"···) [50 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.GroupConventionResultsCannotEscapeThroughWrappers(statement: "var alias=(Microsoft.AspNetCore.Routing.RouteGroup"···) [98 ms]
+  Passed Shalimar.SourceGenerator.Tests.MutationConventionTests.GroupConventionResultsCannotEscapeThroughWrappers(statement: "var alias=(group.AddEndpointFilter((context,next)="···) [63 ms]
+
+Test Run Successful.
+Total tests: 37
+     Passed: 37
+ Total time: 23.4976 Seconds

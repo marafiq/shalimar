@@ -1,0 +1,578 @@
+[
+  {
+    "bytes": 1024,
+    "case": "mutation_pipeline",
+    "baseline": {
+      "medianUs": 475.147,
+      "minUs": 239.38300000000004,
+      "maxUs": 3141.653,
+      "medianAllocatedBytes": 30536.0,
+      "processMedianUs": [
+        603.726,
+        379.736,
+        373.48
+      ]
+    },
+    "optimized": {
+      "medianUs": 275.992,
+      "minUs": 173.621,
+      "maxUs": 3531.9260000000004,
+      "medianAllocatedBytes": 17880.0,
+      "processMedianUs": [
+        365.222,
+        264.749,
+        281.959
+      ]
+    },
+    "allocationReductionPercent": 41.44616190725701,
+    "pairedMedianTimeReductionPercent": [
+      39.50533851449167,
+      30.280774011418455,
+      24.50492663596444
+    ]
+  },
+  {
+    "bytes": 1024,
+    "case": "aspnet_fixed_json",
+    "baseline": {
+      "medianUs": 79.004,
+      "minUs": 32.586,
+      "maxUs": 308.654,
+      "medianAllocatedBytes": 10152.0,
+      "processMedianUs": [
+        127.483,
+        60.163000000000004,
+        58.64
+      ]
+    },
+    "optimized": {
+      "medianUs": 61.215,
+      "minUs": 31.406999999999996,
+      "maxUs": 266.26,
+      "medianAllocatedBytes": 10152.0,
+      "processMedianUs": [
+        91.78200000000001,
+        52.535999999999994,
+        67.988
+      ]
+    },
+    "allocationReductionPercent": 0.0,
+    "pairedMedianTimeReductionPercent": [
+      28.004518249492083,
+      12.677226867011305,
+      -15.941336971350605
+    ]
+  },
+  {
+    "bytes": 1024,
+    "case": "aspnet_fixed_json_with_antiforgery",
+    "baseline": {
+      "medianUs": 210.02300000000002,
+      "minUs": 113.655,
+      "maxUs": 3063.966,
+      "medianAllocatedBytes": 13648.0,
+      "processMedianUs": [
+        280.154,
+        178.325,
+        159.251
+      ]
+    },
+    "optimized": {
+      "medianUs": 163.305,
+      "minUs": 108.04899999999999,
+      "maxUs": 396.60400000000004,
+      "medianAllocatedBytes": 13648.0,
+      "processMedianUs": [
+        187.153,
+        140.682,
+        188.967
+      ]
+    },
+    "allocationReductionPercent": 0.0,
+    "pairedMedianTimeReductionPercent": [
+      33.196384845477844,
+      21.10921071078088,
+      -18.65985142950437
+    ]
+  },
+  {
+    "bytes": 1024,
+    "case": "schema_only_preparsed",
+    "baseline": {
+      "medianUs": 69.30199999999999,
+      "minUs": 27.971,
+      "maxUs": 281.68399999999997,
+      "medianAllocatedBytes": 14848.0,
+      "processMedianUs": [
+        76.342,
+        59.584,
+        65.59599999999999
+      ]
+    },
+    "optimized": {
+      "medianUs": 22.042999999999996,
+      "minUs": 14.649000000000001,
+      "maxUs": 60.961999999999996,
+      "medianAllocatedBytes": 2192.0,
+      "processMedianUs": [
+        25.725,
+        21.768999999999995,
+        20.447000000000003
+      ]
+    },
+    "allocationReductionPercent": 85.23706896551724,
+    "pairedMedianTimeReductionPercent": [
+      66.30295250320924,
+      63.465024167561765,
+      68.82889200561009
+    ]
+  },
+  {
+    "bytes": 1024,
+    "case": "deserialize_only",
+    "baseline": {
+      "medianUs": 42.881,
+      "minUs": 18.053,
+      "maxUs": 336.305,
+      "medianAllocatedBytes": 5784.0,
+      "processMedianUs": [
+        48.61600000000001,
+        47.04900000000001,
+        38.461
+      ]
+    },
+    "optimized": {
+      "medianUs": 29.249000000000002,
+      "minUs": 17.686,
+      "maxUs": 78.717,
+      "medianAllocatedBytes": 5784.0,
+      "processMedianUs": [
+        34.543,
+        26.146,
+        32.29
+      ]
+    },
+    "allocationReductionPercent": 0.0,
+    "pairedMedianTimeReductionPercent": [
+      28.947260161263788,
+      44.42814937618228,
+      16.044824627544784
+    ]
+  },
+  {
+    "bytes": 1024,
+    "case": "serialize_result_only",
+    "baseline": {
+      "medianUs": 3.26,
+      "minUs": 2.117,
+      "maxUs": 47.766999999999996,
+      "medianAllocatedBytes": 848.0,
+      "processMedianUs": [
+        3.452,
+        3.079,
+        3.158
+      ]
+    },
+    "optimized": {
+      "medianUs": 2.68,
+      "minUs": 1.749,
+      "maxUs": 66.15100000000001,
+      "medianAllocatedBytes": 848.0,
+      "processMedianUs": [
+        3.426,
+        2.68,
+        2.472
+      ]
+    },
+    "allocationReductionPercent": 0.0,
+    "pairedMedianTimeReductionPercent": [
+      0.7531865585167941,
+      12.958752841831767,
+      21.72260924635845
+    ]
+  },
+  {
+    "bytes": 32768,
+    "case": "mutation_pipeline",
+    "baseline": {
+      "medianUs": 1343.9089999999999,
+      "minUs": 714.985,
+      "maxUs": 4866.683,
+      "medianAllocatedBytes": 801162.88,
+      "processMedianUs": [
+        1132.474,
+        1541.0339999999999,
+        1207.011
+      ]
+    },
+    "optimized": {
+      "medianUs": 802.6030000000001,
+      "minUs": 476.01199999999994,
+      "maxUs": 4012.261,
+      "medianAllocatedBytes": 313437.44,
+      "processMedianUs": [
+        857.2360000000001,
+        781.502,
+        661.9320000000001
+      ]
+    },
+    "allocationReductionPercent": 60.877188918188516,
+    "pairedMedianTimeReductionPercent": [
+      24.30413413464678,
+      49.287166928179396,
+      45.159406169454954
+    ]
+  },
+  {
+    "bytes": 32768,
+    "case": "aspnet_fixed_json",
+    "baseline": {
+      "medianUs": 448.659,
+      "minUs": 264.88,
+      "maxUs": 3266.1,
+      "medianAllocatedBytes": 184770.08,
+      "processMedianUs": [
+        528.652,
+        433.35400000000004,
+        448.659
+      ]
+    },
+    "optimized": {
+      "medianUs": 544.02,
+      "minUs": 238.112,
+      "maxUs": 1774.2609999999997,
+      "medianAllocatedBytes": 184783.12,
+      "processMedianUs": [
+        604.795,
+        527.992,
+        487.255
+      ]
+    },
+    "allocationReductionPercent": -0.007057419686140598,
+    "pairedMedianTimeReductionPercent": [
+      -14.403236911995009,
+      -21.838496933223173,
+      -8.60252441163556
+    ]
+  },
+  {
+    "bytes": 32768,
+    "case": "aspnet_fixed_json_with_antiforgery",
+    "baseline": {
+      "medianUs": 579.532,
+      "minUs": 316.723,
+      "maxUs": 2425.385,
+      "medianAllocatedBytes": 188270.56,
+      "processMedianUs": [
+        628.5260000000001,
+        634.899,
+        511.135
+      ]
+    },
+    "optimized": {
+      "medianUs": 554.056,
+      "minUs": 261.689,
+      "maxUs": 1849.4890000000003,
+      "medianAllocatedBytes": 188270.56,
+      "processMedianUs": [
+        670.709,
+        518.62,
+        434.28600000000006
+      ]
+    },
+    "allocationReductionPercent": 0.0,
+    "pairedMedianTimeReductionPercent": [
+      -6.711416870582898,
+      18.314566568855827,
+      15.034971191563862
+    ]
+  },
+  {
+    "bytes": 32768,
+    "case": "schema_only_preparsed",
+    "baseline": {
+      "medianUs": 583.775,
+      "minUs": 368.444,
+      "maxUs": 2427.3,
+      "medianAllocatedBytes": 562984.0,
+      "processMedianUs": [
+        590.066,
+        665.181,
+        504.959
+      ]
+    },
+    "optimized": {
+      "medianUs": 145.018,
+      "minUs": 89.236,
+      "maxUs": 2347.92,
+      "medianAllocatedBytes": 75272.0,
+      "processMedianUs": [
+        146.85399999999998,
+        145.018,
+        137.65599999999998
+      ]
+    },
+    "allocationReductionPercent": 86.62981541216091,
+    "pairedMedianTimeReductionPercent": [
+      75.11227557595252,
+      78.19871583824553,
+      72.739172883343
+    ]
+  },
+  {
+    "bytes": 32768,
+    "case": "deserialize_only",
+    "baseline": {
+      "medianUs": 372.26199999999994,
+      "minUs": 210.75900000000001,
+      "maxUs": 1371.5469999999998,
+      "medianAllocatedBytes": 180136.0,
+      "processMedianUs": [
+        355.88199999999995,
+        552.389,
+        342.904
+      ]
+    },
+    "optimized": {
+      "medianUs": 376.04400000000004,
+      "minUs": 209.423,
+      "maxUs": 884.76,
+      "medianAllocatedBytes": 180136.0,
+      "processMedianUs": [
+        414.03799999999995,
+        400.97,
+        298.103
+      ]
+    },
+    "allocationReductionPercent": 0.0,
+    "pairedMedianTimeReductionPercent": [
+      -16.341371578219754,
+      27.411660985283916,
+      13.06517275972283
+    ]
+  },
+  {
+    "bytes": 32768,
+    "case": "serialize_result_only",
+    "baseline": {
+      "medianUs": 0.9460000000000001,
+      "minUs": 0.6920000000000001,
+      "maxUs": 12.851999999999999,
+      "medianAllocatedBytes": 848.0,
+      "processMedianUs": [
+        0.9460000000000001,
+        1.195,
+        0.9460000000000001
+      ]
+    },
+    "optimized": {
+      "medianUs": 1.026,
+      "minUs": 0.716,
+      "maxUs": 5.401,
+      "medianAllocatedBytes": 848.0,
+      "processMedianUs": [
+        1.026,
+        1.2920000000000003,
+        1.025
+      ]
+    },
+    "allocationReductionPercent": 0.0,
+    "pairedMedianTimeReductionPercent": [
+      -8.456659619450303,
+      -8.117154811715487,
+      -8.35095137420716
+    ]
+  },
+  {
+    "bytes": 262144,
+    "case": "mutation_pipeline",
+    "baseline": {
+      "medianUs": 9273.666,
+      "minUs": 7455.861999999999,
+      "maxUs": 13586.053999999998,
+      "medianAllocatedBytes": 6543927.28,
+      "processMedianUs": [
+        9742.595,
+        8812.303,
+        9205.835
+      ]
+    },
+    "optimized": {
+      "medianUs": 6061.446,
+      "minUs": 4841.964,
+      "maxUs": 7568.894,
+      "medianAllocatedBytes": 2554936.96,
+      "processMedianUs": [
+        5870.905,
+        6501.7970000000005,
+        5965.496000000001
+      ]
+    },
+    "allocationReductionPercent": 60.95713092948674,
+    "pairedMedianTimeReductionPercent": [
+      39.73982291165752,
+      26.219093919035686,
+      35.198751661310446
+    ]
+  },
+  {
+    "bytes": 262144,
+    "case": "aspnet_fixed_json",
+    "baseline": {
+      "medianUs": 2921.18,
+      "minUs": 2169.035,
+      "maxUs": 10851.423,
+      "medianAllocatedBytes": 1442354.4,
+      "processMedianUs": [
+        2820.364,
+        2921.18,
+        3147.712
+      ]
+    },
+    "optimized": {
+      "medianUs": 2709.146,
+      "minUs": 1956.1689999999999,
+      "maxUs": 3813.224,
+      "medianAllocatedBytes": 1442354.4,
+      "processMedianUs": [
+        2685.0609999999997,
+        2935.17,
+        2582.528
+      ]
+    },
+    "allocationReductionPercent": 0.0,
+    "pairedMedianTimeReductionPercent": [
+      4.797359489767993,
+      -0.4789160544711457,
+      17.95539109041743
+    ]
+  },
+  {
+    "bytes": 262144,
+    "case": "aspnet_fixed_json_with_antiforgery",
+    "baseline": {
+      "medianUs": 3027.281,
+      "minUs": 2475.954,
+      "maxUs": 6894.316,
+      "medianAllocatedBytes": 1445882.16,
+      "processMedianUs": [
+        3007.487,
+        3096.0539999999996,
+        3027.281
+      ]
+    },
+    "optimized": {
+      "medianUs": 2938.933,
+      "minUs": 2134.652,
+      "maxUs": 4731.4,
+      "medianAllocatedBytes": 1445882.16,
+      "processMedianUs": [
+        2966.1810000000005,
+        2964.045,
+        2795.663
+      ]
+    },
+    "allocationReductionPercent": 0.0,
+    "pairedMedianTimeReductionPercent": [
+      1.3734390206840308,
+      4.263782220852718,
+      7.651024136840945
+    ]
+  },
+  {
+    "bytes": 262144,
+    "case": "schema_only_preparsed",
+    "baseline": {
+      "medianUs": 3774.415,
+      "minUs": 3022.427,
+      "maxUs": 6630.025,
+      "medianAllocatedBytes": 4590435.04,
+      "processMedianUs": [
+        3774.415,
+        3680.2740000000003,
+        3850.217
+      ]
+    },
+    "optimized": {
+      "medianUs": 1018.8530000000001,
+      "minUs": 780.668,
+      "maxUs": 1403.8040000000003,
+      "medianAllocatedBytes": 601232.0,
+      "processMedianUs": [
+        998.6010000000001,
+        1042.285,
+        1031.375
+      ]
+    },
+    "allocationReductionPercent": 86.90250499656347,
+    "pairedMedianTimeReductionPercent": [
+      73.54289340202389,
+      71.6791467157065,
+      73.21254879919755
+    ]
+  },
+  {
+    "bytes": 262144,
+    "case": "deserialize_only",
+    "baseline": {
+      "medianUs": 2639.567,
+      "minUs": 2123.3019999999997,
+      "maxUs": 4566.5740000000005,
+      "medianAllocatedBytes": 1436120.0,
+      "processMedianUs": [
+        2568.977,
+        2698.7419999999997,
+        2772.68
+      ]
+    },
+    "optimized": {
+      "medianUs": 2495.285,
+      "minUs": 1773.684,
+      "maxUs": 4806.759,
+      "medianAllocatedBytes": 1436120.0,
+      "processMedianUs": [
+        2425.828,
+        2558.52,
+        2460.36
+      ]
+    },
+    "allocationReductionPercent": 0.0,
+    "pairedMedianTimeReductionPercent": [
+      5.572218046327382,
+      5.195828278509018,
+      11.264192045241417
+    ]
+  },
+  {
+    "bytes": 262144,
+    "case": "serialize_result_only",
+    "baseline": {
+      "medianUs": 0.86,
+      "minUs": 0.727,
+      "maxUs": 10.62,
+      "medianAllocatedBytes": 848.0,
+      "processMedianUs": [
+        1.046,
+        0.7839999999999999,
+        0.843
+      ]
+    },
+    "optimized": {
+      "medianUs": 0.773,
+      "minUs": 0.7120000000000001,
+      "maxUs": 12.503999999999998,
+      "medianAllocatedBytes": 848.0,
+      "processMedianUs": [
+        0.7969999999999999,
+        0.752,
+        0.772
+      ]
+    },
+    "allocationReductionPercent": 0.0,
+    "pairedMedianTimeReductionPercent": [
+      23.804971319311676,
+      4.081632653061218,
+      8.422301304863577
+    ]
+  }
+]

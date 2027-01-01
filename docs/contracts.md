@@ -5,6 +5,10 @@ C# URL helpers, TypeScript wire types, TypeScript URL helpers, route definitions
 and TanStack virtual routes. A route or type error suppresses the entire set.
 The build fails rather than substituting `/`, inventing a type name, or emitting `any`.
 
+The profile below describes component routes and response serialization.
+`MapMutation<Request,Success,Error>` joins the same atomic artifact set with separate
+[input contracts, generated runtime schemas, and mutation URL builders](mutations.md).
+
 ## Compilation model
 
 1. Resolve the actual Shalimar extension method symbol (unrelated methods named
@@ -53,7 +57,7 @@ The contract describes **response JSON** under Shalimar's default
 fields explicitly marked `JsonInclude`, default built-in converters, and supported
 per-member attributes. It does not describe the CLR's in-memory representation or
 promise that TypeScript can prove a runtime object obeys nullable annotations.
-Request deserialization requirements are a separate concern.
+Request deserialization uses the separate fixed [mutation input profile](mutations.md).
 
 Supported shapes include primitives, nullable value/reference types, nested and
 recursive classes/records/structs, inherited members, closed generics, one-dimensional

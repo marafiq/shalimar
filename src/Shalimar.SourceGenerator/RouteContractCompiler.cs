@@ -66,6 +66,7 @@ internal static partial class RouteContractCompiler
         private Dictionary<string, List<IdentifierNameSyntax>>? _uses;
         private readonly Dictionary<string, Dictionary<ISymbol, List<IdentifierNameSyntax>>> _boundUses = new(StringComparer.Ordinal);
         private readonly Dictionary<ISymbol, object> _groups = new(SymbolEqualityComparer.Default);
+        private readonly Dictionary<ISymbol, object> _mutationGroups = new(SymbolEqualityComparer.Default);
         private readonly Dictionary<ISymbol, object> _endpoints = new(SymbolEqualityComparer.Default);
         internal Resolver(SemanticModel model, CancellationToken token) { _model = model; _token = token; }
 
@@ -136,13 +137,35 @@ internal static partial class RouteContractCompiler
             throw new ContractException($"Cannot prove the route through '{method.ToDisplayString()}'. Keep component endpoint declarations directly traceable to MapGet.");
         }
 
-        private string Prefix(ExpressionSyntax expression)
+        internal void RejectMutationMetadata(ExpressionSyntax expression)
+        {
+            _token.ThrowIfCancellationRequested();
+            expression = Unwrap(expression);
+            if (expression is InvocationExpressionSyntax invocation && invocation.Expression is MemberAccessExpressionSyntax member)
+            {
+                var method = _model.GetSymbolInfo(invocation, _token).Symbol as IMethodSymbol;
+                if (method?.Name == "WithMetadata") throw new ContractException("Arbitrary WithMetadata can change mutation HTTP methods or binding policy; use supported named ASP.NET conventions.");
+                RejectMutationMetadata(member.Expression);
+            }
+            else if (expression is IdentifierNameSyntax identifier && _model.GetSymbolInfo(identifier, _token).Symbol is ILocalSymbol local &&
+                local.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax(_token) is VariableDeclaratorSyntax { Initializer: { } initializer })
+            {
+                // Prefix has already verified this local graph is non-cyclic and cannot escape.
+                if (_model.GetTypeInfo(identifier, _token).Type?.ToDisplayString() != "Microsoft.AspNetCore.Builder.WebApplication")
+                    RejectMutationMetadata(initializer.Value);
+            }
+        }
+
+        internal string Prefix(ExpressionSyntax expression) => Prefix(expression, mutation: false);
+        internal string MutationPrefix(ExpressionSyntax expression) => Prefix(expression, mutation: true);
+
+        private string Prefix(ExpressionSyntax expression, bool mutation)
         {
             _token.ThrowIfCancellationRequested();
             expression = Unwrap(expression);
             var type = _model.GetTypeInfo(expression, _token).Type;
             if (type?.ToDisplayString() == "Microsoft.AspNetCore.Builder.WebApplication") return "";
-            if (expression is IdentifierNameSyntax identifier) return ResolveLocal(identifier, Prefix, isGroup: true);
+            if (expression is IdentifierNameSyntax identifier) return ResolveLocal(identifier, receiver => Prefix(receiver, mutation), isGroup: true, mutationGroup: mutation);
             if (expression is InvocationExpressionSyntax invocation && invocation.Expression is MemberAccessExpressionSyntax member)
             {
                 var method = _model.GetSymbolInfo(invocation, _token).Symbol as IMethodSymbol;
@@ -152,19 +175,19 @@ internal static partial class RouteContractCompiler
                     var prefix = ConstantArgument(invocation, method, "prefix");
                     if (prefix.Length != 0 && !prefix.StartsWith("/", StringComparison.Ordinal))
                         throw new ContractException("Route group prefixes must be empty or start with '/'.");
-                    return Join(Prefix(member.Expression), prefix);
+                    return Join(Prefix(member.Expression, mutation), prefix);
                 }
-                if (method != null && IsAspNet(method) && (method.Name.StartsWith("With", StringComparison.Ordinal) || method.Name.StartsWith("Require", StringComparison.Ordinal) || method.Name == "AllowAnonymous"))
-                    return Prefix(member.Expression);
+                if (method != null && (IsAspNet(method) && (method.Name.StartsWith("With", StringComparison.Ordinal) || method.Name.StartsWith("Require", StringComparison.Ordinal) || method.Name == "AllowAnonymous") || mutation && IsAdditionalMutationConvention(method)))
+                    return Prefix(member.Expression, mutation);
             }
             throw new ContractException("The route group prefix cannot be resolved. Declare groups from WebApplication with constant MapGroup prefixes and non-reassigned local variables.");
         }
 
-        private T ResolveLocal<T>(IdentifierNameSyntax identifier, Func<ExpressionSyntax, T> resolve, bool isGroup)
+        private T ResolveLocal<T>(IdentifierNameSyntax identifier, Func<ExpressionSyntax, T> resolve, bool isGroup, bool mutationGroup = false)
         {
             _token.ThrowIfCancellationRequested();
             var symbol = _model.GetSymbolInfo(identifier, _token).Symbol;
-            var cache = isGroup ? _groups : _endpoints;
+            var cache = isGroup ? mutationGroup ? _mutationGroups : _groups : _endpoints;
             if (symbol != null && cache.TryGetValue(symbol, out var cached))
             {
                 if (cached is ContractException error) throw error;
@@ -186,7 +209,24 @@ internal static partial class RouteContractCompiler
                     if (use.Parent is MemberAccessExpressionSyntax access && access.Expression == use && access.Parent is InvocationExpressionSyntax call)
                     {
                         var called = _model.GetSymbolInfo(call, _token).Symbol as IMethodSymbol;
-                        if (isGroup && called != null && IsAspNet(called) && (called.Name == "MapGet" || called.Name == "MapGroup")) continue;
+                        if (isGroup && called != null && (IsAspNet(called) && (called.Name == "MapGet" || called.Name == "MapGroup") || called.Name == "MapMutation" && called.ContainingType.ToDisplayString() == "Shalimar.MutationExtensions")) continue;
+                        if (mutationGroup && called != null && IsAdditionalMutationConvention(called))
+                        {
+                            var conventionCall = call;
+                            while (true)
+                            {
+                                var convention = _model.GetSymbolInfo(conventionCall, _token).Symbol as IMethodSymbol;
+                                var mutationRegistration = convention?.Name == "MapMutation" && convention.ContainingType.ToDisplayString() == "Shalimar.MutationExtensions";
+                                if (convention == null || !IsMutationConvention(convention) && !mutationRegistration || convention.Name is "WithMetadata" or "WithOrder")
+                                    throw new ContractException("Detached mutation group filters and cache conventions cannot chain arbitrary metadata or unknown extensions.");
+                                var conventionResult = OutwardParentheses(conventionCall);
+                                if (conventionResult.Parent is not MemberAccessExpressionSyntax nextAccess || nextAccess.Expression != conventionResult || nextAccess.Parent is not InvocationExpressionSyntax nextCall) break;
+                                conventionCall = nextCall;
+                            }
+                            if (OutwardParentheses(conventionCall).Parent is not ExpressionStatementSyntax)
+                                throw new ContractException("Detached mutation group conventions must not return or alias the retained builder.");
+                            continue;
+                        }
                         if (!isGroup)
                         {
                             // Endpoint conventions are understood only when they are in the same chain as the marker.
@@ -207,7 +247,7 @@ internal static partial class RouteContractCompiler
             finally { _visiting.Remove(symbol); }
         }
 
-        private string ConstantArgument(InvocationExpressionSyntax invocation, IMethodSymbol method, string parameter)
+        internal string ConstantArgument(InvocationExpressionSyntax invocation, IMethodSymbol method, string parameter)
         {
             var parameterIndex = -1;
             for (var i = 0; i < method.Parameters.Length; i++) if (method.Parameters[i].Name == parameter) parameterIndex = i;
@@ -222,6 +262,18 @@ internal static partial class RouteContractCompiler
                 throw new ContractException($"The '{parameter}' argument must be a compile-time constant string. Runtime route values cannot produce a trustworthy client contract.");
             return text;
         }
+        internal static bool IsMutationConvention(IMethodSymbol method) => IsAspNetConvention(method) || IsAdditionalMutationConvention(method);
+
+        private static bool IsAdditionalMutationConvention(IMethodSymbol method) =>
+            method.ContainingAssembly.Name == "Microsoft.AspNetCore.Routing" &&
+            method.ContainingType.ToDisplayString() == "Microsoft.AspNetCore.Http.EndpointFilterExtensions" &&
+            method.Name is "AddEndpointFilter" or "AddEndpointFilterFactory" ||
+            method.ContainingAssembly.Name == "Microsoft.AspNetCore.OutputCaching" &&
+            method.ContainingType.ToDisplayString() == "Microsoft.Extensions.DependencyInjection.OutputCacheConventionBuilderExtensions" &&
+            method.Name == "CacheOutput";
+
+        internal static bool IsAspNetConvention(IMethodSymbol method) => IsAspNet(method) && (method.Name.StartsWith("With", StringComparison.Ordinal) || method.Name.StartsWith("Require", StringComparison.Ordinal) || method.Name is "AllowAnonymous" or "DisableRateLimiting");
+
         private static void RejectExplicitOrder(IMethodSymbol? method)
         {
             if (method != null && IsAspNet(method) && method.Name == "WithOrder")

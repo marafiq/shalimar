@@ -1,0 +1,43 @@
+  Shalimar.Runtime -> /workspace/shalimar-mutations/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.Runtime.Tests -> /workspace/shalimar-mutations/tests/Shalimar.Runtime.Tests/bin/Debug/net10.0/Shalimar.Runtime.Tests.dll
+Test run for /workspace/shalimar-mutations/tests/Shalimar.Runtime.Tests/bin/Debug/net10.0/Shalimar.Runtime.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.05] xUnit.net VSTest Adapter v3.0.0+e341b939fe (64-bit .NET 10.0.1)
+[xUnit.net 00:00:01.05]   Discovering: Shalimar.Runtime.Tests
+[xUnit.net 00:00:02.60]   Discovered:  Shalimar.Runtime.Tests
+[xUnit.net 00:00:02.95]   Starting:    Shalimar.Runtime.Tests
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[62]
+      User profile is available. Using '/home/agent/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:45035
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/shalimar-mutations/tests/Shalimar.Runtime.Tests/bin/Debug/net10.0/TestResults/pages/99d79b01441f4e83b66b8c7e85184855
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:45035/_shalimar/mutation-token - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /_shalimar/mutation-token'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /_shalimar/mutation-token'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:45035/_shalimar/mutation-token - 200 221 application/vnd.shalimar.mutation.v1+json 2846.6710ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:45035/write - application/vnd.shalimar.mutation.v1+json;+charset=utf-8 29
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /write => Invoke'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /write => Invoke'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:45035/write - 405 104 application/vnd.shalimar.mutation.v1+json 176.7965ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[xUnit.net 00:00:08.46]   Finished:    Shalimar.Runtime.Tests
+  Passed Shalimar.Runtime.Tests.MutationProtocolTests.ChangedEndpointMethodMetadataCannotTurnMutationIntoGet [5 s]
+
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 19.1034 Seconds

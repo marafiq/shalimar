@@ -62,6 +62,7 @@ public sealed class ShalimarGenerator : IIncrementalGenerator
         }
         var session = new RouteCompilationSession(compilation, token);
         var contracts = new List<ComponentContract>();
+        var mutations = new List<MutationContractModel>();
         var contexts = new ContextContractCompiler(session.GetSemanticModel, Report, token);
         foreach (var tree in compilation.SyntaxTrees)
         foreach (var node in tree.GetRoot(token).DescendantNodes())
@@ -71,6 +72,8 @@ public sealed class ShalimarGenerator : IIncrementalGenerator
             var invocation = (InvocationExpressionSyntax)node;
             if (session.TryCompile(invocation, Report, out var contract) && contract != null)
                 contracts.Add(contract);
+            if (session.TryCompileMutation(invocation, Report, out var mutation) && mutation != null)
+                mutations.Add(mutation);
             contexts.Observe(invocation);
         }
         contracts = contracts.OrderBy(c => c.Path, StringComparer.Ordinal)
@@ -99,6 +102,27 @@ public sealed class ShalimarGenerator : IIncrementalGenerator
         }
         propsMap.AppendLine("}");
         var contextAlias = contexts.EmitAlias(types);
+        mutations = mutations.OrderBy(m => m.Name, StringComparer.Ordinal).ToList();
+        var inputTypes = new TypeContractCompiler(Report, token, input: true);
+        var mutationNames = new HashSet<string>(StringComparer.Ordinal);
+        var mutationRoutes = new RouteConflictIndex();
+        var mutationMap = new StringBuilder("export interface MutationContracts {\n");
+        foreach (var mutation in mutations)
+        {
+            token.ThrowIfCancellationRequested();
+            if (!mutationNames.Add(mutation.Name))
+                Report(Diagnostic.Create(Conflict, mutation.Route.Location, "Mutation operation names must be unique: '" + mutation.Name + "'."));
+            foreach (var previous in mutationRoutes.AddAndFindConflicts(mutation.Route, token))
+                Report(Diagnostic.Create(Conflict, mutation.Route.Location, "Mutation POST routes overlap: '" + previous.Path + "' and '" + mutation.Route.Path + "'."));
+            inputTypes.TryCompile(mutation.Request, mutation.Route.Location, out var inputName);
+            mutation.InputSchema = inputTypes.ResolveInput(mutation.Request, mutation.Route.Location);
+            types.TryCompile(mutation.Success, mutation.Route.Location, out var successName);
+            types.TryCompile(mutation.Error, mutation.Route.Location, out var errorName);
+            mutationMap.Append("    ").Append(Quote(mutation.Name)).Append(": { input: ").Append(inputName)
+                .Append("; success: ").Append(successName).Append("; error: ").Append(errorName)
+                .Append("; params: ").Append(MutationContractEmitter.Params(mutation)).AppendLine(" }; ");
+        }
+        mutationMap.AppendLine("}");
         // Never publish a partially valid contract. A diagnostic blocks every artifact.
         if (failed) return new ContractCompilation(diagnostics.ToImmutableArray(), ImmutableArray<KeyValuePair<string, string>>.Empty);
         var files = ImmutableArray.CreateBuilder<KeyValuePair<string, string>>();
@@ -122,10 +146,18 @@ public sealed class ShalimarGenerator : IIncrementalGenerator
         }
         csharp.AppendLine("}");
         helpers.AppendLine("} as const;");
+        if (mutations.Count != 0)
+        {
+            helpers.Insert(0, "import type { MutationContracts } from './shalimar-types.g';\n");
+            helpers.AppendLine("\nexport const mutationPaths = {");
+            foreach (var mutation in mutations) helpers.AppendLine(MutationContractEmitter.Path(mutation, token));
+            helpers.AppendLine("} as const;");
+            files.Add(new KeyValuePair<string, string>("MutationCatalog.g.cs", MutationContractEmitter.Catalog(mutations, inputTypes, token)));
+        }
         definitions.AppendLine("} as const;");
         routes.AppendLine("])");
         files.Add(new KeyValuePair<string, string>("Routes.g.cs", csharp.ToString()));
-        AddTypeScript(files, "ShalimarTypes", "shalimar-types.g.ts", types.EmitTypeScript() + "\n" + propsMap + "\n" + contextAlias);
+        AddTypeScript(files, "ShalimarTypes", "shalimar-types.g.ts", types.EmitTypeScript() + "\n" + propsMap + "\n" + contextAlias + (mutations.Count == 0 ? "" : "\n" + inputTypes.EmitTypeScript() + "\n" + mutationMap));
         AddTypeScript(files, "ShalimarPaths", "shalimar-paths.g.ts", helpers.ToString());
         AddTypeScript(files, "ShalimarRouteDefs", "shalimar-route-defs.g.ts", definitions.ToString());
         AddTypeScript(files, "ShalimarRoutes", "shalimar-routes.g.ts", routes.ToString());

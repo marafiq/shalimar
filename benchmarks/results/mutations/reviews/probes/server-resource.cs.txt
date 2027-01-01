@@ -1,0 +1,35 @@
+using Shalimar;
+using System.Reflection;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Diagnostics;
+using Microsoft.AspNetCore.Builder;
+var attr = Assembly.GetExecutingAssembly().GetCustomAttribute<MutationCatalogAttribute>()!;
+var contract = ((IMutationCatalog)Activator.CreateInstance(attr.CatalogType)!).Contracts.Single();
+var observations = new List<object>();
+foreach (var depth in new[]{4,8,12,16,20,24}) {
+ var payload="null"; for(var i=0;i<depth;i++) payload="{\"child\":"+payload+",\"$type\":\"b\"}";
+ var json="{\"node\":"+payload+"}";
+ using var doc=JsonDocument.Parse(json); using var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(2));
+ var times=new List<double>();
+ for(var n=0;n<5;n++){var clock=Stopwatch.StartNew();var errors=contract.Input.Validate(doc.RootElement,timeout.Token);times.Add(clock.Elapsed.TotalMilliseconds);if(errors.Count!=0)throw new Exception("Valid input failed");}
+ if(JsonSerializer.Deserialize<Request>(json,ShalimarMutationProtocol.InputJsonOptions)==null)throw new Exception("Deserialize failed");
+ observations.Add(new {depth,bytes=json.Length,validation_ms=times});
+}
+var invalid = new Dictionary<string,string>{
+ ["null-discriminator"]="{\"node\":{\"child\":null,\"$type\":null}}",
+ ["unknown-discriminator"]="{\"node\":{\"child\":null,\"$type\":\"unknown\"}}",
+ ["missing-discriminator"]="{\"node\":{\"child\":null}}",
+ ["duplicate-discriminator"]="{\"node\":{\"child\":null,\"$type\":\"a\",\"$type\":\"b\"}}",
+ ["duplicate-same-discriminator"]="{\"node\":{\"child\":null,\"$type\":\"b\",\"$type\":\"b\"}}",
+ ["null-root-node"]="{\"node\":null}"};
+foreach(var pair in invalid){using var doc=JsonDocument.Parse(pair.Value);var errors=contract.Input.Validate(doc.RootElement);if(errors.Count==0)throw new Exception(pair.Key+" accepted");observations.Add(new {test=pair.Key,errors});}
+Console.WriteLine(JsonSerializer.Serialize(observations,new JsonSerializerOptions{WriteIndented=true}));
+public record Request(Node Node);
+[JsonDerivedType(typeof(A),"a")][JsonDerivedType(typeof(B),"b")]
+public abstract record Node;
+public record A(Node? Child):Node;
+public record B(Node? Child):Node;
+public record Success(bool Saved);
+public record Failure(string Reason);
+public static class Registration {public static void Map(WebApplication app){app.MapMutation<Request,Success,Failure>("write","/write",(request,http,token)=>ValueTask.FromResult(MutationResult<Success,Failure>.Success(new(true))));}}

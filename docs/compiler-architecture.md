@@ -8,7 +8,7 @@ This is a contract compiler, not a general interpreter of C# serializer or endpo
 
 `ContractInput` derives a comparable source shape before semantic contract analysis.
 It retains declaration tokens, attributes, initializers, constants, imports, and complete
-registration scopes containing an `AsComponent` or `AddShalimar` invocation. Unrelated method, accessor,
+registration scopes containing an `AsComponent`, `AddShalimar`, or `MapMutation` invocation. Unrelated method, accessor,
 and expression-body implementations are omitted from the shape. Local functions inside
 retained registration scopes remain intact: they may capture or mutate route receivers.
 
@@ -76,11 +76,22 @@ operations transform that model. `TypeScriptWireEmitter` controls TypeScript spe
 quoting, grouping, and declaration output. Do not infer semantics by rewriting emitted
 TypeScript strings.
 
-The model describes response JSON under the documented serializer profile. It does not
-execute custom converters, validate nested runtime values, guarantee numeric precision
-beyond JavaScript's representation, or implement request deserialization. Unsupported
-metadata still fails explicitly. Structured representation is an extension point, not a
-claim that every CLR type or serializer configuration is supported.
+Separate compiler instances describe input and output directions under their fixed
+serializer profiles. `InputTypeContractCompiler` owns construction, writable/constructor
+members, presence, and input attribute semantics. Both directions share the wire model
+and emitter, while names and symbol caches remain separate. Mutation request/result roots
+join the same all-or-nothing publication; mutation routes do not enter page trees.
+
+`MutationContractEmitter` lowers input graphs into immutable C# schemas as well as
+TypeScript. The application-owned catalog binds operation names/routes/CLR types to
+schemas. Runtime JSON validation precedes STJ conversion. Tagged unions retain explicit
+discriminator metadata so late metadata selects one branch before recursive descent;
+speculatively validating every variant can make small recursive inputs exponentially
+costly. The graph cannot prove arbitrary constructor/setter behavior or business invariants.
+
+Neither direction executes arbitrary converters or guarantees numeric precision beyond
+JavaScript's representation. Unsupported metadata fails explicitly. See
+[mutation contracts](mutations.md) for presence, conversion, and supported boundaries.
 
 `RouteContractEmitter` consumes resolved route contracts without semantic-model queries.
 `RouteParameterRules` centralizes admitted parameter kinds, generated C#/TypeScript types,

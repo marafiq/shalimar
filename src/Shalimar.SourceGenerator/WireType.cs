@@ -28,7 +28,9 @@ internal sealed class WireReference(string name) : WireType { public string Name
 internal sealed class WireLiteral(object value) : WireType { public object Value { get; } = value; }
 internal sealed class WireArray(WireType element) : WireType { public WireType Element { get; } = element; }
 internal sealed class WireMap(WireType value) : WireType { public WireType Value { get; } = value; }
-internal sealed class WireUnion(WireType[] values) : WireType { public IReadOnlyList<WireType> Values { get; } = values; }
+internal class WireUnion(WireType[] values) : WireType { public IReadOnlyList<WireType> Values { get; } = values; }
+internal sealed class WireTaggedUnion(WireType[] values, string discriminator) : WireUnion(values)
+{ public string Discriminator { get; } = discriminator; }
 internal sealed class WireIntersection(WireType left, WireType right) : WireType
 { public WireType Left { get; } = left; public WireType Right { get; } = right; }
 internal sealed class WireProperty(string name, WireType type, bool optional = false)

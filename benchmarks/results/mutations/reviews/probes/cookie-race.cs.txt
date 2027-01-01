@@ -1,0 +1,23 @@
+using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.Playwright;
+const string media="application/vnd.shalimar.mutation.v1+json";
+var builder=WebApplication.CreateBuilder();builder.WebHost.UseUrls("http://127.0.0.1:0");builder.Services.AddAntiforgery(o=>o.HeaderName="X-Shalimar-CSRF");
+await using var app=builder.Build();
+var gate=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);int tokens=0,writes=0;
+app.MapGet("/",()=>Results.Content("<!doctype html><title>Probe</title>","text/html"));
+app.MapGet("/client.js",()=>Results.File("/workspace/scratch/mutation-cookie-race/client.js","application/javascript"));
+app.MapGet("/_shalimar/mutation-token",async(HttpContext ctx,IAntiforgery anti)=>{
+ var pair=anti.GetAndStoreTokens(ctx);ctx.Response.ContentType=media;
+ await ctx.Response.StartAsync();
+ if(Interlocked.Increment(ref tokens)==2)gate.TrySetResult();
+ await Task.WhenAny(gate.Task, Task.Delay(TimeSpan.FromSeconds(1)));
+ await ctx.Response.WriteAsync(System.Text.Json.JsonSerializer.Serialize(new{protocol=1,kind="token",token=pair.RequestToken,assetVersion="v1"}));
+});
+app.MapPost("/write",async(HttpContext ctx,IAntiforgery anti)=>{
+ try{await anti.ValidateRequestAsync(ctx);}catch(AntiforgeryValidationException){return Results.Json(new{protocol=1,kind="invalid",mutation="save",assetVersion="v1",code="invalid_csrf"},statusCode:400,contentType:media);}
+ Interlocked.Increment(ref writes);return Results.Json(new{protocol=1,kind="success",mutation="save",assetVersion="v1",data=new{ok=true}},contentType:media);
+});
+await app.StartAsync();using var pw=await Playwright.CreateAsync();await using var browser=await pw.Chromium.LaunchAsync();var page=await browser.NewPageAsync();await page.GotoAsync(app.Urls.Single());
+Console.WriteLine("OUTCOMES="+await page.EvaluateAsync<string>("""
+async()=>{const {MutationTransport}=await import('/client.js');const client=new MutationTransport({origin:location.origin,assetVersion:'v1',fetch:fetch.bind(window)});return JSON.stringify(await Promise.all([client.execute('save','/write',{}),client.execute('save','/write',{})]));}
+"""));Console.WriteLine("WRITES="+writes);await app.StopAsync();

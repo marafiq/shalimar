@@ -1,0 +1,2837 @@
+{
+  "mode": "warm",
+  "samples": 15,
+  "operations": 100,
+  "utc": "2027-01-01T07:49:44.5126212+00:00",
+  "environment": {
+    "framework": ".NET 10.0.1",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "architecture": "X64",
+    "processors": 4,
+    "serverGc": false,
+    "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor",
+    "cpuQuota": "400000 100000",
+    "memoryLimit": "17179869184",
+    "runtimeAssemblySha256": "BB60DAFDA9B32DFA1EB8CEF367238A068258CED464DE172B71990A7D03A20286",
+    "benchmarkAssemblySha256": "6FA2FD6067DB3D106F77AC7347B27045A0F1E3433D974F829DC70208C8EB7BA9",
+    "tieredCompilation": null,
+    "tieredPgo": null
+  },
+  "validation": [
+    {
+      "bodyBytes": 1024,
+      "lines": 5,
+      "jsonNodes": 61,
+      "paddingBytes": 156,
+      "responseBytes": 155
+    },
+    {
+      "bodyBytes": 32768,
+      "lines": 208,
+      "jsonNodes": 2294,
+      "paddingBytes": 29,
+      "responseBytes": 157
+    },
+    {
+      "bodyBytes": 262144,
+      "lines": 1669,
+      "jsonNodes": 18365,
+      "paddingBytes": 28,
+      "responseBytes": 158
+    }
+  ],
+  "summary": [
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 494.111,
+        "min": 225.49900000000002,
+        "max": 2609.375
+      },
+      "allocatedBytesPerOperation": {
+        "median": 30536,
+        "min": 30536,
+        "max": 30540.48
+      },
+      "outputBytesPerOperation": {
+        "median": 155,
+        "min": 155,
+        "max": 155
+      }
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 86.434,
+        "min": 48.15299999999999,
+        "max": 179.403
+      },
+      "allocatedBytesPerOperation": {
+        "median": 10152,
+        "min": 10152,
+        "max": 10165.04
+      },
+      "outputBytesPerOperation": {
+        "median": 155,
+        "min": 155,
+        "max": 155
+      }
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 243.90099999999998,
+        "min": 117.545,
+        "max": 640.799
+      },
+      "allocatedBytesPerOperation": {
+        "median": 13648,
+        "min": 13648,
+        "max": 13661.04
+      },
+      "outputBytesPerOperation": {
+        "median": 155,
+        "min": 155,
+        "max": 155
+      }
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 62.065999999999995,
+        "min": 35.126,
+        "max": 157.8
+      },
+      "allocatedBytesPerOperation": {
+        "median": 14848,
+        "min": 14848,
+        "max": 14867.68
+      },
+      "outputBytesPerOperation": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 36.771,
+        "min": 19.491,
+        "max": 481.68300000000005
+      },
+      "allocatedBytesPerOperation": {
+        "median": 5784,
+        "min": 5784,
+        "max": 5784
+      },
+      "outputBytesPerOperation": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 2.961,
+        "min": 2.218,
+        "max": 17.663
+      },
+      "allocatedBytesPerOperation": {
+        "median": 848,
+        "min": 848,
+        "max": 869.84
+      },
+      "outputBytesPerOperation": {
+        "median": 155,
+        "min": 155,
+        "max": 155
+      }
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 1448.586,
+        "min": 751.404,
+        "max": 3829.2219999999998
+      },
+      "allocatedBytesPerOperation": {
+        "median": 801162.88,
+        "min": 801158.4,
+        "max": 801205.92
+      },
+      "outputBytesPerOperation": {
+        "median": 157,
+        "min": 157,
+        "max": 157
+      }
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 518.696,
+        "min": 259.152,
+        "max": 1052.239
+      },
+      "allocatedBytesPerOperation": {
+        "median": 184770.08,
+        "min": 184770.08,
+        "max": 184802.08
+      },
+      "outputBytesPerOperation": {
+        "median": 157,
+        "min": 157,
+        "max": 157
+      }
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 565.707,
+        "min": 370.458,
+        "max": 1264.163
+      },
+      "allocatedBytesPerOperation": {
+        "median": 188270.56,
+        "min": 188262,
+        "max": 188320.08
+      },
+      "outputBytesPerOperation": {
+        "median": 157,
+        "min": 157,
+        "max": 157
+      }
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 532.4580000000001,
+        "min": 414.81200000000007,
+        "max": 838.982
+      },
+      "allocatedBytesPerOperation": {
+        "median": 562984,
+        "min": 562984,
+        "max": 562987.04
+      },
+      "outputBytesPerOperation": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 373.71899999999994,
+        "min": 244.705,
+        "max": 1012.7869999999999
+      },
+      "allocatedBytesPerOperation": {
+        "median": 180136,
+        "min": 180136,
+        "max": 180136
+      },
+      "outputBytesPerOperation": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 1.3969999999999998,
+        "min": 0.703,
+        "max": 5.2139999999999995
+      },
+      "allocatedBytesPerOperation": {
+        "median": 848,
+        "min": 848,
+        "max": 848
+      },
+      "outputBytesPerOperation": {
+        "median": 157,
+        "min": 157,
+        "max": 157
+      }
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 9729.303,
+        "min": 7539.045999999999,
+        "max": 13074.587
+      },
+      "allocatedBytesPerOperation": {
+        "median": 6543897.44,
+        "min": 6543847.04,
+        "max": 6544155.92
+      },
+      "outputBytesPerOperation": {
+        "median": 158,
+        "min": 158,
+        "max": 158
+      }
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 3422.667,
+        "min": 2830.265,
+        "max": 9400.625
+      },
+      "allocatedBytesPerOperation": {
+        "median": 1442354.4,
+        "min": 1442341.36,
+        "max": 1442357.44
+      },
+      "outputBytesPerOperation": {
+        "median": 158,
+        "min": 158,
+        "max": 158
+      }
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 3552.8590000000004,
+        "min": 2823.396,
+        "max": 7093.788
+      },
+      "allocatedBytesPerOperation": {
+        "median": 1445882.16,
+        "min": 1445864.64,
+        "max": 1445914.88
+      },
+      "outputBytesPerOperation": {
+        "median": 158,
+        "min": 158,
+        "max": 158
+      }
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 4558.206,
+        "min": 2880.9019999999996,
+        "max": 6895.452000000001
+      },
+      "allocatedBytesPerOperation": {
+        "median": 4590435.04,
+        "min": 4590432,
+        "max": 4590435.04
+      },
+      "outputBytesPerOperation": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 2768.24,
+        "min": 2202.243,
+        "max": 3448.6360000000004
+      },
+      "allocatedBytesPerOperation": {
+        "median": 1436120,
+        "min": 1436120,
+        "max": 1436123.04
+      },
+      "outputBytesPerOperation": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 1.1079999999999999,
+        "min": 0.7140000000000001,
+        "max": 117.19300000000001
+      },
+      "allocatedBytesPerOperation": {
+        "median": 848,
+        "min": 848,
+        "max": 848
+      },
+      "outputBytesPerOperation": {
+        "median": 158,
+        "min": 158,
+        "max": 158
+      }
+    }
+  ],
+  "observations": [
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 63.6992,
+      "allocatedBytes": 3053600,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 13.9259,
+      "allocatedBytes": 1015200,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 29.595,
+      "allocatedBytes": 1364800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 15.78,
+      "allocatedBytes": 1484800,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 18.7214,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 1.315,
+      "allocatedBytes": 86984,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 8.6434,
+      "allocatedBytes": 1016504,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 15.7123,
+      "allocatedBytes": 1365248,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 4.7404,
+      "allocatedBytes": 1484800,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 3.5266,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 0.2538,
+      "allocatedBytes": 84800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 29.75,
+      "allocatedBytes": 3053600,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 13.4005,
+      "allocatedBytes": 1364800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 3.5126,
+      "allocatedBytes": 1484800,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 2.3968,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 0.3425,
+      "allocatedBytes": 84800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 22.5499,
+      "allocatedBytes": 3053600,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 4.8153,
+      "allocatedBytes": 1015200,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 12.6083,
+      "allocatedBytes": 1486768,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 2.9341,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 0.2218,
+      "allocatedBytes": 84800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 32.2042,
+      "allocatedBytes": 3054048,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 5.9339,
+      "allocatedBytes": 1016504,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 11.7545,
+      "allocatedBytes": 1364800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 4.4751,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 0.2636,
+      "allocatedBytes": 84800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 33.0345,
+      "allocatedBytes": 3053600,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 6.5025,
+      "allocatedBytes": 1015200,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 27.0894,
+      "allocatedBytes": 1364800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 5.413,
+      "allocatedBytes": 1484800,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 0.2442,
+      "allocatedBytes": 84800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 85.9418,
+      "allocatedBytes": 3054048,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 6.9402,
+      "allocatedBytes": 1016504,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 22.9494,
+      "allocatedBytes": 1365104,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 5.2714,
+      "allocatedBytes": 1484800,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 3.6771,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 34.4136,
+      "allocatedBytes": 3053600,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 7.1654,
+      "allocatedBytes": 1015200,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 17.9551,
+      "allocatedBytes": 1364800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 5.9252,
+      "allocatedBytes": 1484800,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 2.1016,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 0.2961,
+      "allocatedBytes": 84800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 6.2719,
+      "allocatedBytes": 1015200,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 17.9297,
+      "allocatedBytes": 1364800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 4.8999,
+      "allocatedBytes": 1484800,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 3.1636,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 1.006,
+      "allocatedBytes": 84800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 38.1765,
+      "allocatedBytes": 3054048,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 64.0799,
+      "allocatedBytes": 1366104,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 6.8521,
+      "allocatedBytes": 1484800,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 7.9919,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 0.2402,
+      "allocatedBytes": 84800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 49.4111,
+      "allocatedBytes": 3053600,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 9.4682,
+      "allocatedBytes": 1015200,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 8.563,
+      "allocatedBytes": 1484800,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 1.9491,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 0.2424,
+      "allocatedBytes": 84800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 31.1982,
+      "allocatedBytes": 3053600,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 17.8844,
+      "allocatedBytes": 1016504,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 24.3901,
+      "allocatedBytes": 1365248,
+      "outputBytes": 15500
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 3.8643,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 0.704,
+      "allocatedBytes": 84800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 122.1414,
+      "allocatedBytes": 3053600,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 16.1264,
+      "allocatedBytes": 1015200,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 25.2716,
+      "allocatedBytes": 1364800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 7.7463,
+      "allocatedBytes": 1484800,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 0.5121,
+      "allocatedBytes": 84800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 260.9375,
+      "allocatedBytes": 3053632,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 17.9403,
+      "allocatedBytes": 1015200,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 23.4349,
+      "allocatedBytes": 1364800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 5.5325,
+      "allocatedBytes": 1484800,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 48.1683,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 55.9712,
+      "allocatedBytes": 3054048,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 11.1971,
+      "allocatedBytes": 1016504,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 42.3061,
+      "allocatedBytes": 1365104,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 6.2066,
+      "allocatedBytes": 1484800,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 7.073,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 1.7663,
+      "allocatedBytes": 84800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 11.0795,
+      "allocatedBytes": 1015200,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 27.8193,
+      "allocatedBytes": 1364800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 10.9343,
+      "allocatedBytes": 1484800,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 6.2316,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 0.5323,
+      "allocatedBytes": 84800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 99.627,
+      "allocatedBytes": 3053600,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 1024,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 31.78,
+      "allocatedBytes": 1364800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 1024,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 12.7108,
+      "allocatedBytes": 1484800,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 1024,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 3.4996,
+      "allocatedBytes": 578400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 1024,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 0.275,
+      "allocatedBytes": 84800,
+      "outputBytes": 15500
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 1024,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 83.0353,
+      "allocatedBytes": 3054048,
+      "outputBytes": 15500
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 1024,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 7.1149,
+      "allocatedBytes": 1016504,
+      "outputBytes": 15500
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 382.9222,
+      "allocatedBytes": 80120592,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 105.2239,
+      "allocatedBytes": 18480208,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 116.2931,
+      "allocatedBytes": 18829400,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 83.8982,
+      "allocatedBytes": 56298400,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 75.6376,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 0.3052,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 76.4235,
+      "allocatedBytes": 18480208,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 90.8858,
+      "allocatedBytes": 18829400,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 82.0708,
+      "allocatedBytes": 56298400,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 49.2011,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 0.1812,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 152.0283,
+      "allocatedBytes": 80119840,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 70.1343,
+      "allocatedBytes": 18832008,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 68.1394,
+      "allocatedBytes": 56298704,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 42.1057,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 0.1299,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 173.0261,
+      "allocatedBytes": 80120408,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 79.953,
+      "allocatedBytes": 18480208,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 73.5956,
+      "allocatedBytes": 56298424,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 47.3913,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 0.1667,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 170.7735,
+      "allocatedBytes": 80120288,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 76.3022,
+      "allocatedBytes": 18480208,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 113.854,
+      "allocatedBytes": 18829400,
+      "outputBytes": 15700
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 101.2787,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 0.1544,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 330.3493,
+      "allocatedBytes": 80120592,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 98.6412,
+      "allocatedBytes": 18480208,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 126.4163,
+      "allocatedBytes": 18829400,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 73.3139,
+      "allocatedBytes": 56298400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 0.1229,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 144.8586,
+      "allocatedBytes": 80116288,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 55.189,
+      "allocatedBytes": 18477008,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 37.0458,
+      "allocatedBytes": 18826200,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 41.4812,
+      "allocatedBytes": 56298400,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 24.4705,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 96.443,
+      "allocatedBytes": 80116288,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 61.2335,
+      "allocatedBytes": 18477312,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 55.3395,
+      "allocatedBytes": 18826200,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 53.2458,
+      "allocatedBytes": 56298400,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 33.7389,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 0.3261,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 47.2129,
+      "allocatedBytes": 18477008,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 46.7632,
+      "allocatedBytes": 18826200,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 45.7936,
+      "allocatedBytes": 56298400,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 29.8467,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 0.075,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 114.346,
+      "allocatedBytes": 80116288,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 56.4939,
+      "allocatedBytes": 18827056,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 62.7132,
+      "allocatedBytes": 56298400,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 31.9592,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 0.0871,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 75.1404,
+      "allocatedBytes": 80116288,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 25.9152,
+      "allocatedBytes": 18477008,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 47.7593,
+      "allocatedBytes": 56298400,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 38.2664,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 0.2343,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 153.3624,
+      "allocatedBytes": 80116288,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 45.8097,
+      "allocatedBytes": 18477008,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 67.9186,
+      "allocatedBytes": 18826504,
+      "outputBytes": 15700
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 49.7552,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 0.5214,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 185.2641,
+      "allocatedBytes": 80116288,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 32.982,
+      "allocatedBytes": 18477008,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 56.5707,
+      "allocatedBytes": 18826200,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 63.9064,
+      "allocatedBytes": 56298400,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 0.0751,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 99.5993,
+      "allocatedBytes": 80115840,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 36.2987,
+      "allocatedBytes": 18477008,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 55.9393,
+      "allocatedBytes": 18827952,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 49.4436,
+      "allocatedBytes": 56298400,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 28.7048,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 140.6636,
+      "allocatedBytes": 80116288,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 51.8696,
+      "allocatedBytes": 18477008,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 66.0402,
+      "allocatedBytes": 18826200,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 51.4576,
+      "allocatedBytes": 56298704,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 33.0583,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 0.0718,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 44.3897,
+      "allocatedBytes": 18477008,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 47.5617,
+      "allocatedBytes": 18826200,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 44.9317,
+      "allocatedBytes": 56298400,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 37.3719,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 0.1397,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 109.2702,
+      "allocatedBytes": 80116288,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 32768,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 42.4062,
+      "allocatedBytes": 18827056,
+      "outputBytes": 15700
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 32768,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 42.1564,
+      "allocatedBytes": 56298400,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 32768,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 26.1555,
+      "allocatedBytes": 18013600,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 32768,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 0.0703,
+      "allocatedBytes": 84800,
+      "outputBytes": 15700
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 32768,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 114.7172,
+      "allocatedBytes": 80115840,
+      "outputBytes": 15700
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 32768,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 37.6254,
+      "allocatedBytes": 18477008,
+      "outputBytes": 15700
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 890.3272,
+      "allocatedBytes": 654390648,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 335.841,
+      "allocatedBytes": 144234440,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 399.1232,
+      "allocatedBytes": 144588216,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 455.8206,
+      "allocatedBytes": 459043504,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 242.509,
+      "allocatedBytes": 143612000,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 0.0897,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 393.6751,
+      "allocatedBytes": 144235440,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 447.0584,
+      "allocatedBytes": 144586768,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 467.7081,
+      "allocatedBytes": 459043200,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 285.257,
+      "allocatedBytes": 143612000,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 0.2449,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 850.6001,
+      "allocatedBytes": 654386520,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 321.4266,
+      "allocatedBytes": 144589376,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 348.929,
+      "allocatedBytes": 459043200,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 304.0998,
+      "allocatedBytes": 143612000,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 0.0714,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 1307.4587,
+      "allocatedBytes": 654390416,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 493.6227,
+      "allocatedBytes": 144234440,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 689.5452,
+      "allocatedBytes": 459043504,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 344.8636,
+      "allocatedBytes": 143612000,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 0.3059,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 990.3849,
+      "allocatedBytes": 654384736,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 360.3063,
+      "allocatedBytes": 144235440,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 679.2246,
+      "allocatedBytes": 144586768,
+      "outputBytes": 15800
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 245.9544,
+      "allocatedBytes": 143612000,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 0.0759,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 1015.6498,
+      "allocatedBytes": 654401648,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 356.7309,
+      "allocatedBytes": 144234440,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 709.3788,
+      "allocatedBytes": 144588216,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 445.0441,
+      "allocatedBytes": 459043504,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 0.0788,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 1037.6379,
+      "allocatedBytes": 654388984,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 348.7856,
+      "allocatedBytes": 144235440,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 689.3119,
+      "allocatedBytes": 144586768,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 362.5838,
+      "allocatedBytes": 459043200,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 275.6285,
+      "allocatedBytes": 143612000,
+      "outputBytes": 0
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 885.164,
+      "allocatedBytes": 654392248,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 940.0625,
+      "allocatedBytes": 144235744,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 346.6572,
+      "allocatedBytes": 144587808,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 367.6451,
+      "allocatedBytes": 459043200,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 322.2847,
+      "allocatedBytes": 143612000,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 0.1656,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 435.5283,
+      "allocatedBytes": 144234440,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 295.3907,
+      "allocatedBytes": 144588216,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 609.7478,
+      "allocatedBytes": 459043504,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 256.4303,
+      "allocatedBytes": 143612000,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 0.1388,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 979.5198,
+      "allocatedBytes": 654389200,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 459.2469,
+      "allocatedBytes": 144591488,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 499.3902,
+      "allocatedBytes": 459043504,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 284.526,
+      "allocatedBytes": 143612000,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 0.1102,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 808.6143,
+      "allocatedBytes": 654389744,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 342.2667,
+      "allocatedBytes": 144235440,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 607.7106,
+      "allocatedBytes": 459043504,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 247.9401,
+      "allocatedBytes": 143612000,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 0.086,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 797.3205,
+      "allocatedBytes": 654384704,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 313.5104,
+      "allocatedBytes": 144235440,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 313.1986,
+      "allocatedBytes": 144588520,
+      "outputBytes": 15800
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 329.8516,
+      "allocatedBytes": 143612000,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 0.1108,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 986.4549,
+      "allocatedBytes": 654397920,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 283.0265,
+      "allocatedBytes": 144235440,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 355.2859,
+      "allocatedBytes": 144587672,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 562.5061,
+      "allocatedBytes": 459043200,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 0.1408,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 753.9046,
+      "allocatedBytes": 654386408,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 285.4627,
+      "allocatedBytes": 144234136,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 446.5717,
+      "allocatedBytes": 144588520,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 630.6411,
+      "allocatedBytes": 459043200,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 276.824,
+      "allocatedBytes": 143612304,
+      "outputBytes": 0
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 972.9303,
+      "allocatedBytes": 654392840,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 314.282,
+      "allocatedBytes": 144234440,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 343.9114,
+      "allocatedBytes": 144588216,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 288.0902,
+      "allocatedBytes": 459043200,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 263.658,
+      "allocatedBytes": 143612304,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 0.0751,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 320.0058,
+      "allocatedBytes": 144235440,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 349.9374,
+      "allocatedBytes": 144586464,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 406.1388,
+      "allocatedBytes": 459043504,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 220.2243,
+      "allocatedBytes": 143612000,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 11.7193,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 879.9475,
+      "allocatedBytes": 654415592,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json_with_antiforgery",
+      "bodyBytes": 262144,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 282.3396,
+      "allocatedBytes": 144589072,
+      "outputBytes": 15800
+    },
+    {
+      "name": "schema_only_preparsed",
+      "bodyBytes": 262144,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 372.364,
+      "allocatedBytes": 459043504,
+      "outputBytes": 0
+    },
+    {
+      "name": "deserialize_only",
+      "bodyBytes": 262144,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 334.2965,
+      "allocatedBytes": 143612000,
+      "outputBytes": 0
+    },
+    {
+      "name": "serialize_result_only",
+      "bodyBytes": 262144,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 2.2489,
+      "allocatedBytes": 84800,
+      "outputBytes": 15800
+    },
+    {
+      "name": "mutation_pipeline",
+      "bodyBytes": 262144,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 1144.6313,
+      "allocatedBytes": 654389256,
+      "outputBytes": 15800
+    },
+    {
+      "name": "aspnet_fixed_json",
+      "bodyBytes": 262144,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 311.1821,
+      "allocatedBytes": 144234136,
+      "outputBytes": 15800
+    }
+  ]
+}

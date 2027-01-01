@@ -25,6 +25,13 @@ internal sealed class RouteCompilationSession
         return entry.Model;
     }
 
+    internal bool TryCompileMutation(InvocationExpressionSyntax invocation, Action<Diagnostic> report, out MutationContractModel? contract)
+    {
+        GetSemanticModel(invocation.SyntaxTree);
+        var entry = _resolvers[invocation.SyntaxTree];
+        return RouteContractCompiler.TryCompileMutation(entry.Model, invocation, entry.Resolver, report, out contract, _token);
+    }
+
     internal bool TryCompile(InvocationExpressionSyntax invocation, Action<Diagnostic> report, out ComponentContract? contract)
     {
         GetSemanticModel(invocation.SyntaxTree);

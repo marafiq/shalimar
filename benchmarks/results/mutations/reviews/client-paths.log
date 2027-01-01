@@ -1,0 +1,4 @@
+{"basePath":"/portal","path":"/../write","calls":[],"result":{"kind":"not-dispatched","reason":"input"}}
+{"basePath":"/portal","path":"/%2e%2e/write","calls":[],"result":{"kind":"not-dispatched","reason":"input"}}
+{"basePath":"/portal/..","path":"/write","calls":[],"result":"Error: Expected a same-origin mutation path"}
+{"basePath":"/portal","path":"/write","tokenPath":"token","calls":[],"result":"Error: Expected a same-origin mutation path"}

@@ -21,6 +21,7 @@ public static class ShalimarExtensions
         services.AddSingleton<ShalimarAssets>();
         services.AddSingleton<IHostedService>(provider => provider.GetRequiredService<ShalimarAssets>());
         services.AddSingleton<ShellRenderer>();
+        services.AddShalimarMutations();
         return services;
     }
 
@@ -34,6 +35,8 @@ public static class ShalimarExtensions
         app.Use(async (http, next) =>
         {
             var pageRequest = http.GetEndpoint()?.Metadata.GetMetadata<ShalimarComponentMetadata>() != null ||
+                http.GetEndpoint()?.Metadata.GetMetadata<ShalimarMutationMetadata>() != null ||
+                http.GetEndpoint()?.Metadata.GetMetadata<ShalimarMutationTokenMetadata>() != null ||
                 ShalimarProtocol.Negotiate(http.Request) != PageRepresentation.Html;
             if (pageRequest)
             {
