@@ -15,8 +15,10 @@ retained registration scopes remain intact: they may capture or mutate route rec
 A shape change recompiles the whole contract set. This deliberately covers cross-file
 DTOs, base types, constants, and shared declarations; it is not per-DTO dependency tracking.
 An unrelated executable-body edit can reuse successful artifacts. Comments and formatting
-usually do not alter the token shape, but directive text and positions are retained even
-inside omitted bodies. Malformed syntax uses the complete source text so parser recovery
+usually do not alter the token shape, but directive text, absolute offsets, and position
+relative to retained tokens are recorded even inside omitted bodies. Relative position
+matters when whitespace moves a declaration across a directive at an unchanged offset.
+Malformed syntax uses the complete source text so parser recovery
 cannot hide a change.
 
 Equality also includes tree paths and parse options, compilation options and assembly

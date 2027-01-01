@@ -191,6 +191,35 @@ public class IncrementalContractTests
     }
 
     [Fact]
+    public void DeclarationMovingAcrossStationaryDirectiveInvalidates()
+    {
+        const int directivePosition = 200;
+        const string directive = "#nullable disable\n";
+        var before = new string(' ', directivePosition) + directive + Dto;
+        var prefix = Dto + "\n";
+        var after = prefix + new string(' ', directivePosition - prefix.Length) + directive;
+        Assert.Equal(before.IndexOf('#'), after.IndexOf('#'));
+        var compilation = Create(Source().Replace(Dto, ""), before);
+        var initial = Run(compilation);
+        var retained = Differential(initial, Replace(compilation, 1, after));
+        AssertRecompiled(retained);
+        Assert.NotEqual(initial.Files, retained.Files);
+    }
+
+    [Fact]
+    public void LineDirectiveMappingsFollowCurrentCompilation()
+    {
+        var source = Source("#line 200 \"contract-a.cs\"\npublic record RootProps(object Value);");
+        var compilation = Create(source);
+        var initial = Run(compilation);
+        Assert.NotEmpty(initial.Diagnostics);
+        var retained = Differential(initial, Replace(compilation, 0,
+            source.Replace("#line 200 \"contract-a.cs\"", "#line 900 \"contract-b.cs\"")));
+        AssertRecompiled(retained);
+        Assert.NotEqual(initial.Diagnostics[0].Location.GetMappedLineSpan(), retained.Diagnostics[0].Location.GetMappedLineSpan());
+    }
+
+    [Fact]
     public void AddingRemovingAndReorderingTreesMatchFreshResults()
     {
         var compilation = Create(Source(), "public class Noise { public int Method() => 1; }");
@@ -332,7 +361,7 @@ public class IncrementalContractTests
         var retained = Run(edited, initial.Driver, validateInput);
         var fresh = Run(edited, validateInput: validateInput);
         Assert.Equal(fresh.Files, retained.Files);
-        static string Key(Diagnostic d) => $"{d.Id}|{d.Severity}|{d.GetMessage()}|{d.Location.SourceTree?.FilePath}|{d.Location.SourceSpan}|{d.Location.GetLineSpan()}";
+        static string Key(Diagnostic d) => $"{d.Id}|{d.Severity}|{d.GetMessage()}|{d.Location.SourceTree?.FilePath}|{d.Location.SourceSpan}|{d.Location.GetLineSpan()}|{d.Location.GetMappedLineSpan()}";
         Assert.Equal(fresh.Diagnostics.Select(Key), retained.Diagnostics.Select(Key));
         Assert.All(retained.Diagnostics.Where(d => d.Location.IsInSource), d => Assert.Contains(d.Location.SourceTree, edited.SyntaxTrees));
         return retained;

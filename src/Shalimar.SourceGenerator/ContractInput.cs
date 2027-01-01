@@ -86,7 +86,7 @@ internal sealed class ContractInput
                 if (!IsMarker(node)) continue;
                 foreach (var ancestor in node.Ancestors()) retainedBodies.Add(ancestor);
             }
-            var writer = new ShapeWriter(retainedBodies, token);
+            var writer = new ShapeWriter(retainedBodies, token, root.ContainsDirectives);
             writer.Visit(root);
             // Directives inside omitted bodies can change later declarations. Retain
             // text AND position, conservatively invalidating when directives move.
@@ -94,17 +94,22 @@ internal sealed class ContractInput
             {
                 token.ThrowIfCancellationRequested();
                 if (!trivia.IsDirective) continue;
-                writer.Key.Append('@').Append(trivia.SpanStart).Append(':');
+                // Absolute offsets alone are insufficient: whitespace can move a
+                // declaration across a directive while leaving the directive's offset
+                // unchanged. Its position in the retained token stream is semantic.
+                writer.Key.Append('@').Append(trivia.SpanStart).Append(':')
+                    .Append(writer.TokensBefore(trivia.SpanStart)).Append(':');
                 writer.Append(trivia.RawKind, trivia.ToFullString());
             }
             return new TreeShape(tree, writer.Key.ToString());
         }
     }
 
-    private sealed class ShapeWriter(HashSet<SyntaxNode> retained, CancellationToken token)
+    private sealed class ShapeWriter(HashSet<SyntaxNode> retained, CancellationToken token, bool trackPositions)
         : CSharpSyntaxWalker(SyntaxWalkerDepth.Token)
     {
         internal StringBuilder Key { get; } = new();
+        private readonly List<int>? _tokenStarts = trackPositions ? new List<int>() : null;
         public override void Visit(SyntaxNode? node)
         {
             token.ThrowIfCancellationRequested();
@@ -115,12 +120,30 @@ internal sealed class ContractInput
             {
                 // Never independently omit local-function bodies: they can mutate
                 // captured route receivers in a retained registration scope.
+                _tokenStarts?.Add(node.SpanStart);
                 Append(node.RawKind, "body");
                 return;
             }
             base.Visit(node);
         }
-        public override void VisitToken(SyntaxToken value) => Append(value.RawKind, value.Text);
+        public override void VisitToken(SyntaxToken value)
+        {
+            _tokenStarts?.Add(value.SpanStart);
+            Append(value.RawKind, value.Text);
+        }
+        internal int TokensBefore(int position)
+        {
+            var low = 0;
+            var starts = _tokenStarts ?? throw new InvalidOperationException("Directive positions were not collected.");
+            var high = starts.Count;
+            while (low < high)
+            {
+                var middle = low + (high - low) / 2;
+                if (starts[middle] < position) low = middle + 1;
+                else high = middle;
+            }
+            return low;
+        }
         internal void Append(int kind, string text) => Key.Append(kind).Append(':').Append(text.Length).Append(':').Append(text).Append(';');
     }
 }
