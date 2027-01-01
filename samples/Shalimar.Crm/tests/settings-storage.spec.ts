@@ -63,3 +63,44 @@ for (const corruption of ['malformed JSON', 'unknown contact enum', 'broken rela
     await page.keyboard.press('Escape')
   })
 }
+
+test('CRM changes in another tab preserve unsaved settings while preference changes still sync', async ({ page, context }) => {
+  await navigate(page, '/settings', 'Make yourself at home')
+  const workspace = page.getByLabel('Workspace name', { exact: true })
+  await workspace.fill('Persisted cross-tab workspace')
+  await page.getByRole('button', { name: 'Save preferences', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Save preferences', exact: true })).toBeDisabled()
+
+  const other = await context.newPage()
+  const otherErrors: string[] = []
+  other.on('pageerror', error => otherErrors.push(error.message))
+  try {
+    await navigate(other, '/contacts', 'Contacts')
+    await workspace.fill('Unsaved workspace draft')
+    await other.getByRole('button', { name: 'New contact', exact: true }).click()
+    const editor = other.getByRole('dialog')
+    await editor.getByLabel('Name', { exact: true }).fill('Cross-tab Contact')
+    await editor.getByLabel('Email', { exact: true }).fill('cross-tab@example.test')
+    await save(other, editor, 'contacts')
+
+    // The changed count proves tab A processed the other tab's real CRM storage write.
+    await expect(page.getByText('21 contacts · 8 companies', { exact: true })).toBeVisible()
+    await expect(workspace).toHaveValue('Unsaved workspace draft')
+    await expect(page.getByRole('button', { name: 'Save preferences', exact: true })).toBeEnabled()
+
+    // Genuine preference writes must still synchronize between tabs.
+    await navigate(other, '/settings', 'Make yourself at home')
+    await expect(other.getByLabel('Workspace name', { exact: true })).toHaveValue('Persisted cross-tab workspace')
+    await other.getByLabel('Workspace name', { exact: true }).fill('Shared updated workspace')
+    await other.getByRole('button', { name: 'Save preferences', exact: true }).click()
+    await expect(workspace).toHaveValue('Shared updated workspace')
+    await expect(page.getByRole('button', { name: 'Save preferences', exact: true })).toBeDisabled()
+
+    // A browser-wide storage clear uses key === null and must restore preference defaults.
+    await other.evaluate(() => localStorage.clear())
+    await expect(workspace).toHaveValue('Acme Studio')
+    expect(otherErrors, 'Unhandled errors in the second tab').toEqual([])
+  } finally {
+    await other.close()
+  }
+})

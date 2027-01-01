@@ -546,11 +546,18 @@ export function usePreferences() {
     const [preferences, setPreferences] = useState(readPreferences)
     useEffect(() => {
         const change = () => setPreferences(readPreferences())
+        const storageChange = (event: StorageEvent) => {
+            if (
+                event.storageArea === localStorage &&
+                (event.key === preferenceKey || event.key === null)
+            )
+                change()
+        }
         window.addEventListener('crm-preferences', change)
-        window.addEventListener('storage', change)
+        window.addEventListener('storage', storageChange)
         return () => {
             window.removeEventListener('crm-preferences', change)
-            window.removeEventListener('storage', change)
+            window.removeEventListener('storage', storageChange)
         }
     }, [])
     function savePreferences(value: Preferences) {
