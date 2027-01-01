@@ -175,8 +175,9 @@ personalized pages. There is no process-global page or user-context cache.
 
 ## Boundaries
 
-This protocol covers immediate page props and context. It does not implement
-mutations, deferred/lazy/streamed props, SSE, offline persistence, or nested runtime
+This protocol covers immediate page props and context. Typed writes use the separate
+[mutation protocol](mutations.md). Page transport does not implement
+deferred/lazy/streamed props, SSE, offline persistence, or nested runtime
 DTO validation. The client checks the envelope, component identity, URL, and
 deployment version; the generated wire types and declared server serialization
 establish the payload contract. Nullable annotations do not validate arbitrary

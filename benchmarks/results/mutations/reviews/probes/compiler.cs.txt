@@ -1,0 +1,51 @@
+using Xunit;
+using Xunit.Abstractions;
+namespace Shalimar.SourceGenerator.Tests;
+public class JudgeMutationInputTests(ITestOutputHelper output)
+{
+ [Theory]
+ [InlineData("\"draft\"")]
+ [InlineData("\"0\"")]
+ [InlineData("\"Draft, Published\"")]
+ public void StringEnumInputMatchesFixedSerializer(string value) {
+  var result=GeneratorTestHarness.Run(MutationContractTests.Source("""
+    [JsonConverter(typeof(JsonStringEnumConverter<State>))] public enum State { Draft, Published }
+    public record Request(State State);
+    public static class DirectProbe { public static string Read(string json) {
+      try { return JsonSerializer.Deserialize<Request>(json, ShalimarMutationProtocol.InputJsonOptions) is null ? "null" : "ok"; }
+      catch(Exception e) { return e.GetType().Name; }
+    } }
+    """));
+  result.AssertSuccess(); var json="{\"state\":"+value+"}";
+  var direct=GeneratorTestHarness.ExecuteJson(result,"DirectProbe","Read",json);
+  var gated=GeneratorTestHarness.ExecuteJson(result,"InputProbe","Validate",json);
+  output.WriteLine("direct="+direct+"; schema="+gated);
+  Assert.Equal(direct,gated);
+ }
+}
+public class JudgeMutationCatalogTests(ITestOutputHelper output)
+{
+ [Theory]
+ [InlineData("Box<Hidden>")]
+ [InlineData("Hidden[]")]
+ public void PrivateGenericArgumentIsRejectedBeforeCatalogEmission(string rootType) {
+  var result=GeneratorTestHarness.Run(MutationContractTests.Source(($$"""
+   public record Box<T>(T Value);
+   public static class Registrations {
+    private record Hidden(string Name);
+    public static void Map(WebApplication app) {
+      app.MapMutation<{{rootType}},Success,Failure>("save", "/save", (input,http,token) => System.Threading.Tasks.ValueTask.FromResult(MutationResult<Success,Failure>.Success(new Success(true))));
+    }
+   }
+   """), ""));
+  output.WriteLine("Generator: "+string.Join("\n",result.Diagnostics));
+  output.WriteLine("Generated C#: "+string.Join("\n",result.OutputCompilation.GetDiagnostics().Where(d=>d.Severity==Microsoft.CodeAnalysis.DiagnosticSeverity.Error)));
+  result.AssertRejected();
+ }
+}
+
+public class JudgeMutationFileLocalTests
+{
+ [Fact]
+ public void FileLocalRootIsRejectedBeforeCatalogEmission() => GeneratorTestHarness.Run(MutationContractTests.Source("file record Request(string Name);")).AssertRejected();
+}

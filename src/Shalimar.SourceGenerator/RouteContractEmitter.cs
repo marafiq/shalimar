@@ -22,15 +22,20 @@ internal static partial class RouteContractCompiler
         return result.Append('"').ToString();
     }
 
-    internal static string EmitTypeScriptHelper(ComponentContract contract, string memberName, CancellationToken cancellationToken = default)
+    internal static string EmitTypeScriptHelper(ComponentContract contract, string memberName, CancellationToken cancellationToken = default, string? parameterType = null)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        if (contract.Parameters.Length == 0) return "[" + Quote(memberName) + "]: () => " + Quote(contract.Path) + " as const,";
+        if (contract.Parameters.Length == 0) return "[" + Quote(memberName) + "]: (" + (parameterType == null ? "" : "params: " + parameterType) + ") => " + Quote(contract.Path) + " as const,";
         var sb = new StringBuilder();
         var optionalParameters = contract.Parameters.All(p => p.Optional);
-        sb.Append("[").Append(Quote(memberName)).Append(optionalParameters ? "]: (params?: { " : "]: (params: { ");
-        foreach (var p in contract.Parameters) sb.Append(Quote(p.Name)).Append(p.Optional ? "?: " : ": ").Append(p.TypeScriptType).Append("; ");
-        sb.AppendLine("}): string => {");
+        sb.Append("[").Append(Quote(memberName));
+        if (parameterType != null) sb.Append("]: (params: ").Append(parameterType).AppendLine("): string => {");
+        else
+        {
+            sb.Append(optionalParameters ? "]: (params?: { " : "]: (params: { ");
+            foreach (var p in contract.Parameters) sb.Append(Quote(p.Name)).Append(p.Optional ? "?: " : ": ").Append(p.TypeScriptType).Append("; ");
+            sb.AppendLine("}): string => {");
+        }
         sb.AppendLine("    const segments: string[] = [];");
         foreach (var segment in contract.Segments)
         {

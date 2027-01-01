@@ -35,9 +35,9 @@ internal sealed class ContractInput
     internal static bool IsMarker(SyntaxNode node) => node is InvocationExpressionSyntax invocation &&
         invocation.Expression switch
         {
-            MemberAccessExpressionSyntax access => access.Name.Identifier.ValueText is "AsComponent" or "AddShalimar",
-            MemberBindingExpressionSyntax binding => binding.Name.Identifier.ValueText is "AsComponent" or "AddShalimar",
-            SimpleNameSyntax name => name.Identifier.ValueText is "AsComponent" or "AddShalimar",
+            MemberAccessExpressionSyntax access => access.Name.Identifier.ValueText is "AsComponent" or "AddShalimar" or "MapMutation",
+            MemberBindingExpressionSyntax binding => binding.Name.Identifier.ValueText is "AsComponent" or "AddShalimar" or "MapMutation",
+            SimpleNameSyntax name => name.Identifier.ValueText is "AsComponent" or "AddShalimar" or "MapMutation",
             _ => false
         };
 

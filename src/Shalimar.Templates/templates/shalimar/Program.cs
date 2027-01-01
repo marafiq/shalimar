@@ -16,10 +16,25 @@ builder.Services.AddShalimar<AppContextModel>(options =>
 
 // Enable Vite proxying + HMR in Development
 builder.Services.AddShalimarVite();
+builder.Services.AddScoped<IMutationValidator<QuoteRequest>, QuoteValidator>();
 
 var app = builder.Build();
 app.UseShalimar();
 app.UseShalimarVite(app.Environment);
+app.MapShalimarMutationTokenEndpoint();
+
+// This public example calculates a quote only. Protect state-changing application
+// operations with your normal authentication and authorization policies.
+app.MapMutation<QuoteRequest, QuoteResponse, QuoteRejection>("quoteOrder", "/quotes/{catalog}",
+    (request, http, cancellationToken) =>
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (!string.Equals(http.Request.RouteValues["catalog"]?.ToString(), "demo", StringComparison.Ordinal) ||
+            request.Lines.Any(line => line.Product != "notebook"))
+            return ValueTask.FromResult(MutationResult<QuoteResponse, QuoteRejection>.Rejected(new("unavailable", "This product is unavailable.")));
+        var count = request.Lines.Sum(line => line.Quantity);
+        return ValueTask.FromResult(MutationResult<QuoteResponse, QuoteRejection>.Success(new(request.Customer.Name, count, count * 4.50m)));
+    });
 
 app.MapGet("/", (HttpContext http) => http.RenderPage(new HomeProps("Welcome to Shalimar"), "Shalimar App"))
     .AsComponent<HomeProps>();

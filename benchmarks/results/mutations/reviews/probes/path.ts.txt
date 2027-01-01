@@ -1,0 +1,6 @@
+import {MutationTransport,mutationMediaType} from '/workspace/shalimar-mutations/src/Shalimar.Runtime/ts/src/mutations';
+for(const [basePath,path,tokenPath] of [['/portal','/../write',undefined],['/portal','/%2e%2e/write',undefined],['/portal/..','/write',undefined],['/portal','/write','token']]){
+ const calls:string[]=[];let result:unknown;
+ try{const transport=new MutationTransport({origin:'https://example.test',assetVersion:'v1',basePath,tokenPath,fetch:async(url,init)=>{calls.push(new URL(String(url),'https://example.test').pathname);return new Response(JSON.stringify(init?.method==='GET'?{protocol:1,kind:'token',token:'x',assetVersion:'v1'}:{protocol:1,kind:'success',mutation:'save',assetVersion:'v1',data:{ok:true}}),{headers:{'content-type':mutationMediaType}})}});result=await transport.execute('save',path!,{})}catch(e){result=String(e)}
+ console.log(JSON.stringify({basePath,path,tokenPath,calls,result}));
+}

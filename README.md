@@ -6,7 +6,7 @@
 
 ## What is Shalimar?
 
-Shalimar is a .NET 10 + React framework that derives client contracts from C# endpoint declarations and JSON DTOs. Its Roslyn compiler generates TypeScript wire types, URL helpers, and route metadata. You write the React components; .NET serves their initial HTML and fresh navigation data through the same authenticated endpoints. Typed mutations, shared validation, and deferred data loading remain roadmap goals.
+Shalimar is a .NET 10 + React framework that derives client contracts from C# endpoint declarations and JSON DTOs. Its Roslyn compiler generates TypeScript wire types, URL helpers, and route metadata. You write the React components; .NET serves initial HTML, fresh navigation data, and typed mutations through authenticated endpoints. Shared client validation and deferred data loading remain roadmap goals.
 
 ---
 
@@ -118,11 +118,14 @@ See [the supported contract surface and verification model](docs/contracts.md).
 - Explicit diagnostics for unsupported contracts; no partial contract publication.
 - A versioned page protocol with generated context types, authenticated navigation,
   safe document bootstrap, cancellation, and deployment mismatch handling.
+- Typed mutations with separate input contracts, generated structural validation,
+  antiforgery protection, and explicit uncertain-outcome handling without replay.
 - Vite development integration and fingerprinted production assets served by .NET.
 - Template packaging, contract compiler tests, and a browser integration pipeline.
 
 See [the page protocol](docs/runtime-protocol.md) for registration, middleware order,
-wire behavior, and its supported boundaries.
+wire behavior, and its supported boundaries. See [typed mutations](docs/mutations.md)
+for request contracts, server validation, and safe write transport.
 
 ## Generated artifacts
 
@@ -133,6 +136,7 @@ The props contract is available as `ComponentProps['postProps']`.
 ```text
 Roslyn Source Generator
 ├── Routes.g.cs
+├── MutationCatalog.g.cs (when mutations are declared)
 └── TypeScript embedded in generated C#, extracted by MSBuild:
     ├── shalimar-types.g.ts
     ├── shalimar-paths.g.ts
@@ -147,8 +151,8 @@ for incremental processing, analysis caches, and extension rules.
 ## Roadmap
 
 The broader vision includes server-defined deferred/lazy/streamed data,
-FluentValidation-to-Zod schemas and form defaults, typed mutation hooks with cache
-invalidation, and typed SSE subscriptions. These APIs and generated artifacts are
+FluentValidation-to-Zod schemas and form defaults, mutation hooks with automatic
+cache invalidation, and typed SSE subscriptions. These APIs and generated artifacts are
 not implemented by the current compiler. Immediate page data uses the runtime
 navigation protocol. The HTML shell is not React server-side rendering.
 

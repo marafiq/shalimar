@@ -15,6 +15,7 @@ internal sealed class CookiePageHost(WebApplication app) : IAsyncDisposable
 {
     internal string BaseUrl => app.Urls.Single();
     internal ConcurrentQueue<(string Path, bool Page, string User)> Requests { get; } = new();
+    internal ConcurrentQueue<string> MutationUsers { get; } = new();
     internal static async Task<CookiePageHost> StartAsync()
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
@@ -22,7 +23,8 @@ internal sealed class CookiePageHost(WebApplication app) : IAsyncDisposable
         var webroot = Environment.GetEnvironmentVariable("SHALIMAR_COOKIE_WEBROOT") ?? Path.Combine(root?.FullName ?? throw new InvalidOperationException("Repository not found"), "src", "Shalimar.IntegrationApp", "wwwroot");
         if (!File.Exists(Path.Combine(webroot, "dist", ".vite", "manifest.json")))
             throw new InvalidOperationException("Build the production IntegrationApp assets before cookie browser tests.");
-        var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = "Production", WebRootPath = webroot });
+        var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = "Production", WebRootPath = webroot,
+            ApplicationName = typeof(CookiePageHost).Assembly.GetName().Name });
         builder.WebHost.UseSetting("urls", "http://127.0.0.1:0");
         builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options => options.LoginPath = "/login");
         builder.Services.AddAuthorization();
@@ -36,6 +38,16 @@ internal sealed class CookiePageHost(WebApplication app) : IAsyncDisposable
             await next(http);
         });
         app.UseAuthorization();
+        app.MapShalimarMutationTokenEndpoint();
+        app.MapMutation<BrowserQuoteRequest, BrowserQuoteResponse, BrowserQuoteRejection>("quoteOrder", "/quotes/{catalog}",
+            (request, http, cancellationToken) =>
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                host.MutationUsers.Enqueue(http.User.Identity!.Name!);
+                var count = request.Lines.Sum(line => line.Quantity);
+                return ValueTask.FromResult(MutationResult<BrowserQuoteResponse, BrowserQuoteRejection>.Success(
+                    new(request.Customer.Name, count, count * 4.50m)));
+            }).RequireAuthorization();
         app.MapGet("/", (HttpContext http) => http.RenderPage(new HomeProps("Welcome " + (http.User.Identity?.Name ?? "anonymous")), "Home")).AsComponent<HomeProps>();
         app.MapGet("/examples/{id}", (HttpContext http, string id) => http.RenderPage(
             new ExampleProps(id, http.User.Identity!.Name + "|" + http.Request.Query["q"]), "Example " + id)).AsComponent<ExampleProps>().RequireAuthorization();
@@ -61,3 +73,9 @@ internal sealed class CookiePageHost(WebApplication app) : IAsyncDisposable
     private sealed record ExampleProps(string Id, string Query);
     private sealed record AppContextModel(string Environment, string RequestPath);
 }
+
+internal sealed record BrowserQuoteRequest(BrowserQuoteCustomer Customer, IReadOnlyList<BrowserQuoteLine> Lines, Dictionary<string, string?> Notes);
+internal sealed record BrowserQuoteCustomer(string Name, string? Email);
+internal sealed record BrowserQuoteLine(string Product, int Quantity);
+internal sealed record BrowserQuoteResponse(string CustomerName, int ItemCount, decimal Total);
+internal sealed record BrowserQuoteRejection(string Code, string Message);

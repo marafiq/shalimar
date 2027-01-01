@@ -1,0 +1,26 @@
+  Shalimar.MSBuildTasks -> /workspace/scratch/judge-mutations/src/Shalimar.MSBuildTasks/bin/Debug/netstandard2.0/Shalimar.MSBuildTasks.dll
+  Shalimar.SourceGenerator -> /workspace/scratch/judge-mutations/src/Shalimar.SourceGenerator/bin/Debug/netstandard2.0/Shalimar.SourceGenerator.dll
+  Shalimar.Runtime -> /workspace/scratch/judge-mutations/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.SourceGenerator.Tests -> /workspace/scratch/judge-mutations/tests/Shalimar.SourceGenerator.Tests/bin/Debug/net10.0/Shalimar.SourceGenerator.Tests.dll
+Test run for /workspace/scratch/judge-mutations/tests/Shalimar.SourceGenerator.Tests/bin/Debug/net10.0/Shalimar.SourceGenerator.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.01] xUnit.net VSTest Adapter v3.0.0+e341b939fe (64-bit .NET 10.0.1)
+[xUnit.net 00:00:00.48]   Discovering: Shalimar.SourceGenerator.Tests
+[xUnit.net 00:00:01.84]   Discovered:  Shalimar.SourceGenerator.Tests
+[xUnit.net 00:00:02.04]   Starting:    Shalimar.SourceGenerator.Tests
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationFileLocalTests.FileLocalRootIsRejectedBeforeCatalogEmission [15 s]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationCatalogTests.PrivateGenericArgumentIsRejectedBeforeCatalogEmission(rootType: "Box<Hidden>") [15 s]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationCatalogTests.PrivateGenericArgumentIsRejectedBeforeCatalogEmission(rootType: "Hidden[]") [393 ms]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationIncrementalTests.RetainedDriverSuppressesAllArtifactsAndRecoversAfterUnsupportedInputEdit [16 s]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationInputTests.StringEnumInputMatchesFixedSerializer(value: "\"draft\"") [19 s]
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationInputTests.StringEnumInputMatchesFixedSerializer(value: "\"Draft, Published\"") [1 s]
+[xUnit.net 00:00:24.75]   Finished:    Shalimar.SourceGenerator.Tests
+  Passed Shalimar.SourceGenerator.Tests.JudgeMutationInputTests.StringEnumInputMatchesFixedSerializer(value: "\"0\"") [800 ms]
+
+Test Run Successful.
+Total tests: 7
+     Passed: 7
+ Total time: 30.2315 Seconds
