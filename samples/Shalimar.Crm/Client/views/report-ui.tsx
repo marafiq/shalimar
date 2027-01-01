@@ -117,7 +117,12 @@ export function RevenueChart({ rows }: { rows: Report['trend'] }) {
                     tickFormatter={tickMoney}
                 />
                 <Tooltip formatter={money} contentStyle={tooltipStyle} />
-                <Legend wrapperStyle={{ fontSize: 11, paddingTop: 12 }} />
+                <Legend
+                    formatter={(label) => (
+                        <span className="text-slate-600">{label}</span>
+                    )}
+                    wrapperStyle={{ fontSize: 11, paddingTop: 12 }}
+                />
                 <Bar
                     dataKey="revenue"
                     name="Won revenue"
@@ -288,7 +293,12 @@ export function TeamChart({ rows }: { rows: Report['owners'] }) {
                     axisLine={false}
                 />
                 <Tooltip formatter={money} contentStyle={tooltipStyle} />
-                <Legend wrapperStyle={{ fontSize: 11, paddingTop: 12 }} />
+                <Legend
+                    formatter={(label) => (
+                        <span className="text-slate-600">{label}</span>
+                    )}
+                    wrapperStyle={{ fontSize: 11, paddingTop: 12 }}
+                />
                 <Bar
                     dataKey="revenue"
                     name="Won revenue"

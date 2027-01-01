@@ -75,8 +75,9 @@ export default function Contacts() {
                         contact.email,
                         contact.role,
                         contact.companyId
-                            ? (companies.get(contact.companyId)?.name ?? '')
-                            : '',
+                            ? (companies.get(contact.companyId)?.name ??
+                              'Independent')
+                            : 'Independent',
                         ...contact.tags,
                     ]
                         .join(' ')
