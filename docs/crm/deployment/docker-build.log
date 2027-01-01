@@ -1,0 +1,168 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from crm-session.Dockerfile
+#1 transferring dockerfile: 1.11kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/oven/bun:1.5.0
+#2 ...
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#3 DONE 0.3s
+
+#4 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.101
+#4 DONE 0.4s
+
+#5 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#5 DONE 0.9s
+
+#2 [internal] load metadata for docker.io/oven/bun:1.5.0
+#2 DONE 1.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 159B done
+#6 DONE 0.1s
+
+#7 [bun 1/1] FROM docker.io/oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8
+#7 DONE 0.0s
+
+#8 [client 1/7] FROM docker.io/library/node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+#8 DONE 0.0s
+
+#9 [server 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0
+#9 DONE 0.0s
+
+#10 [runtime 1/4] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:482bca7e7729e4a3231f67968b91a9ae167943e8d9f1c9b3e8f4ec0216c3afeb
+#10 DONE 0.0s
+
+#11 [internal] load build context
+#11 transferring context: 6.22MB 0.9s done
+#11 DONE 0.9s
+
+#12 [client 2/7] COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+#12 CACHED
+
+#13 [client 3/7] WORKDIR /src
+#13 CACHED
+
+#14 [server 2/4] WORKDIR /src
+#14 CACHED
+
+#15 [server 3/4] COPY . .
+#15 ...
+
+#16 [client 4/7] COPY . .
+#16 DONE 16.0s
+
+#15 [server 3/4] COPY . .
+#15 DONE 25.7s
+
+#17 [server 4/4] RUN --mount=type=secret,id=proxy_ca,required=true SSL_CERT_FILE=/run/secrets/proxy_ca dotnet publish samples/Shalimar.Crm/Shalimar.Crm.csproj -c Release -o /app
+#17 6.290   Determining projects to restore...
+#17 12.79   Restored /src/src/Shalimar.Vite/Shalimar.Vite.csproj (in 1.29 sec).
+#17 12.89   Restored /src/src/Shalimar.Runtime/Shalimar.Runtime.csproj (in 15 ms).
+#17 20.75   Restored /src/samples/Shalimar.Crm/Shalimar.Crm.csproj (in 9.44 sec).
+#17 20.77   Restored /src/src/Shalimar.MSBuildTasks/Shalimar.MSBuildTasks.csproj (in 9.46 sec).
+#17 22.13   Restored /src/src/Shalimar.SourceGenerator/Shalimar.SourceGenerator.csproj (in 10.82 sec).
+#17 22.49   Restored /src/src/Shalimar.RoslynAnalyzer/Shalimar.RoslynAnalyzer.csproj (in 11.18 sec).
+#17 40.72   Shalimar.Runtime -> /src/src/Shalimar.Runtime/bin/Release/net10.0/Shalimar.Runtime.dll
+#17 42.77   Shalimar.Vite -> /src/src/Shalimar.Vite/bin/Release/net10.0/Shalimar.Vite.dll
+#17 48.19   Shalimar.RoslynAnalyzer -> /src/src/Shalimar.RoslynAnalyzer/bin/Release/netstandard2.0/Shalimar.RoslynAnalyzer.dll
+#17 50.03   Shalimar.SourceGenerator -> /src/src/Shalimar.SourceGenerator/bin/Release/netstandard2.0/Shalimar.SourceGenerator.dll
+#17 51.53   Shalimar.MSBuildTasks -> /src/src/Shalimar.MSBuildTasks/bin/Release/netstandard2.0/Shalimar.MSBuildTasks.dll
+#17 55.80   Shalimar.Crm -> /src/samples/Shalimar.Crm/bin/Release/net10.0/Shalimar.Crm.dll
+#17 56.00   Shalimar.Crm -> /app/
+#17 DONE 56.2s
+
+#18 [client 5/7] COPY --from=server /src/samples/Shalimar.Crm/Generated ./samples/Shalimar.Crm/Generated
+#18 ...
+
+#19 [runtime 2/4] WORKDIR /app
+#19 CACHED
+
+#20 [runtime 3/4] COPY --from=server /app .
+#20 ...
+
+#18 [client 5/7] COPY --from=server /src/samples/Shalimar.Crm/Generated ./samples/Shalimar.Crm/Generated
+#18 DONE 1.6s
+
+#21 [client 6/7] RUN --mount=type=secret,id=proxy_ca,required=true NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca bun install --frozen-lockfile
+#21 8.397 bun install v1.5.0 (9749a871a)
+#21 12.94 
+#21 12.94 + @tanstack/react-router@1.172.1
+#21 12.94 + @tanstack/virtual-file-routes@1.162.1
+#21 12.94 + typescript@5.9.3
+#21 12.94 
+#21 12.94 17 packages installed [4.57s]
+#21 DONE 13.1s
+
+#22 [client 7/7] RUN --mount=type=secret,id=proxy_ca,required=true cd samples/Shalimar.Crm && NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca bun install --frozen-lockfile && bun run build
+#22 ...
+
+#20 [runtime 3/4] COPY --from=server /app .
+#20 DONE 16.7s
+
+#22 [client 7/7] RUN --mount=type=secret,id=proxy_ca,required=true cd samples/Shalimar.Crm && NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca bun install --frozen-lockfile && bun run build
+#22 7.052 bun install v1.5.0 (9749a871a)
+#22 12.38 
+#22 12.38 + @tailwindcss/vite@4.1.18
+#22 12.38 + @tanstack/router-plugin@1.170.3
+#22 12.38 + @tanstack/virtual-file-routes@1.162.1
+#22 12.38 + @types/node@22.10.5
+#22 12.38 + @types/react@19.2.7
+#22 12.38 + @types/react-dom@19.2.3
+#22 12.38 + @vitejs/plugin-react@4.7.0
+#22 12.38 + tailwindcss@4.1.18
+#22 12.38 + typescript@5.9.3
+#22 12.38 + vite@6.4.1
+#22 12.38 + @dnd-kit/core@6.3.1
+#22 12.38 + @dnd-kit/utilities@3.2.2
+#22 12.38 + @fontsource-variable/inter@5.2.8
+#22 12.38 + @radix-ui/react-dropdown-menu@2.3.3
+#22 12.38 + @radix-ui/react-tabs@1.2.8
+#22 12.38 + @tanstack/react-router@1.172.1
+#22 12.38 + @tanstack/react-table@8.21.3
+#22 12.38 + lucide-react@0.468.0
+#22 12.38 + react@19.2.3
+#22 12.38 + react-dom@19.2.3
+#22 12.38 + recharts@3.11.3
+#22 12.38 
+#22 12.38 189 packages installed [5.33s]
+#22 12.48 $ vite build && tsc --noEmit
+#22 15.16 vite v6.4.1 building for production...
+#22 15.27 transforming...
+#22 32.15 ✓ 2396 modules transformed.
+#22 34.13 rendering chunks...
+#22 35.61 computing gzip size...
+#22 35.73 wwwroot/dist/.vite/manifest.json                                     3.59 kB │ gzip:   0.60 kB
+#22 35.73 wwwroot/dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2     10.25 kB
+#22 35.73 wwwroot/dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2      11.23 kB
+#22 35.73 wwwroot/dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2       18.75 kB
+#22 35.73 wwwroot/dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2          19.00 kB
+#22 35.73 wwwroot/dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2   25.96 kB
+#22 35.73 wwwroot/dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2          48.26 kB
+#22 35.73 wwwroot/dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2      85.07 kB
+#22 35.73 wwwroot/dist/assets/main-C1y8asir.css                               44.58 kB │ gzip:   9.92 kB
+#22 35.73 wwwroot/dist/assets/index-DYntelrl.js                                0.07 kB │ gzip:   0.08 kB
+#22 35.73 wwwroot/dist/assets/index-BKFap0hc.js                               32.72 kB │ gzip:  11.36 kB
+#22 35.73 wwwroot/dist/assets/Pipeline-BR_D9l-_.js                            58.93 kB │ gzip:  19.35 kB
+#22 35.73 wwwroot/dist/assets/Contacts-Dl5Kt9AH.js                           145.93 kB │ gzip:  45.75 kB
+#22 35.73 wwwroot/dist/assets/main-BGmlSSDc.js                               380.51 kB │ gzip: 117.57 kB
+#22 35.73 wwwroot/dist/assets/Reports-DSkTi08c.js                            515.63 kB │ gzip: 147.31 kB
+#22 35.73 
+#22 35.73 (!) Some chunks are larger than 500 kB after minification. Consider:
+#22 35.73 - Using dynamic import() to code-split the application
+#22 35.73 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+#22 35.73 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+#22 35.73 ✓ built in 20.49s
+#22 DONE 50.2s
+
+#23 [runtime 4/4] COPY --from=client /src/samples/Shalimar.Crm/wwwroot/dist ./wwwroot/dist
+#23 DONE 0.9s
+
+#24 exporting to image
+#24 exporting layers
+#24 exporting layers 0.3s done
+#24 writing image sha256:903d2c307ad95cd206b080b7373207d04271f5572d95b73cf3c41709a91af06f done
+#24 naming to docker.io/library/shalimar-crm:fly-workbench 0.0s done
+#24 DONE 0.3s

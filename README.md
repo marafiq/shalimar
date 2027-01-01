@@ -10,9 +10,11 @@ Shalimar is a .NET 10 + React framework that derives client contracts from C# en
 
 Explore the [CRM showcase](samples/Shalimar.Crm/README.md): seven Tailwind pages,
 typed C# domains, generated mutation contracts, and FluentValidation rules, with
-fictional data and browser-local edits. Build it with `bash scripts/build-crm.sh`.
+fictional data and browser-local edits. [Try the live CRM](https://shalimar-crm-marafiq.fly.dev/)
+or build it with `bash scripts/build-crm.sh`.
 The [verification record](docs/crm/verification.md) includes screenshots, independent
 reviews, test results, and deployment status.
+The [Fly.io delivery record](docs/crm/deployment/README.md) covers the public release.
 
 ---
 

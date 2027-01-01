@@ -1,0 +1,24 @@
+The push refers to repository [registry.fly.io/shalimar-crm-marafiq]
+929daebed87d: Preparing
+12dab5708883: Preparing
+3ce45995a883: Preparing
+ca8bb6847637: Preparing
+4782218af722: Preparing
+7836f3585f93: Preparing
+1c30f830ba84: Preparing
+89825478855a: Preparing
+abfaf422f1c1: Preparing
+7836f3585f93: Waiting
+1c30f830ba84: Waiting
+89825478855a: Waiting
+abfaf422f1c1: Waiting
+3ce45995a883: Pushed
+4782218af722: Pushed
+12dab5708883: Pushed
+929daebed87d: Pushed
+1c30f830ba84: Pushed
+ca8bb6847637: Pushed
+89825478855a: Pushed
+7836f3585f93: Pushed
+abfaf422f1c1: Pushed
+workbench-c6bab3d: digest: sha256:66287abb9e4d57934350027befbb849366dc9ae9a1cb72308a1c8772c52ea122 size: 2206

@@ -1,7 +1,7 @@
 app = "shalimar-crm-marafiq"
 primary_region = "iad"
 [build]
-  dockerfile = "samples/Shalimar.Crm/Dockerfile"
+  dockerfile = "Dockerfile"
 [env]
   ASPNETCORE_ENVIRONMENT = "Production"
   ASPNETCORE_URLS = "http://+:8080"
