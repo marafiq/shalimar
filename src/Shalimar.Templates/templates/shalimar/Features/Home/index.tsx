@@ -1,6 +1,6 @@
-interface HomeProps {
-    message: string
-}
+import type { ComponentProps } from '@generated/shalimar-types.g'
+
+type HomeProps = ComponentProps['homeProps']
 
 export default function Home({ message }: HomeProps) {
     return (

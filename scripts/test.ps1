@@ -66,11 +66,17 @@ if ($runIntegration) {
     $env:ASPNETCORE_ENVIRONMENT = "Production"
 
     $logFile = Join-Path $AppDir "app.log"
+    $appDll = Join-Path $AppDir "bin/Debug/net10.0/Shalimar.IntegrationApp.dll"
+    if (-not (Test-Path $appDll)) { Pop-Location; throw "IntegrationApp assembly missing. Run scripts/integration.ps1 first." }
+    # Refuse to test an old server accidentally. Only this process owns the test app.
+    $probe = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $Port)
+    try { $probe.Start() } catch { Pop-Location; throw "Integration port $Port is already in use. Stop the previous test app or choose -Port." }
+    finally { $probe.Stop() }
     # Cross-platform: use Start-Process without -WindowStyle on non-Windows
     if ($IsWindows) {
-        $process = Start-Process dotnet -ArgumentList "run","--no-build" -PassThru -RedirectStandardOutput $logFile -RedirectStandardError "$logFile.err" -WindowStyle Hidden
+        $process = Start-Process dotnet -ArgumentList "exec", "`"$appDll`"" -PassThru -RedirectStandardOutput $logFile -RedirectStandardError "$logFile.err" -WindowStyle Hidden
     } else {
-        $process = Start-Process dotnet -ArgumentList "run","--no-build" -PassThru -RedirectStandardOutput $logFile -RedirectStandardError "$logFile.err"
+        $process = Start-Process dotnet -ArgumentList "exec", "`"$appDll`"" -PassThru -RedirectStandardOutput $logFile -RedirectStandardError "$logFile.err"
     }
 
     # Wait for app to be ready
@@ -78,9 +84,10 @@ if ($runIntegration) {
     Write-Host "  Waiting for app to start..."
     for ($i = 0; $i -lt 30; $i++) {
         Start-Sleep 1
+        if ($process.HasExited) { break }
         try {
             $response = Invoke-WebRequest "http://localhost:$Port" -UseBasicParsing -TimeoutSec 2 -ErrorAction SilentlyContinue
-            if ($response.StatusCode -eq 200) {
+            if ($response.StatusCode -eq 200 -and -not $process.HasExited) {
                 $ready = $true
                 break
             }
@@ -88,7 +95,7 @@ if ($runIntegration) {
     }
 
     if (-not $ready) {
-        if (-not $process.HasExited) { $process.Kill() }
+        if (-not $process.HasExited) { $process.Kill($true); $process.WaitForExit() }
         Pop-Location
         Write-Host "App log:" -ForegroundColor Yellow
         if (Test-Path $logFile) { Get-Content $logFile -Tail 20 }
@@ -106,7 +113,7 @@ if ($runIntegration) {
         $testResult = $LASTEXITCODE
     } finally {
         Write-Host "  Stopping IntegrationApp..."
-        if (-not $process.HasExited) { $process.Kill() }
+        if (-not $process.HasExited) { $process.Kill($true); $process.WaitForExit() }
     }
 
     if ($testResult -ne 0) { throw "Integration tests failed" }

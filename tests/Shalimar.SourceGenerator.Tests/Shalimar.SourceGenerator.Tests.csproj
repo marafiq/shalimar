@@ -17,5 +17,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Shalimar.SourceGenerator\Shalimar.SourceGenerator.csproj" />
+    <ProjectReference Include="..\..\src\Shalimar.Runtime\Shalimar.Runtime.csproj" />
+    <ProjectReference Include="..\..\src\Shalimar.MSBuildTasks\Shalimar.MSBuildTasks.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 </Project>

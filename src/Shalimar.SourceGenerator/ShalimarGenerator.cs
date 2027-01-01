@@ -6,339 +6,123 @@ using System.Text;
 
 namespace Shalimar.SourceGenerator;
 
-/// <summary>
-/// Roslyn source generator that produces C# routes and TypeScript types.
-/// TypeScript is embedded in C# files within /* SHALIMAR_TS: filename */ ... /* END_SHALIMAR_TS */ blocks.
-/// </summary>
+/// <summary>Compiles server contracts atomically into C# and TypeScript artifacts.</summary>
 [Generator]
-public class ShalimarGenerator : IIncrementalGenerator
+public sealed class ShalimarGenerator : IIncrementalGenerator
 {
+    private static readonly DiagnosticDescriptor Conflict = new(
+        "SHALIMAR102", "Ambiguous component contract", "{0}", "Shalimar",
+        DiagnosticSeverity.Error, true);
+
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
-        // Find all invocations of AsComponent<T>()
-        var componentCalls = context.SyntaxProvider
-            .CreateSyntaxProvider(
-                predicate: static (node, _) => IsAsComponentCall(node),
-                transform: static (ctx, _) => GetComponentInfo(ctx))
-            .Where(static info => info is not null)
-            .Collect();
-
-        // Combine with compilation
-        var compilationAndComponents = context.CompilationProvider.Combine(componentCalls);
-
-        // Generate output
-        context.RegisterSourceOutput(compilationAndComponents, Execute);
-    }
-
-    private static bool IsAsComponentCall(SyntaxNode node)
-    {
-        return node is InvocationExpressionSyntax invocation &&
-               invocation.Expression is MemberAccessExpressionSyntax memberAccess &&
-               memberAccess.Name.Identifier.Text == "AsComponent";
-    }
-
-    private static ComponentInfo? GetComponentInfo(GeneratorSyntaxContext context)
-    {
-        var invocation = (InvocationExpressionSyntax)context.Node;
-        var memberAccess = (MemberAccessExpressionSyntax)invocation.Expression;
-
-        // Get the generic type argument
-        if (memberAccess.Name is not GenericNameSyntax genericName ||
-            genericName.TypeArgumentList.Arguments.Count != 1)
-            return null;
-
-        var typeArg = genericName.TypeArgumentList.Arguments[0];
-        var typeSymbol = context.SemanticModel.GetTypeInfo(typeArg).Type;
-
-        if (typeSymbol is null)
-            return null;
-
-        // Try to find the route path from the MapGet/MapPost call
-        var routePath = FindRoutePath(invocation);
-
-        return new ComponentInfo(
-            typeSymbol.Name,
-            typeSymbol.ContainingNamespace?.ToDisplayString() ?? "",
-            routePath ?? "/",
-            GetProperties(typeSymbol));
-    }
-
-    private static string? FindRoutePath(InvocationExpressionSyntax invocation)
-    {
-        // Walk up to find MapGet("/path", ...) or similar
-        var current = invocation.Parent;
-        while (current is not null)
-        {
-            if (current is InvocationExpressionSyntax parentInvocation &&
-                parentInvocation.Expression is MemberAccessExpressionSyntax parentMember &&
-                parentMember.Name.Identifier.Text.StartsWith("Map"))
+        var candidates = context.SyntaxProvider.CreateSyntaxProvider(
+            static (node, _) => node is InvocationExpressionSyntax invocation && invocation.Expression switch
             {
-                var args = parentInvocation.ArgumentList.Arguments;
-                if (args.Count > 0 &&
-                    args[0].Expression is LiteralExpressionSyntax literal)
-                {
-                    return literal.Token.ValueText;
-                }
-            }
-            current = current.Parent;
-        }
-        return null;
+                MemberAccessExpressionSyntax access => access.Name.Identifier.ValueText == "AsComponent",
+                MemberBindingExpressionSyntax binding => binding.Name.Identifier.ValueText == "AsComponent",
+                SimpleNameSyntax name => name.Identifier.ValueText == "AsComponent",
+                _ => false
+            },
+            static (ctx, _) => Analyze(ctx)).Collect();
+        context.RegisterSourceOutput(context.CompilationProvider.Combine(candidates),
+            static (ctx, input) => Emit(ctx, input.Left, input.Right));
     }
 
-    private static ImmutableArray<PropertyInfo> GetProperties(ITypeSymbol type)
+    private static Candidate Analyze(GeneratorSyntaxContext context)
     {
-        var properties = ImmutableArray.CreateBuilder<PropertyInfo>();
-        foreach (var member in type.GetMembers())
-        {
-            if (member is IPropertySymbol prop && prop.DeclaredAccessibility == Accessibility.Public)
-            {
-                properties.Add(new PropertyInfo(
-                    prop.Name,
-                    GetTypeScriptType(prop.Type)));
-            }
-        }
-        return properties.ToImmutable();
+        var diagnostics = new List<Diagnostic>();
+        RouteContractCompiler.TryCompile(context, diagnostics.Add, out var contract);
+        return new Candidate(contract, diagnostics.ToImmutableArray());
     }
 
-    private static string GetTypeScriptType(ITypeSymbol type)
+    private static void Emit(SourceProductionContext context, Compilation compilation,
+        ImmutableArray<Candidate> candidates)
     {
-        return type.SpecialType switch
+        var failed = false;
+        void Report(Diagnostic diagnostic)
         {
-            SpecialType.System_String => "string",
-            SpecialType.System_Int32 or SpecialType.System_Int64 or
-            SpecialType.System_Single or SpecialType.System_Double or
-            SpecialType.System_Decimal => "number",
-            SpecialType.System_Boolean => "boolean",
-            _ => type.Name.ToLowerInvariant()
-        };
+            context.ReportDiagnostic(diagnostic);
+            failed |= diagnostic.Severity == DiagnosticSeverity.Error;
+        }
+        foreach (var candidate in candidates)
+            foreach (var diagnostic in candidate.Diagnostics)
+                Report(diagnostic);
+
+        var contracts = candidates.Where(c => c.Contract != null).Select(c => c.Contract!)
+            .OrderBy(c => c.Path, StringComparer.Ordinal)
+            .ThenBy(c => c.PropsType.ToDisplayString(), StringComparer.Ordinal).ToList();
+        var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var names = new HashSet<string>(StringComparer.Ordinal);
+        var types = new TypeContractCompiler(compilation, Report);
+        var propsMap = new StringBuilder("export interface ComponentProps {\n");
+        foreach (var contract in contracts)
+        {
+            context.CancellationToken.ThrowIfCancellationRequested();
+            if (!paths.Add(RouteShape(contract)))
+                Report(Diagnostic.Create(Conflict, contract.Location,
+                    $"Multiple component endpoints map to client route '{contract.ClientPath}'. Use a unique client route."));
+            var helperName = char.ToLowerInvariant(contract.PropsType.Name[0]) + contract.PropsType.Name.Substring(1);
+            if (contract.PropsType.Name is "Routes" or "Equals" or "ReferenceEquals" or "GetHashCode" or "GetType" or "ToString" or "MemberwiseClone" or "Finalize")
+                Report(Diagnostic.Create(Conflict, contract.Location,
+                    $"Props name '{contract.PropsType.Name}' conflicts with the generated Routes API. Use a distinct props name."));
+            if (!names.Add(helperName))
+                Report(Diagnostic.Create(Conflict, contract.Location,
+                    $"Component name '{contract.PropsType.Name}' is shared by multiple endpoints. Use distinct component props names."));
+            if (!types.TryCompile(contract.PropsType, contract.Location, out var typeName))
+                failed = true;
+            propsMap.Append("    ").Append(Quote(char.ToLowerInvariant(contract.PropsType.Name[0]) + contract.PropsType.Name.Substring(1)))
+                .Append(": ").Append(typeName).AppendLine(";");
+        }
+        propsMap.AppendLine("}");
+        // Never publish a partially valid contract. A diagnostic blocks every artifact.
+        if (failed) return;
+
+        var csharp = new StringBuilder("// <auto-generated/>\n#nullable enable\nnamespace Shalimar.Generated;\n\npublic static class Routes\n{\n");
+        var helpers = new StringBuilder("export const paths = {\n");
+        var definitions = new StringBuilder("export const routeDefs = {\n");
+        var routes = new StringBuilder("import { rootRoute, index, route } from '@tanstack/virtual-file-routes'\n\nexport const routes = rootRoute('Client/root.tsx', [\n");
+        foreach (var contract in contracts)
+        {
+            var name = contract.PropsType.Name;
+            var clientName = char.ToLowerInvariant(name[0]) + name.Substring(1);
+            csharp.AppendLine(RouteContractCompiler.EmitCSharpHelper(contract, name));
+            helpers.AppendLine(RouteContractCompiler.EmitTypeScriptHelper(contract, clientName));
+            definitions.Append("    [").Append(Quote(clientName)).Append("]: ").Append(Quote(contract.Path)).AppendLine(",");
+            routes.Append("    ");
+            if (contract.ClientPath == "/") routes.Append("index(").Append(Quote(contract.JsxFile));
+            else routes.Append("route(").Append(Quote(contract.ClientPath.TrimStart('/'))).Append(", ").Append(Quote(contract.JsxFile));
+            routes.AppendLine("),");
+        }
+        csharp.AppendLine("}");
+        helpers.AppendLine("} as const;");
+        definitions.AppendLine("} as const;");
+        routes.AppendLine("])");
+        context.AddSource("Routes.g.cs", SourceText.From(csharp.ToString(), Encoding.UTF8));
+        AddTypeScript(context, "ShalimarTypes", "shalimar-types.g.ts", types.EmitTypeScript() + "\n" + propsMap);
+        AddTypeScript(context, "ShalimarPaths", "shalimar-paths.g.ts", helpers.ToString());
+        AddTypeScript(context, "ShalimarRouteDefs", "shalimar-route-defs.g.ts", definitions.ToString());
+        AddTypeScript(context, "ShalimarRoutes", "shalimar-routes.g.ts", routes.ToString());
     }
 
-    private static void Execute(
-        SourceProductionContext context,
-        (Compilation Compilation, ImmutableArray<ComponentInfo?> Components) source)
+    private static string RouteShape(ComponentContract contract) => "/" + string.Join("/",
+        contract.Segments.Select(s => s.Parameter == null ? s.Literal : s.Parameter.CatchAll != 0 ? "*" : s.Parameter.Optional ? "?" : "$"));
+
+    private static string Quote(string value) => TypeContractCompiler.Quote(value);
+
+    private static void AddTypeScript(SourceProductionContext context, string hint, string fileName, string content)
     {
-        var components = source.Components
-            .Where(c => c is not null)
-            .Cast<ComponentInfo>()
-            .ToList();
-
-        // Generate C# routes
-        GenerateCSharpRoutes(context, components);
-
-        // Generate TypeScript embedded in C# files (for MSBuild task to extract)
-        GenerateTypeScriptTypesEmbedded(context, components);
-        GenerateTypeScriptRoutesEmbedded(context, components);
-        GenerateTypeScriptRouteDefsEmbedded(context, components);
-        GenerateTypeScriptPathsEmbedded(context, components);
+        // A route or JSON property may contain a comment terminator. Escaping the slash
+        // preserves its JS string value without closing the transport's C# block comment.
+        content = content.Replace("*/", "*\\u002f");
+        var source = "// <auto-generated/>\n/*\nSHALIMAR_TS: " + fileName +
+            "\n// Generated by Shalimar - DO NOT EDIT\n" + content + "\nEND_SHALIMAR_TS\n*/\n";
+        context.AddSource(hint + ".g.cs", SourceText.From(source, Encoding.UTF8));
     }
 
-    private static void GenerateCSharpRoutes(
-        SourceProductionContext context,
-        List<ComponentInfo> components)
+    private sealed class Candidate(ComponentContract? contract, ImmutableArray<Diagnostic> diagnostics)
     {
-        var sb = new StringBuilder();
-        sb.AppendLine("// <auto-generated/>");
-        sb.AppendLine("namespace Shalimar.Generated;");
-        sb.AppendLine();
-        sb.AppendLine("public static class Routes");
-        sb.AppendLine("{");
-
-        foreach (var component in components)
-        {
-            sb.AppendLine($"    public static string {component.TypeName} => \"{component.Path}\";");
-        }
-
-        if (components.Count == 0)
-        {
-            sb.AppendLine("    // No routes defined yet");
-        }
-
-        sb.AppendLine("}");
-
-        context.AddSource("Routes.g.cs", SourceText.From(sb.ToString(), Encoding.UTF8));
-    }
-
-    private static void GenerateTypeScriptTypesEmbedded(
-        SourceProductionContext context,
-        List<ComponentInfo> components)
-    {
-        var tsSb = new StringBuilder();
-        tsSb.AppendLine("// Generated by Shalimar - DO NOT EDIT");
-        tsSb.AppendLine();
-
-        foreach (var component in components)
-        {
-            tsSb.AppendLine($"export interface {component.TypeName} {{");
-            foreach (var prop in component.Properties)
-            {
-                var camelName = char.ToLowerInvariant(prop.Name[0]) + prop.Name.Substring(1);
-                tsSb.AppendLine($"    {camelName}: {prop.TypeScriptType};");
-            }
-            tsSb.AppendLine("}");
-            tsSb.AppendLine();
-        }
-
-        if (components.Count == 0)
-        {
-            tsSb.AppendLine("// No types generated yet - add routes with .AsComponent<T>()");
-        }
-
-        // Embed TypeScript in block comment (valid C#)
-        var csSb = new StringBuilder();
-        csSb.AppendLine("// <auto-generated/>");
-        csSb.AppendLine("/*");
-        csSb.AppendLine("SHALIMAR_TS: shalimar-types.g.ts");
-        csSb.Append(tsSb);
-        csSb.AppendLine("END_SHALIMAR_TS");
-        csSb.AppendLine("*/");
-
-        context.AddSource("ShalimarTypes.g.cs", SourceText.From(csSb.ToString(), Encoding.UTF8));
-    }
-
-    private static void GenerateTypeScriptRoutesEmbedded(
-        SourceProductionContext context,
-        List<ComponentInfo> components)
-    {
-        var tsSb = new StringBuilder();
-        tsSb.AppendLine("// Generated by Shalimar - DO NOT EDIT");
-        tsSb.AppendLine("import { rootRoute, index, route } from '@tanstack/virtual-file-routes'");
-        tsSb.AppendLine();
-        tsSb.AppendLine("export const routes = rootRoute('Client/root.tsx', [");
-
-        foreach (var component in components)
-        {
-            // Derive feature name from props type (e.g., HomeProps -> Home)
-            var featureName = component.TypeName;
-            if (featureName.EndsWith("Props"))
-                featureName = featureName.Substring(0, featureName.Length - 5);
-
-            var featurePath = $"Features/{featureName}/route.tsx";
-            if (component.Path == "/")
-            {
-                tsSb.AppendLine($"    index('{featurePath}'),");
-            }
-            else
-            {
-                var routePath = component.Path.TrimStart('/');
-                tsSb.AppendLine($"    route('{routePath}', '{featurePath}'),");
-            }
-        }
-
-        if (components.Count == 0)
-        {
-            tsSb.AppendLine("    index('Features/Home/route.tsx'),");
-        }
-
-        tsSb.AppendLine("])");
-
-        // Embed TypeScript in block comment (valid C#)
-        var csSb = new StringBuilder();
-        csSb.AppendLine("// <auto-generated/>");
-        csSb.AppendLine("/*");
-        csSb.AppendLine("SHALIMAR_TS: shalimar-routes.g.ts");
-        csSb.Append(tsSb);
-        csSb.AppendLine("END_SHALIMAR_TS");
-        csSb.AppendLine("*/");
-
-        context.AddSource("ShalimarRoutes.g.cs", SourceText.From(csSb.ToString(), Encoding.UTF8));
-    }
-
-    private static void GenerateTypeScriptRouteDefsEmbedded(
-        SourceProductionContext context,
-        List<ComponentInfo> components)
-    {
-        var tsSb = new StringBuilder();
-        tsSb.AppendLine("// Generated by Shalimar - DO NOT EDIT");
-        tsSb.AppendLine("// Route definitions for type-safe navigation");
-        tsSb.AppendLine();
-        tsSb.AppendLine("export const routeDefs = {");
-
-        foreach (var component in components)
-        {
-            var camelName = char.ToLowerInvariant(component.TypeName[0]) + component.TypeName.Substring(1);
-            tsSb.AppendLine($"    {camelName}: '{component.Path}',");
-        }
-
-        if (components.Count == 0)
-        {
-            tsSb.AppendLine("    home: '/',");
-        }
-
-        tsSb.AppendLine("} as const;");
-
-        // Embed TypeScript in block comment (valid C#)
-        var csSb = new StringBuilder();
-        csSb.AppendLine("// <auto-generated/>");
-        csSb.AppendLine("/*");
-        csSb.AppendLine("SHALIMAR_TS: shalimar-route-defs.g.ts");
-        csSb.Append(tsSb);
-        csSb.AppendLine("END_SHALIMAR_TS");
-        csSb.AppendLine("*/");
-
-        context.AddSource("ShalimarRouteDefs.g.cs", SourceText.From(csSb.ToString(), Encoding.UTF8));
-    }
-
-    private static void GenerateTypeScriptPathsEmbedded(
-        SourceProductionContext context,
-        List<ComponentInfo> components)
-    {
-        var tsSb = new StringBuilder();
-        tsSb.AppendLine("// Generated by Shalimar - DO NOT EDIT");
-        tsSb.AppendLine("// Type-safe path helpers");
-        tsSb.AppendLine();
-        tsSb.AppendLine("export const paths = {");
-
-        foreach (var component in components)
-        {
-            var camelName = char.ToLowerInvariant(component.TypeName[0]) + component.TypeName.Substring(1);
-            tsSb.AppendLine($"    {camelName}: () => '{component.Path}' as const,");
-        }
-
-        if (components.Count == 0)
-        {
-            tsSb.AppendLine("    home: () => '/' as const,");
-        }
-
-        tsSb.AppendLine("};");
-
-        // Embed TypeScript in block comment (valid C#)
-        var csSb = new StringBuilder();
-        csSb.AppendLine("// <auto-generated/>");
-        csSb.AppendLine("/*");
-        csSb.AppendLine("SHALIMAR_TS: shalimar-paths.g.ts");
-        csSb.Append(tsSb);
-        csSb.AppendLine("END_SHALIMAR_TS");
-        csSb.AppendLine("*/");
-
-        context.AddSource("ShalimarPaths.g.cs", SourceText.From(csSb.ToString(), Encoding.UTF8));
-    }
-
-    // Using classes instead of records for netstandard2.0 compatibility
-    private sealed class ComponentInfo
-    {
-        public string TypeName { get; }
-        public string Namespace { get; }
-        public string Path { get; }
-        public ImmutableArray<PropertyInfo> Properties { get; }
-
-        public ComponentInfo(string typeName, string ns, string path, ImmutableArray<PropertyInfo> properties)
-        {
-            TypeName = typeName;
-            Namespace = ns;
-            Path = path;
-            Properties = properties;
-        }
-    }
-
-    private sealed class PropertyInfo
-    {
-        public string Name { get; }
-        public string TypeScriptType { get; }
-
-        public PropertyInfo(string name, string typeScriptType)
-        {
-            Name = name;
-            TypeScriptType = typeScriptType;
-        }
+        public ComponentContract? Contract { get; } = contract;
+        public ImmutableArray<Diagnostic> Diagnostics { get; } = diagnostics;
     }
 }

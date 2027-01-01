@@ -104,6 +104,16 @@ For framework development, the ideal local loop is:
 
 ---
 
+## Contract compiler
+
+The implemented contract compiler generates deterministic C# and TypeScript routes
+and JSON wire types from semantic C# declarations, including complex DTO graphs.
+Unsupported or ambiguous contracts fail the build instead of producing guessed output.
+See [the supported contract surface and verification model](docs/contracts.md).
+
+The feature list below describes the broader framework vision; data modes, validation
+schemas, mutation hooks, and subscriptions are not yet delivered by this compiler.
+
 ## Features
 
 **Zero Magic Strings**  

@@ -35,82 +35,54 @@ public class ExtractTypeScript : MSBuildTask
                 Log.LogMessage(MessageImportance.Normal, "Shalimar: Created directory {0}", OutputDirectory);
             }
 
-            var extractedCount = 0;
-
-            // Look in the source generator output directory
-            // Source generators output to: obj/Debug/net10.0/generated/Shalimar.SourceGenerator/Shalimar.SourceGenerator.ShalimarGenerator/
-            var generatorOutputDir = Path.Combine(
-                IntermediateDirectory,
-                "generated",
-                "Shalimar.SourceGenerator",
-                "Shalimar.SourceGenerator.ShalimarGenerator");
-
-            if (Directory.Exists(generatorOutputDir))
+            // Read only this generator's output. Broad recursive fallback scans can
+            // accidentally publish artifacts from another target framework or build.
+            var generatorOutputDir = Path.Combine(IntermediateDirectory, "generated",
+                "Shalimar.SourceGenerator", "Shalimar.SourceGenerator.ShalimarGenerator");
+            if (!Directory.Exists(generatorOutputDir))
             {
-                foreach (var csFile in Directory.GetFiles(generatorOutputDir, "*.cs"))
-                {
-                    var content = File.ReadAllText(csFile);
-                    foreach (var block in ParseTypeScriptBlocks(content))
-                    {
-                        var filename = block.FileName;
-                        var tsContent = block.Content;
-                        var targetPath = Path.Combine(OutputDirectory, filename);
+                Log.LogError("Shalimar: Contract generator output is missing at {0}. Enable EmitCompilerGeneratedFiles and compile before extraction.", generatorOutputDir);
+                return false;
+            }
 
-                        // Only write if content changed
-                        if (!File.Exists(targetPath) || File.ReadAllText(targetPath) != tsContent)
-                        {
-                            File.WriteAllText(targetPath, tsContent);
-                            Log.LogMessage(MessageImportance.Normal, "Shalimar: Extracted {0}", filename);
-                            extractedCount++;
-                        }
+            var artifacts = new SortedDictionary<string, string>(StringComparer.Ordinal);
+            foreach (var csFile in Directory.GetFiles(generatorOutputDir, "*.cs"))
+            {
+                foreach (var block in ParseTypeScriptBlocks(File.ReadAllText(csFile)))
+                {
+                    if (Path.GetFileName(block.FileName) != block.FileName ||
+                        block.FileName.IndexOfAny(new[] { '/', '\\', ':' }) >= 0 ||
+                        !block.FileName.StartsWith("shalimar-", StringComparison.Ordinal) ||
+                        !block.FileName.EndsWith(".g.ts", StringComparison.Ordinal))
+                    {
+                        Log.LogError("Shalimar: Invalid generated artifact filename: {0}", block.FileName);
+                        return false;
                     }
+                    if (artifacts.ContainsKey(block.FileName))
+                    {
+                        Log.LogError("Shalimar: Duplicate generated artifact: {0}", block.FileName);
+                        return false;
+                    }
+                    artifacts.Add(block.FileName, block.Content);
                 }
             }
-            else
+            var required = new[] { "shalimar-types.g.ts", "shalimar-paths.g.ts",
+                "shalimar-routes.g.ts", "shalimar-route-defs.g.ts" };
+            foreach (var file in required)
             {
-                Log.LogMessage(MessageImportance.Low, "Shalimar: Generator output directory not found at {0}", generatorOutputDir);
-            }
-
-            // Also check alternate locations (some SDKs use different paths)
-            var altPaths = new[]
-            {
-                Path.Combine(IntermediateDirectory, "generated"),
-                IntermediateDirectory
-            };
-
-            foreach (var altPath in altPaths)
-            {
-                if (!Directory.Exists(altPath))
-                    continue;
-
-                foreach (var csFile in Directory.GetFiles(altPath, "Shalimar*.g.cs", SearchOption.AllDirectories))
+                if (!artifacts.ContainsKey(file))
                 {
-                    var content = File.ReadAllText(csFile);
-                    foreach (var block in ParseTypeScriptBlocks(content))
-                    {
-                        var filename = block.FileName;
-                        var tsContent = block.Content;
-                        var targetPath = Path.Combine(OutputDirectory, filename);
-
-                        if (!File.Exists(targetPath) || File.ReadAllText(targetPath) != tsContent)
-                        {
-                            File.WriteAllText(targetPath, tsContent);
-                            Log.LogMessage(MessageImportance.Normal, "Shalimar: Extracted {0}", filename);
-                            extractedCount++;
-                        }
-                    }
+                    Log.LogError("Shalimar: Incomplete contract output; missing {0}. No TypeScript was published.", file);
+                    return false;
                 }
             }
-
-            if (extractedCount > 0)
+            foreach (var artifact in artifacts)
             {
-                Log.LogMessage(MessageImportance.High, "Shalimar: Extracted {0} TypeScript file(s) to {1}", extractedCount, OutputDirectory);
+                var targetPath = Path.Combine(OutputDirectory, artifact.Key);
+                if (!File.Exists(targetPath) || File.ReadAllText(targetPath) != artifact.Value)
+                    File.WriteAllText(targetPath, artifact.Value);
             }
-            else
-            {
-                // This is normal on first build before source generator runs
-                Log.LogMessage(MessageImportance.Normal, "Shalimar: No TypeScript files to extract (this is normal on first build)");
-            }
+            Log.LogMessage(MessageImportance.Normal, "Shalimar: Published {0} validated contract artifacts", artifacts.Count);
 
             return true;
         }
