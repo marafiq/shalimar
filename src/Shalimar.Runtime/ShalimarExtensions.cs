@@ -49,6 +49,17 @@ public static class ShalimarExtensions
         return app;
     }
 
+    /// <summary>
+    /// Creates a page result with an explicit context and props. Their declared generic
+    /// types must exactly match AddShalimar and AsComponent; neither root may be null.
+    /// Serialization and representation negotiation occur when the result executes.
+    /// </summary>
+    /// <remarks>
+    /// This compatibility API returns Task&lt;IResult&gt;. In Minimal APIs use an async
+    /// block with an explicit return, so RequestDelegate does not discard the result:
+    /// <code>async (HttpContext http) => { return await http.RenderComponent(context, props); }</code>
+    /// Prefer RenderPage when using the configured application context factory.
+    /// </remarks>
     public static Task<IResult> RenderComponent<TContext, TProps>(this HttpContext http,
         TContext context, TProps props, string title = "Shalimar App") where TContext : class
     {
@@ -61,6 +72,16 @@ public static class ShalimarExtensions
         return Task.FromResult<IResult>(new ShalimarPageResult<TContext, TProps>(context, props, title));
     }
 
+    /// <summary>
+    /// Creates a page result using the configured synchronous or asynchronous context
+    /// factory. Props must match the selected AsComponent endpoint and be non-null.
+    /// </summary>
+    /// <remarks>
+    /// Returns IResult synchronously for ordinary Minimal API handlers. The context
+    /// factory runs during ExecuteAsync after endpoint filters, using the request
+    /// service scope and RequestAborted. HTML and navigation JSON serialize the same
+    /// versioned envelope; serialization completes before any response bytes are written.
+    /// </remarks>
     public static IResult RenderPage<TProps>(this HttpContext http, TProps props, string title = "Shalimar App")
     {
         http.RequestAborted.ThrowIfCancellationRequested();

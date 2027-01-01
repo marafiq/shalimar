@@ -5,12 +5,12 @@ namespace Shalimar;
 /// <summary>Renders the document shell from the same serialized envelope returned for navigation.</summary>
 public sealed class ShellRenderer
 {
-    internal string Render(string pageJson, string title, AssetSnapshot assets, string pathBase)
+    internal ShellParts RenderParts(string title, AssetSnapshot assets, string pathBase)
     {
         static string Escape(string value) => HtmlEncoder.Default.Encode(value);
         var css = string.Join("\n", assets.CssPaths.Select(path => $"<link rel=\"stylesheet\" href=\"{Escape(pathBase + path)}\">"));
         var hmr = assets.Development ? $"<script type=\"module\" src=\"{Escape(pathBase + "/@vite/client")}\"></script>" : "";
-        return $$"""
+        var prefix = $$"""
             <!DOCTYPE html>
             <html lang="en">
             <head>
@@ -21,11 +21,17 @@ public sealed class ShellRenderer
             </head>
             <body>
                 <div id="root"></div>
-                <script id="{{ShalimarProtocol.BootstrapId}}" type="application/json">{{pageJson}}</script>
+                <script id="{{ShalimarProtocol.BootstrapId}}" type="application/json">
+            """;
+        var suffix = $$"""
+            </script>
                 {{hmr}}
                 <script type="module" src="{{Escape(pathBase + assets.ScriptPath)}}"></script>
             </body>
             </html>
             """;
+        return new ShellParts(prefix, suffix);
     }
 }
+
+internal sealed record ShellParts(string Prefix, string Suffix);

@@ -1,4 +1,4 @@
-using System.Text;
+using System.IO.Pipelines;
 using System.Text.Json;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Extensions;
@@ -43,22 +43,45 @@ internal sealed class ShalimarPageResult<TContext, TProps>(TContext context, TPr
             return;
         }
         var envelope = new PageEnvelope<TContext, TProps>(metadata.ComponentId, url, title, assets.Version, context, props);
-        using var buffer = new MemoryStream();
-        await JsonSerializer.SerializeAsync(buffer, envelope, ShalimarProtocol.Json, token);
-        token.ThrowIfCancellationRequested();
-        if (representation == PageRepresentation.Json)
+        // Buffer the complete envelope before touching the response. A disabled pause
+        // threshold is intentional: there is no reader until serialization succeeds.
+        // Pipe's framework-owned pool avoids repeated contiguous payload allocations.
+        var buffer = new Pipe(new PipeOptions(pauseWriterThreshold: 0, resumeWriterThreshold: 0,
+            useSynchronizationContext: false));
+        var writerCompleted = false;
+        try
         {
-            http.Response.ContentType = ShalimarProtocol.MediaType;
-            http.Response.ContentLength = buffer.Length;
-            buffer.Position = 0;
-            await buffer.CopyToAsync(http.Response.Body, token);
+            await JsonSerializer.SerializeAsync(buffer.Writer, envelope, ShalimarProtocol.Json, token);
+            await buffer.Writer.CompleteAsync();
+            writerCompleted = true;
+            var read = await buffer.Reader.ReadAsync(token);
+            token.ThrowIfCancellationRequested();
+            if (read.IsCanceled) throw new OperationCanceledException(token);
+            var bytes = read.Buffer;
+            ShellParts? shell = null;
+            if (representation == PageRepresentation.Json)
+            {
+                http.Response.ContentType = ShalimarProtocol.MediaType;
+                http.Response.ContentLength = bytes.Length;
+            }
+            else
+            {
+                shell = http.RequestServices.GetRequiredService<ShellRenderer>()
+                    .RenderParts(title, assets, http.Request.PathBase.ToUriComponent());
+                http.Response.ContentType = "text/html; charset=utf-8";
+                await http.Response.WriteAsync(shell.Prefix, token);
+            }
+            foreach (var segment in bytes)
+                await http.Response.Body.WriteAsync(segment, token);
+            if (shell != null) await http.Response.WriteAsync(shell.Suffix, token);
+            buffer.Reader.AdvanceTo(bytes.End);
         }
-        else
+        finally
         {
-            var json = Encoding.UTF8.GetString(buffer.GetBuffer(), 0, checked((int)buffer.Length));
-            var html = http.RequestServices.GetRequiredService<ShellRenderer>().Render(json, title, assets, http.Request.PathBase.ToUriComponent());
-            http.Response.ContentType = "text/html; charset=utf-8";
-            await http.Response.WriteAsync(html, token);
+            // Release rented buffers even when serialization, response writing, or
+            // cancellation fails before the reader has consumed any of the sequence.
+            try { if (!writerCompleted) await buffer.Writer.CompleteAsync(); }
+            finally { await buffer.Reader.CompleteAsync(); }
         }
     }
 }

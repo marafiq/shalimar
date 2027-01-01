@@ -13,7 +13,7 @@ public static class RouteBuilderExtensions
     /// </summary>
     public static RouteHandlerBuilder AsComponent<TProps>(this RouteHandlerBuilder builder)
     {
-        // Store metadata for source generator to process
+        // Runtime identity and props validation; the compiler independently resolves this declaration.
         builder.WithMetadata(new ShalimarComponentMetadata(typeof(TProps)));
         builder.Finally(endpoint => endpoint.Metadata.Add(ShalimarOutputCachePolicy.Instance));
         return builder;
