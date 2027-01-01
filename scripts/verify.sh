@@ -2,6 +2,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+bash "${repo_root}/scripts/verify-architecture.sh"
 
 if ! command -v pwsh >/dev/null 2>&1; then
   echo "Error: 'pwsh' (PowerShell 7+) is required." >&2

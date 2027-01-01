@@ -23,7 +23,7 @@ var root = Path.Combine(Path.GetTempPath(), "shalimar-runtime-bench-" + Guid.New
 var manifest = Path.Combine(root, "wwwroot", "dist", ".vite", "manifest.json");
 Directory.CreateDirectory(Path.GetDirectoryName(manifest)!);
 await File.WriteAllTextAsync(manifest, """
-{"Client/main.tsx":{"file":"assets/main-abc123.js","css":["assets/main-def456.css"],"imports":["_shared.js"]},"_shared.js":{"file":"assets/shared-xyz789.js","css":["assets/shared-xyz789.css"]}}
+{"Shared/main.tsx":{"file":"assets/main-abc123.js","css":["assets/main-def456.css"],"imports":["_shared.js"]},"_shared.js":{"file":"assets/shared-xyz789.js","css":["assets/shared-xyz789.css"]}}
 """);
 var context = new BenchContext("benchmark-user", "production");
 var endpoint = new Endpoint(null, new EndpointMetadataCollection(new ShalimarComponentMetadata(typeof(BenchProps))), "benchmark-page");

@@ -1,0 +1,4 @@
+1654
+Microsoft.AspNetCore.App 10.0.16 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.16 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+PASS: non-root .NET runtime; no Node/Bun executable; Shared entry and FluentValidation assembly present.

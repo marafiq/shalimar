@@ -6,7 +6,18 @@
 
 ## What is Shalimar?
 
+The vision is a .NET-owned reactive application: C# defines contracts, validation,
+data loading, mutations, invalidation and subscriptions; generated browser
+integrations connect those definitions to React UI. Applications should not need
+a separately maintained SPA or a Node.js production service. The roadmap below
+remains part of that vision, even where implementation is unfinished.
+
 Shalimar is a .NET 10 + React framework that derives client contracts from C# endpoint declarations and JSON DTOs. Its Roslyn compiler generates TypeScript wire types, URL helpers, and route metadata. You write the React components; .NET serves initial HTML, fresh navigation data, and typed mutations through standard ASP.NET endpoints. Shared client validation and deferred data loading remain roadmap goals.
+
+Applications are organized by feature. Each feature owns its C# contracts and
+validators together with its React screen and forms. There is no separate
+`Client` application directory. `Shared` holds the small browser bootstrap and
+genuinely cross-feature infrastructure; .NET remains the production host.
 
 Explore the [CRM showcase](samples/Shalimar.Crm/README.md): seven Tailwind pages,
 typed C# domains, generated mutation contracts, and FluentValidation rules, with
@@ -14,7 +25,9 @@ fictional data and browser-local edits. [Try the live CRM](https://shalimar-crm-
 or build it with `bash scripts/build-crm.sh`.
 The [verification record](docs/crm/verification.md) includes screenshots, independent
 reviews, test results, and deployment status.
-The [Fly.io delivery record](docs/crm/deployment/README.md) covers the public release.
+The [initial Fly.io delivery record](docs/crm/deployment/README.md) documents the first public deployment.
+The latest [architecture and validation repair](docs/crm/repair/README.md) records
+the feature layout, inline form behavior, three reviews and verified Fly release.
 
 ---
 
@@ -61,6 +74,7 @@ What it does:
 - **restore**: `dotnet restore` + `bun install`
 - **build**: `dotnet build`
 - **unit tests**: runs each unit test project under `tests/` (excludes Playwright by design)
+- **benchmark fixture checks**: starts the production page/mutation benchmark hosts and checks their outputs without collecting timings
 - **integration pipeline**: pack local NuGets → `dotnet new shalimar` → build IntegrationApp → run Playwright
 
 Playwright artifacts:
@@ -128,6 +142,8 @@ See [the supported contract surface and verification model](docs/contracts.md).
   safe document bootstrap, cancellation, and deployment mismatch handling.
 - Typed mutations with separate input contracts, generated structural validation,
   antiforgery protection, and explicit uncertain-outcome handling without replay.
+- A reusable [FluentValidation integration](docs/fluent-validation.md) preserving
+  typed rule failures as field errors through the starter and CRM forms.
 - Vite development integration and fingerprinted production assets served by .NET.
 - Template packaging, contract compiler tests, and a browser integration pipeline.
 

@@ -1,0 +1,132 @@
+{
+  "checkedAtUtc": "2027-01-01T21:01:35.522793+00:00",
+  "baseUrl": "https://shalimar-crm-marafiq.fly.dev",
+  "transport": "curl default certificate verification; HTTPS only; no insecure options",
+  "routes": [
+    {
+      "path": "/",
+      "htmlStatus": 200,
+      "component": "dashboardProps",
+      "title": "Overview \u00b7 Shalimar CRM",
+      "jsonStatus": 200,
+      "jsonContentType": "application/vnd.shalimar.page.v1+json",
+      "vary": "Accept, X-Shalimar-Version",
+      "cacheControl": "private, no-store"
+    },
+    {
+      "path": "/contacts",
+      "htmlStatus": 200,
+      "component": "contactsProps",
+      "title": "Contacts \u00b7 Shalimar CRM",
+      "jsonStatus": 200,
+      "jsonContentType": "application/vnd.shalimar.page.v1+json",
+      "vary": "Accept, X-Shalimar-Version",
+      "cacheControl": "private, no-store"
+    },
+    {
+      "path": "/companies",
+      "htmlStatus": 200,
+      "component": "companiesProps",
+      "title": "Companies \u00b7 Shalimar CRM",
+      "jsonStatus": 200,
+      "jsonContentType": "application/vnd.shalimar.page.v1+json",
+      "vary": "Accept, X-Shalimar-Version",
+      "cacheControl": "private, no-store"
+    },
+    {
+      "path": "/pipeline",
+      "htmlStatus": 200,
+      "component": "pipelineProps",
+      "title": "Pipeline \u00b7 Shalimar CRM",
+      "jsonStatus": 200,
+      "jsonContentType": "application/vnd.shalimar.page.v1+json",
+      "vary": "Accept, X-Shalimar-Version",
+      "cacheControl": "private, no-store"
+    },
+    {
+      "path": "/tasks",
+      "htmlStatus": 200,
+      "component": "tasksProps",
+      "title": "Tasks \u00b7 Shalimar CRM",
+      "jsonStatus": 200,
+      "jsonContentType": "application/vnd.shalimar.page.v1+json",
+      "vary": "Accept, X-Shalimar-Version",
+      "cacheControl": "private, no-store"
+    },
+    {
+      "path": "/reports",
+      "htmlStatus": 200,
+      "component": "reportsProps",
+      "title": "Reports \u00b7 Shalimar CRM",
+      "jsonStatus": 200,
+      "jsonContentType": "application/vnd.shalimar.page.v1+json",
+      "vary": "Accept, X-Shalimar-Version",
+      "cacheControl": "private, no-store"
+    },
+    {
+      "path": "/settings",
+      "htmlStatus": 200,
+      "component": "settingsProps",
+      "title": "Settings \u00b7 Shalimar CRM",
+      "jsonStatus": 200,
+      "jsonContentType": "application/vnd.shalimar.page.v1+json",
+      "vary": "Accept, X-Shalimar-Version",
+      "cacheControl": "private, no-store"
+    }
+  ],
+  "assets": [
+    {
+      "path": "/dist/assets/Contacts-Bs8xx7S1.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 145930,
+      "sha256": "4ea658b5d9fd41064d0b7163ab515b87252c04b79bc61c43b04a7d8d9ec809cb",
+      "cacheControl": null
+    },
+    {
+      "path": "/dist/assets/Pipeline-CuxFSmAP.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 58966,
+      "sha256": "6c0c8a7c2a0311dfcb8f73d6c8559ede42e82809b46bb3dcae67f9b46622d9ed",
+      "cacheControl": null
+    },
+    {
+      "path": "/dist/assets/Reports-D_DLweMG.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 515632,
+      "sha256": "086988ee238835d47b7582567d66ce130e185fe92ca5bea6630f52e35381aea7",
+      "cacheControl": null
+    },
+    {
+      "path": "/dist/assets/main-Cz1Q6a8l.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 384407,
+      "sha256": "997fd4f5d23fc46db2b83f645902e51b3ac6bcd387c225dd9f9b648d6d6eb977",
+      "cacheControl": null
+    },
+    {
+      "path": "/dist/assets/main-RxGIeI9e.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 44603,
+      "sha256": "a83640864a20b7cd1dcf355e6e255219cc2da7789cdeca58e20f958e9fe05b33",
+      "cacheControl": null
+    }
+  ],
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "demo": true
+    }
+  },
+  "notFound": {
+    "status": 404,
+    "message": "Page not found"
+  },
+  "assetVersion": "bcdfe1db2a0c70a73b42daf1ccc94c3b5cc18b3b7a7baab82f7b6835e273116e",
+  "verdict": "PASS"
+}

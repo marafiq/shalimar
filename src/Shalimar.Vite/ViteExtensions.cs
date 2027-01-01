@@ -60,7 +60,7 @@ public class ViteOptions
         "/@id",
         "/@react-refresh",
         "/node_modules",
-        "/Client",
+        "/Shared",
         "/Features",
         "/Generated",
         "/__vite_ping"

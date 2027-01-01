@@ -9,6 +9,48 @@ namespace Shalimar.IntegrationPlaywrightTests;
 public sealed class MutationTests(IntegrationAppFixture fixture)
 {
     [Fact]
+    public async Task NestedQuoteValidationIsInlineAndIndividualCorrectionCanRetry()
+    {
+        var (context, page, diagnostics) = await fixture.NewPageAsync(nameof(NestedQuoteValidationIsInlineAndIndividualCorrectionCanRetry));
+        var submissions = 0;
+        page.Request += (_, request) => { if (request.Method == "POST" && request.Url.EndsWith("/quotes/demo")) submissions++; };
+        try
+        {
+            await page.GotoAsync(fixture.BaseUrl + "/examples/one");
+            var name = page.GetByLabel("Customer name", new() { Exact = true });
+            var quantity = page.GetByLabel("Quantity", new() { Exact = true });
+            var submit = page.GetByRole(AriaRole.Button, new() { Name = "Calculate quote" });
+            await name.FillAsync("");
+            await quantity.FillAsync("0");
+            await submit.ClickAsync();
+            await Assertions.Expect(page.Locator("#quote-name-errors")).ToHaveTextAsync("Enter a customer name.");
+            await Assertions.Expect(page.Locator("#quote-quantity-errors")).ToHaveTextAsync("Quantity must be between 1 and 100.");
+            await Assertions.Expect(name).ToBeFocusedAsync();
+            await Assertions.Expect(name).ToHaveAttributeAsync("aria-invalid", "true");
+            await Assertions.Expect(quantity).ToHaveAttributeAsync("aria-invalid", "true");
+            await Assertions.Expect(page.GetByRole(AriaRole.Alert, new() { Name = "Quote validation errors" })).ToContainTextAsync("Check your quote");
+            Assert.Equal(1, submissions);
+            await name.FillAsync("Grace");
+            await Assertions.Expect(page.Locator("#quote-name-errors")).ToBeEmptyAsync();
+            await Assertions.Expect(name).ToHaveAttributeAsync("aria-invalid", "false");
+            await Assertions.Expect(page.Locator("#quote-quantity-errors")).ToHaveTextAsync("Quantity must be between 1 and 100.");
+            await quantity.FillAsync("");
+            await submit.ClickAsync();
+            await Assertions.Expect(page.Locator("#quote-quantity-errors")).ToHaveTextAsync("Enter a whole-number quantity.");
+            await Assertions.Expect(quantity).ToBeFocusedAsync();
+            Assert.Equal(1, submissions); // Empty numeric draft was never coerced into JSON zero.
+            await quantity.FillAsync("3");
+            await submit.ClickAsync();
+            await Assertions.Expect(page.GetByTestId("quote-result")).ToHaveTextAsync("Grace: 3 items, total 13.50");
+            await Assertions.Expect(page.GetByRole(AriaRole.Alert, new() { Name = "Quote validation errors" })).ToHaveCountAsync(0);
+            await Assertions.Expect(quantity).ToHaveAttributeAsync("aria-invalid", "false");
+            Assert.Equal(2, submissions);
+        }
+        catch (Exception error) { await diagnostics.CaptureFailureAsync(page, error); throw; }
+        finally { await diagnostics.FlushAsync(); await context.DisposeAsync(); }
+    }
+
+    [Fact]
     public async Task PackagedClientUsesGeneratedRichContractsAndServerBusinessValidation()
     {
         var (context, page, diagnostics) = await fixture.NewPageAsync(nameof(PackagedClientUsesGeneratedRichContractsAndServerBusinessValidation));
@@ -19,7 +61,8 @@ public sealed class MutationTests(IntegrationAppFixture fixture)
             await Assertions.Expect(page.GetByTestId("quote-result")).ToHaveTextAsync("Ada: 2 items, total 9.00");
             await page.GetByLabel("Quantity").FillAsync("0");
             await page.GetByRole(AriaRole.Button, new() { Name = "Calculate quote" }).ClickAsync();
-            await Assertions.Expect(page.GetByTestId("quote-result")).ToHaveTextAsync("Quantity must be between 1 and 100.");
+            await Assertions.Expect(page.Locator("#quote-quantity-errors")).ToHaveTextAsync("Quantity must be between 1 and 100.");
+            await Assertions.Expect(page.GetByLabel("Quantity")).ToHaveAttributeAsync("aria-invalid", "true");
         }
         catch (Exception error) { await diagnostics.CaptureFailureAsync(page, error); throw; }
         finally { await diagnostics.FlushAsync(); await context.DisposeAsync(); }

@@ -6,7 +6,7 @@ namespace Shalimar.Runtime.Tests;
 public class AssetSnapshotTests
 {
     private const string Manifest = """
-        { "Client/main.tsx": { "file": "assets/main.abc.js", "css": ["assets/main.abc.css"], "imports": ["_shared.js"] },
+        { "Shared/main.tsx": { "file": "assets/main.abc.js", "css": ["assets/main.abc.css"], "imports": ["_shared.js"] },
           "_shared.js": { "file": "assets/shared.abc.js", "css": ["assets/shared.abc.css"] } }
         """;
 
@@ -40,13 +40,22 @@ public class AssetSnapshotTests
         Assert.Equal(64, version!.Length);
     }
 
+    [Fact]
+    public async Task LegacyClientManifestCannotSilentlySelectAnotherApplicationEntry()
+    {
+        var legacyManifest = Manifest.Replace("Shared/main.tsx", "Client/main.tsx");
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            PageServer.Start(manifest: legacyManifest, production: true));
+        Assert.Contains("Shared/main.tsx", error.Message);
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData("not-json")]
     [InlineData("{}")]
-    [InlineData("{\"Client/main.tsx\":null}")]
-    [InlineData("{\"Client/main.tsx\":{\"file\":\"../outside.js\"}}")]
-    [InlineData("{\"Client/main.tsx\":{\"file\":\"assets/a.js\",\"imports\":[\"missing\"]}}")]
+    [InlineData("{\"Shared/main.tsx\":null}")]
+    [InlineData("{\"Shared/main.tsx\":{\"file\":\"../outside.js\"}}")]
+    [InlineData("{\"Shared/main.tsx\":{\"file\":\"assets/a.js\",\"imports\":[\"missing\"]}}")]
     public async Task MissingOrMalformedProductionAssetsFailAtHostStartup(string? manifest)
     {
         var error = await Assert.ThrowsAsync<InvalidOperationException>(() => PageServer.Start(manifest: manifest, production: true));

@@ -1,0 +1,8 @@
+Unhandled exception. System.InvalidOperationException: Shalimar: Vite manifest must contain a Shared/main.tsx entry with a file.
+   at Shalimar.ShalimarAssets.StartAsync(CancellationToken cancellationToken) in /workspace/shalimar/src/Shalimar.Runtime/ShalimarAssets.cs:line 39
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__14_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Program.<Main>$(String[] args) in /workspace/shalimar/benchmarks/Shalimar.Runtime.Benchmarks/Program.cs:line 61
+   at Program.<Main>$(String[] args) in /workspace/shalimar/benchmarks/Shalimar.Runtime.Benchmarks/Program.cs:line 103
+   at Program.<Main>(String[] args)

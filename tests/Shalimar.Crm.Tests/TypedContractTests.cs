@@ -70,7 +70,7 @@ public class TypedContractTests
         Assert.Contains(errors, error => error.Path == "/labels/0");
     }
     private sealed record Renamed([property: JsonPropertyName("display/name~")] string Title, string[] Labels);
-    private sealed class RenamedValidator : CrmValidator<Renamed>
+    private sealed class RenamedValidator : ShalimarValidator<Renamed>
     {
         public RenamedValidator() { RuleFor(x => x.Title).NotEmpty(); RuleForEach(x => x.Labels).NotEmpty(); }
     }

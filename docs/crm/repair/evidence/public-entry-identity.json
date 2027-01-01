@@ -1,0 +1,14 @@
+{
+  "source": "cb2caf273f15f5ab24e092004eba2d93669c7ea7",
+  "deploymentImageDigest": "sha256:914836130cf461ef1db02f1ee4460a158320df0acc9ca4777aea2b1773209515",
+  "assets": [
+    {
+      "url": "https://shalimar-crm-marafiq.fly.dev/dist/assets/main-Cz1Q6a8l.js",
+      "sha256": "997fd4f5d23fc46db2b83f645902e51b3ac6bcd387c225dd9f9b648d6d6eb977"
+    },
+    {
+      "url": "https://shalimar-crm-marafiq.fly.dev/dist/assets/main-RxGIeI9e.css",
+      "sha256": "a83640864a20b7cd1dcf355e6e255219cc2da7789cdeca58e20f958e9fe05b33"
+    }
+  ]
+}

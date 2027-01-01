@@ -1,0 +1,68 @@
+$ playwright test field-validation.spec.ts validation.spec.ts concurrency.spec.ts "--reporter=list" "--output=/workspace/repair-evidence/inline-green-initial-results"
+
+Running 19 tests using 1 worker
+
+(node:11711) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11711) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 concurrency.spec.ts:4:1 › held stage save excludes concurrent edits, rejects stale retry, and preserves the stage after reopening (6.6s)
+  ✓   2 concurrency.spec.ts:103:3 › existing-record save guard releases after network failure for an explicit corrected retry (3.6s)
+  ✓   3 concurrency.spec.ts:103:3 › existing-record save guard releases after validation failure for an explicit corrected retry (3.5s)
+  ✓   4 field-validation.spec.ts:31:1 › New Deal blank name shows persistent associated inline error and corrects through real save (3.8s)
+  ✓   5 field-validation.spec.ts:82:3 › contact required field has inline feedback, focus and corrected real save (3.8s)
+  ✓   6 field-validation.spec.ts:82:3 › company required field has inline feedback, focus and corrected real save (3.4s)
+  ✓   7 field-validation.spec.ts:82:3 › task required field has inline feedback, focus and corrected real save (5.1s)
+  ✓   8 field-validation.spec.ts:112:1 › correcting one contact error retains other field errors and draft values (6.7s)
+  ✓   9 field-validation.spec.ts:147:3 › deal blank numeric draft stays blank and zero remains valid (3.0s)
+  ✓  10 field-validation.spec.ts:147:3 › company blank numeric draft stays blank and zero remains valid (3.1s)
+  ✓  11 field-validation.spec.ts:186:1 › Deal optional company saves null through the real typed endpoint (2.6s)
+  ✓  12 field-validation.spec.ts:208:1 › invalid edited deal preserves persisted original and retains the invalid draft (3.9s)
+  ✓  13 field-validation.spec.ts:237:1 › 320px Deal inline error remains visible and associated after scrolling (3.1s)
+  ✘  14 field-validation.spec.ts:267:1 › empty Deal close date returns a scalar field error with focus and correction (2.8s)
+(node:11983) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11983) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 field-validation.spec.ts:295:3 › Deal Probability (%) delegates range or precision failure to server inline validation (5.2s)
+  ✓  16 field-validation.spec.ts:295:3 › Deal Value (USD) delegates range or precision failure to server inline validation (3.9s)
+  ✓  17 validation.spec.ts:2:1 › invalid contact email receives real server validation and associated inline feedback (2.8s)
+  ✓  18 validation.spec.ts:40:1 › failed write stays unsaved and editor can recover after explicit retry (2.6s)
+  ✓  19 validation.spec.ts:77:1 › real server validation rejects invalid phone, keeps draft and allows correction (3.3s)
+
+
+  1) field-validation.spec.ts:267:1 › empty Deal close date returns a scalar field error with focus and correction 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m422[39m
+    Received: [31m400[39m
+
+      20 |   await dialog.getByRole('button', { name: /^Save/ }).click()
+      21 |   const response = await pending
+    > 22 |   expect(response.status()).toBe(422)
+         |                             ^
+      23 |   expect((await response.json()).kind).toBe('validation')
+      24 |   const fields = dialog.locator('[aria-invalid="true"]')
+      25 |   await expect(fields.first()).toBeVisible()
+        at submitValidation (/workspace/shalimar/samples/Shalimar.Crm/tests/field-validation.spec.ts:22:29)
+        at /workspace/shalimar/samples/Shalimar.Crm/tests/field-validation.spec.ts:164:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../repair-evidence/inline-green-initial-results/field-validation-empty-Dea-44eba-r-with-focus-and-correction/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../repair-evidence/inline-green-initial-results/field-validation-empty-Dea-44eba-r-with-focus-and-correction/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../repair-evidence/inline-green-initial-results/field-validation-empty-Dea-44eba-r-with-focus-and-correction/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../repair-evidence/inline-green-initial-results/field-validation-empty-Dea-44eba-r-with-focus-and-correction/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    field-validation.spec.ts:267:1 › empty Deal close date returns a scalar field error with focus and correction 
+  18 passed (1.3m)
+error: script "test" exited with code 1

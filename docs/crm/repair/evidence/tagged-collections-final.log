@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.Runtime -> /workspace/shalimar/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.FluentValidation -> /workspace/shalimar/src/Shalimar.FluentValidation/bin/Debug/net10.0/Shalimar.FluentValidation.dll
+  Shalimar.FluentValidation.Tests -> /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/bin/Debug/net10.0/Shalimar.FluentValidation.Tests.dll
+Test run for /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/bin/Debug/net10.0/Shalimar.FluentValidation.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    25, Skipped:     0, Total:    25, Duration: 989 ms - Shalimar.FluentValidation.Tests.dll (net10.0)

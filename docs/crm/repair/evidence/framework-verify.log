@@ -1,0 +1,199 @@
+Feature architecture check passed: no Client application or centralized Shared views/forms.
+Shalimar verify (zero-step)...
+  Repo: /workspace/shalimar/scripts/..
+  Configuration: Debug
+  Version: 1.0.0-local
+  SkipIntegration: False
+  SkipE2E: False
+
+[1/4] Restore
+Restoring Shalimar dependencies...
+[1/2] Restoring .NET packages...
+  Determining projects to restore...
+  Restored /workspace/shalimar/tests/Shalimar.Crm.Tests/Shalimar.Crm.Tests.csproj (in 1.49 sec).
+  Restored /workspace/shalimar/tests/Shalimar.IntegrationPlaywrightTests/Shalimar.IntegrationPlaywrightTests.csproj (in 1.18 sec).
+  11 of 13 projects are up-to-date for restore.
+[2/2] Installing bun dependencies...
+bun install v1.5.0 (9749a871a)
+
+Done! Checked 19 packages (no changes) [16.00ms]
+
+✓ All dependencies restored
+
+[2/4] Build
+Building Shalimar (Debug)...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.RoslynAnalyzer -> /workspace/shalimar/src/Shalimar.RoslynAnalyzer/bin/Debug/netstandard2.0/Shalimar.RoslynAnalyzer.dll
+  Shalimar.MSBuildTasks -> /workspace/shalimar/src/Shalimar.MSBuildTasks/bin/Debug/netstandard2.0/Shalimar.MSBuildTasks.dll
+  Shalimar.Templates -> /workspace/shalimar/src/Shalimar.Templates/bin/Debug/netstandard2.0/Shalimar.Templates.dll
+  Shalimar.SourceGenerator -> /workspace/shalimar/src/Shalimar.SourceGenerator/bin/Debug/netstandard2.0/Shalimar.SourceGenerator.dll
+  Shalimar.RoslynAnalyzer.Tests -> /workspace/shalimar/tests/Shalimar.RoslynAnalyzer.Tests/bin/Debug/net10.0/Shalimar.RoslynAnalyzer.Tests.dll
+  Shalimar.Runtime -> /workspace/shalimar/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.Vite -> /workspace/shalimar/src/Shalimar.Vite/bin/Debug/net10.0/Shalimar.Vite.dll
+  Shalimar.Runtime.Tests -> /workspace/shalimar/tests/Shalimar.Runtime.Tests/bin/Debug/net10.0/Shalimar.Runtime.Tests.dll
+  Shalimar.Vite.Tests -> /workspace/shalimar/tests/Shalimar.Vite.Tests/bin/Debug/net10.0/Shalimar.Vite.Tests.dll
+  Shalimar.Crm.Tests -> /workspace/shalimar/tests/Shalimar.Crm.Tests/bin/Debug/net10.0/Shalimar.Crm.Tests.dll
+  Shalimar.IntegrationPlaywrightTests -> /workspace/shalimar/tests/Shalimar.IntegrationPlaywrightTests/bin/Debug/net10.0/Shalimar.IntegrationPlaywrightTests.dll
+  Shalimar.MSBuildTasks.Tests -> /workspace/shalimar/tests/Shalimar.MSBuildTasks.Tests/bin/Debug/net10.0/Shalimar.MSBuildTasks.Tests.dll
+  Shalimar.SourceGenerator.Tests -> /workspace/shalimar/tests/Shalimar.SourceGenerator.Tests/bin/Debug/net10.0/Shalimar.SourceGenerator.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:40.03
+
+✓ Build complete
+
+[3/4] Unit tests
+$ bun run --cwd src/Shalimar.Runtime/ts typecheck
+$ tsc --noEmit && tsc --noEmit -p tests/tsconfig.json
+$ bun test src/Shalimar.Runtime/ts/tests
+bun test v1.5.0 (9749a871a)
+
+src/Shalimar.Runtime/ts/tests/router.test.ts:
+(pass) real router preserves initial raw query ?q=1.0 and reuses bootstrap [79.35ms]
+(pass) real router preserves initial raw query ?q=%61 and reuses bootstrap [9.73ms]
+(pass) real router preserves initial raw query ?q=a%20b&q=2 and reuses bootstrap [8.75ms]
+(pass) real router preserves initial raw query ?q=true and reuses bootstrap [20.81ms]
+(pass) real router preserves initial raw query ?__proto__=value and reuses bootstrap [8.56ms]
+(pass) real router preserves initial raw query ?q=9007199254740993 and reuses bootstrap [25.72ms]
+
+src/Shalimar.Runtime/ts/tests/router-races.test.ts:
+(pass) obsolete reload cannot publish while newer navigation waits in beforeLoad [223.04ms]
+(pass) obsolete redirect cannot publish while newer navigation waits in beforeLoad [8.45ms]
+(pass) obsolete success cannot publish while newer navigation waits in beforeLoad [7.44ms]
+(pass) obsolete error cannot publish while newer navigation waits in beforeLoad [8.73ms]
+
+src/Shalimar.Runtime/ts/tests/mutations.test.ts:
+(pass) uses a fresh token and exact fixed transport settings for each independent invocation [5.73ms]
+(pass) recognizes only matching typed outcomes (200) [0.75ms]
+(pass) recognizes only matching typed outcomes (409) [0.09ms]
+(pass) recognizes only matching typed outcomes (422) [0.79ms]
+(pass) recognizes only matching typed outcomes (409) [0.07ms]
+(pass) recognizes only matching typed outcomes (400) [0.11ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.56ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.41ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.08ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.03ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.96ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.08ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.06ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.04ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.04ms]
+(pass) nonprotocol HTTP 401 never triggers navigation or replay [0.49ms]
+(pass) nonprotocol HTTP 403 never triggers navigation or replay [0.08ms]
+(pass) nonprotocol HTTP 500 never triggers navigation or replay [0.06ms]
+(pass) nonprotocol HTTP 502 never triggers navigation or replay [0.03ms]
+(pass) nonprotocol HTTP 302 never triggers navigation or replay [0.06ms]
+(pass) network loss after a recorded write is unknown and is never retried [0.21ms]
+(pass) cancellation before dispatch performs no requests [0.09ms]
+(pass) cancellation while obtaining a token prevents dispatch [0.26ms]
+(pass) cancellation after dispatch remains unknown even when the response arrives [0.11ms]
+(pass) cancellation during response parsing remains unknown [0.34ms]
+(pass) overlapping calls may finish in reverse order without losing either outcome [0.41ms]
+(pass) aborting one caller does not cancel another [0.13ms]
+(pass) stale token version prevents POST without replacing the page contract version [0.13ms]
+(pass) invalid token responses prevent POST [0.08ms]
+(pass) invalid token responses prevent POST [0.06ms]
+(pass) invalid token responses prevent POST [0.48ms]
+(pass) rejects unsafe paths before token acquisition (https://elsewhere.test/items) [0.14ms]
+(pass) rejects unsafe paths before token acquisition (//elsewhere.test/items) [0.04ms]
+(pass) rejects unsafe paths before token acquisition (/\elsewhere.test/items) [0.05ms]
+(pass) rejects unsafe paths before token acquisition (/items#fragment) [0.02ms]
+(pass) unserializable input never dispatches [0.13ms]
+(pass) unserializable input never dispatches [0.11ms]
+(pass) unserializable input never dispatches [0.21ms]
+(pass) unserializable input never dispatches [0.05ms]
+(pass) malformed response body after dispatch remains unknown [0.26ms]
+(pass) first-use concurrent calls cannot mint competing antiforgery cookies [2.67ms]
+(pass) a caller can cancel while waiting for another token without cancelling that caller [0.55ms]
+(pass) rejects path normalization (/../write) [0.16ms]
+(pass) rejects path normalization (/%2e%2e/write) [0.02ms]
+(pass) rejects path normalization (/.%2E/write)
+(pass) rejects path normalization (/a/./write)
+(pass) rejects path normalization (/a	/write)
+(pass) rejects malformed configuration paths [0.32ms]
+(pass) rejects malformed configuration paths [0.02ms]
+(pass) rejects malformed configuration paths [0.02ms]
+
+src/Shalimar.Runtime/ts/tests/basepath.test.ts:
+(pass) mounted router uses public URL for bootstrap/navigation/status200 [9.83ms]
+(pass) mounted router uses public URL for bootstrap/navigation/status302 [4.84ms]
+(pass) mounted router uses public URL for bootstrap/navigation/status409 [5.22ms]
+
+src/Shalimar.Runtime/ts/tests/page-transport.test.ts:
+(pass) bootstrap consumed once; subsequent query and history requests fetch [0.33ms]
+(pass) superseded response cannot trigger reload [0.18ms]
+(pass) ownership is checked after JSON body [0.15ms]
+(pass) redirect directives cannot outlive request ownership [1.59ms]
+(pass) abort wins over response [0.61ms]
+(pass) invalid response rejected [0.16ms]
+(pass) invalid response rejected [0.03ms]
+(pass) invalid response rejected [0.11ms]
+(pass) invalid response rejected [0.02ms]
+(pass) invalid response rejected [2.67ms]
+(pass) invalid response rejected [0.15ms]
+(pass) version mismatch reloads; malformed409 does not [3.72ms]
+(pass) unreserved encodings normalize; encoded slash stays distinct [0.32ms]
+(pass) late network rejection is converted into cancellation after newer request [0.22ms]
+(pass) fetch and document handoff retain requested query spelling [0.41ms]
+
+src/Shalimar.Runtime/ts/tests/search.test.ts:
+(pass) clones and unrelated updates preserve raw query order ?q=1&Q=2&q=3 [0.52ms]
+(pass) clones and unrelated updates preserve raw query order ?q=%61&x=a%20b&q=2 [0.20ms]
+(pass) clones and unrelated updates preserve raw query order ?__shalimar_query__=user&q=1.0 [0.12ms]
+(pass) updated keys replace original positions without regrouping unrelated keys [0.13ms]
+(pass) non-scalar query values rejected [0.19ms]
+(pass) non-scalar query values rejected [0.01ms]
+(pass) non-scalar query values rejected
+(pass) TanStack search:true/updater retains current order across structural sharing [5.88ms]
+
+ 86 pass
+ 0 fail
+ 197 expect() calls
+Ran 86 tests across 6 files. [716.00ms]
+Running unit tests...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.Runtime -> /workspace/shalimar/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.Runtime.Tests -> /workspace/shalimar/tests/Shalimar.Runtime.Tests/bin/Debug/net10.0/Shalimar.Runtime.Tests.dll
+Test run for /workspace/shalimar/tests/Shalimar.Runtime.Tests/bin/Debug/net10.0/Shalimar.Runtime.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    93, Skipped:     0, Total:    93, Duration: 5 s - Shalimar.Runtime.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.Runtime -> /workspace/shalimar/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.MSBuildTasks -> /workspace/shalimar/src/Shalimar.MSBuildTasks/bin/Debug/netstandard2.0/Shalimar.MSBuildTasks.dll
+  Shalimar.SourceGenerator -> /workspace/shalimar/src/Shalimar.SourceGenerator/bin/Debug/netstandard2.0/Shalimar.SourceGenerator.dll
+  Shalimar.SourceGenerator.Tests -> /workspace/shalimar/tests/Shalimar.SourceGenerator.Tests/bin/Debug/net10.0/Shalimar.SourceGenerator.Tests.dll
+Test run for /workspace/shalimar/tests/Shalimar.SourceGenerator.Tests/bin/Debug/net10.0/Shalimar.SourceGenerator.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:44.15]     Shalimar.SourceGenerator.Tests.GeneratorTests.VirtualRoutesUseSharedBootstrapAndFeatureOwnedViews [FAIL]
+  Failed Shalimar.SourceGenerator.Tests.GeneratorTests.VirtualRoutesUseSharedBootstrapAndFeatureOwnedViews [135 ms]
+  Error Message:
+   Assert.Contains() Failure: Sub-string not found
+String:    "// Generated by Shalimar - DO NOT EDIT\nim"···
+Not found: "Features/"
+  Stack Trace:
+     at Shalimar.SourceGenerator.Tests.GeneratorTests.VirtualRoutesUseSharedBootstrapAndFeatureOwnedViews() in /workspace/shalimar/tests/Shalimar.SourceGenerator.Tests/GeneratorTests.cs:line 16
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     1, Passed:   303, Skipped:     0, Total:   304, Duration: 1 m 36 s - Shalimar.SourceGenerator.Tests.dll (net10.0)
+Exception: /workspace/shalimar/scripts/test.ps1:50
+Line |
+  50 |  …      if ($LASTEXITCODE -ne 0) { throw "Unit tests failed: $project" }
+     |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Unit tests failed:
+     | /workspace/shalimar/scripts/../tests/Shalimar.SourceGenerator.Tests/Shalimar.SourceGenerator.Tests.csproj

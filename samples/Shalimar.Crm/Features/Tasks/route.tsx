@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { pages } from '../../Client/pages'
-import { CrmPage } from '../../Client/CrmPage'
-import Tasks from '../../Client/views/Tasks'
+import { pages } from '../../Shared/pages'
+import { CrmPage } from '../../Shared/CrmPage'
+import Tasks from './Tasks'
 
 export const Route = createFileRoute('/tasks')({
     ...pages.route('tasksProps'),

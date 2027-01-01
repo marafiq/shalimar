@@ -1,0 +1,17 @@
+{
+  "verdict": "PASS",
+  "htmlRoutes": 7,
+  "jsonRoutes": 7,
+  "hashedAssets": 5,
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "demo": true
+    }
+  },
+  "notFound": {
+    "status": 404,
+    "message": "Page not found"
+  }
+}

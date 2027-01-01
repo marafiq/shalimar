@@ -91,6 +91,8 @@ dotnet new shalimar -n Shalimar.IntegrationApp
 if ($LASTEXITCODE -ne 0) { Pop-Location; throw "dotnet new shalimar failed" }
 Pop-Location
 
+& "$PSScriptRoot/assert-application-layout.ps1" -ApplicationPath $IntegrationAppDir
+
 if ($VerifyTsMarker) {
     $deliveredPath = Join-Path $IntegrationAppDir "Shared/runtime/index.ts"
     if (-not (Test-Path $deliveredPath)) { throw "Missing runtime TS in generated app: Shared/runtime/index.ts" }
@@ -172,6 +174,8 @@ foreach ($file in $sourceGenFiles) {
         throw "Missing required contract artifact: Generated/$file"
     }
 }
+
+& "$PSScriptRoot/assert-application-layout.ps1" -ApplicationPath $IntegrationAppDir -Built
 
 # Step 6: Run Playwright tests
 if (-not $SkipTests) {

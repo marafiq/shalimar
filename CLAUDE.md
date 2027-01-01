@@ -13,6 +13,31 @@ Business validation uses FluentValidation RuleFor/RuleForEach expressions; do no
 replace property references with handwritten field-name strings or recreate a
 string-based validation DSL. Client domain types come from generated contracts.
 
+## Architecture and release requirements
+
+The application is owned by .NET; React supplies its browser UI. Node.js must not
+be a production service or runtime dependency. Vite/Bun build and development
+tooling does not change that hosting boundary.
+
+Do not create a `Client` application directory in the template or samples.
+Feature screens, forms, details, domain contracts and validators belong under
+their `Features/<Feature>/` directory. Routes must load their feature's UI there,
+not wrap a centralized parallel application. `Shared` is for genuinely shared
+bootstrap, transport, shell, generic UI and demo persistence infrastructure;
+do not relocate an application-wide `views` or `forms` collection into it.
+
+Keep structured validation errors through to the field that owns them. Forms
+must show persistent, accessible inline messages, focus the first invalid field,
+preserve drafts, and support correction. Native browser blocking or a single
+generic alert is not sufficient validation UX. C# rules remain authoritative;
+do not duplicate business validation in handwritten browser schemas.
+
+Release reviews must explicitly verify architecture conformity and invalid form
+interactions, in addition to contracts, successful CRUD and build results.
+Run `bash scripts/verify-architecture.sh` as part of repository verification.
+Document unimplemented vision capabilities as unfinished; a working showcase
+does not establish that the whole framework vision is complete.
+
 Read [the support profile](docs/contracts.md) and [compiler architecture](docs/compiler-architecture.md) before extending contract behavior. Unsupported contracts must fail explicitly and suppress every artifact.
 
 Read [the page protocol](docs/runtime-protocol.md) before changing rendering or navigation. Maintain one serializer for HTML/bootstrap and JSON, declared generic types, the normal ASP.NET authorization pipeline, cancellation, and isolation between users and navigations.
@@ -68,6 +93,7 @@ Roslyn Source Generator
 | Project | Purpose | Target |
 |---------|---------|--------|
 | `Shalimar.Runtime` | Unified runtime: ASP.NET Core extensions + TypeScript source | net10.0 |
+| `Shalimar.FluentValidation` | FluentValidation rules mapped to structured mutation field errors | net10.0 |
 | `Shalimar.SourceGenerator` | Roslyn code generation | netstandard2.0 |
 | `Shalimar.MSBuildTasks` | Build-time TypeScript extraction | netstandard2.0 |
 | `Shalimar.RoslynAnalyzer` | Compile-time diagnostics | netstandard2.0 |
@@ -106,6 +132,7 @@ All packages delivered via single NuGet template:
 ```
 Shalimar.Templates.nupkg
 ├── Shalimar.Runtime (dependency)
+├── Shalimar.FluentValidation (dependency)
 ├── Shalimar.SourceGenerator (dependency)
 ├── Shalimar.MSBuildTasks (dependency)
 ├── Shalimar.RoslynAnalyzer (dependency)

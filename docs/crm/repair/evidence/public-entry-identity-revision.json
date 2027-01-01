@@ -1,0 +1,15 @@
+{
+  "source": "217cc694f6065a65bf0d2b4f408d75ae2b3063f4",
+  "deploymentImageDigest": "sha256:4dbe2ad1a1173da546804e6a2ff6973222c5b42c77149b69fd39406491759622",
+  "identityNote": "Source and immutable deployment digest supplied by parent; public asset bytes independently fetched.",
+  "assets": [
+    {
+      "url": "https://shalimar-crm-marafiq.fly.dev/dist/assets/main-Cz1Q6a8l.js",
+      "sha256": "997fd4f5d23fc46db2b83f645902e51b3ac6bcd387c225dd9f9b648d6d6eb977"
+    },
+    {
+      "url": "https://shalimar-crm-marafiq.fly.dev/dist/assets/main-RxGIeI9e.css",
+      "sha256": "a83640864a20b7cd1dcf355e6e255219cc2da7789cdeca58e20f958e9fe05b33"
+    }
+  ]
+}

@@ -17,8 +17,8 @@ public class CrmHttpContractTests
     [Theory]
     [InlineData("enum-name", 422)]
     [InlineData("enum-number", 422)]
-    [InlineData("date", 400)]
-    [InlineData("guid", 400)]
+    [InlineData("date", 422)]
+    [InlineData("guid", 422)]
     [InlineData("owner", 422)]
     public async Task ActualMutationPipelineRejectsMalformedTypedValuesBeforeHandler(string scenario, int status)
     {
@@ -63,6 +63,17 @@ public class CrmHttpContractTests
             Assert.Equal(status, (int)response.StatusCode);
             Assert.Equal(0, calls);
             Assert.Contains("no-store", response.Headers.CacheControl!.ToString());
+            using var envelope = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            Assert.Equal("validation", envelope.RootElement.GetProperty("kind").GetString());
+            var expectedPath = scenario switch
+            {
+                "date" => "/lastContact",
+                "guid" => "/id",
+                "owner" => "/ownerId",
+                _ => "/status"
+            };
+            Assert.Contains(envelope.RootElement.GetProperty("errors").EnumerateArray(),
+                error => error.GetProperty("path").GetString() == expectedPath);
         }
         finally { await app.StopAsync(); }
     }

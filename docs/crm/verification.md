@@ -1,5 +1,9 @@
 # CRM release verification
 
+This is the original showcase verification record. The latest
+[architecture and validation repair](repair/README.md) adds the missing invalid-form
+and layout acceptance cases, three reviews and current public deployment evidence.
+
 The showcase uses C# domain types and generated client contracts, with actual
 FluentValidation expressions for business rules. It is a fictional, browser-local
 demo: the server validates and normalizes records without storing them or sending

@@ -47,12 +47,29 @@ insertion for this order. Application exception handlers remain responsible for
 errors. Cancellation propagates through the context factory, serialization, and
 response writing.
 
+## Application layout and hosting
+
+The .NET application owns startup, endpoint declarations, validation, generated
+contracts, and production hosting. Feature views and forms live beside their C#
+features under `Features/<Feature>/`; there is no `Client` application directory.
+`Shared/main.tsx` only mounts the router, `Shared/root.tsx` provides its root,
+and `Shared/pages.ts` and `Shared/mutations.ts` bind generated contracts to the
+framework transports. Framework TypeScript is delivered in `Shared/runtime/`.
+
+Vite uses `Shared/main.tsx` as its sole application entry and the generated virtual
+route tree uses `Shared/root.tsx`. Development asset routing and the production
+manifest resolver use these same conventions. A legacy `Client/main.tsx` manifest
+does not receive a compatibility fallback: migrate the entry and rebuild assets.
+The integration verifier checks the fresh `dotnet new` result before building and
+checks the compiled manifest afterward. Node/Bun is build tooling; production
+runs the ASP.NET application and serves its compiled static assets.
+
 ## Client registration
 
 Bind one page client to the generated contracts:
 
 ```ts
-// Client/pages.ts
+// Shared/pages.ts
 import { createPageClient } from '@shalimar/runtime'
 import type { ComponentProps, ApplicationContext } from '@generated/shalimar-types.g'
 export const pages = createPageClient<ComponentProps, ApplicationContext>()
@@ -162,7 +179,7 @@ as component props or attempts to read an inaccessible `Location` header.
 ## Deployment identity and caching
 
 Asset state is initialized once during host startup. Production startup requires
-a valid Vite manifest with `Client/main.tsx`; missing or malformed manifests fail
+a valid Vite manifest with `Shared/main.tsx`; missing or malformed manifests fail
 startup. The snapshot includes imported styles and has no per-request manifest
 reads. The default version combines the application/runtime build identities and
 manifest contents. `options.AssetVersion` can supply an explicit deployment identity;

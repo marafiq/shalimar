@@ -1,0 +1,32 @@
+{
+  "checkedAtUtc": "2027-01-01T21:04:18.043789+00:00",
+  "sourceCommit": "217cc694f6065a65bf0d2b4f408d75ae2b3063f4",
+  "source": "git archive of the reviewed commit; no untracked working files",
+  "image": "registry.fly.io/shalimar-crm-marafiq@sha256:4dbe2ad1a1173da546804e6a2ff6973222c5b42c77149b69fd39406491759622",
+  "localImageId": "sha256:17f06a90a15f7414e54515dc4e97fb1f2df5d4051a4d8f9c980f15e852956cd6",
+  "runtimeUser": "1654",
+  "entrypoint": [
+    "dotnet",
+    "Shalimar.Crm.dll"
+  ],
+  "sourceRevisionLabel": "217cc694f6065a65bf0d2b4f408d75ae2b3063f4",
+  "machine": {
+    "id": "80e615eb19e5e8",
+    "region": "iad",
+    "state": "started",
+    "imageDigest": "sha256:4dbe2ad1a1173da546804e6a2ff6973222c5b42c77149b69fd39406491759622",
+    "checks": [
+      {
+        "name": "servicecheck-00-http-8080",
+        "status": "passing",
+        "output": "{\"status\":\"ok\",\"demo\":true}"
+      }
+    ]
+  },
+  "publicAssetsMatchVerifiedPreview": true,
+  "publicBaseUrl": "https://shalimar-crm-marafiq.fly.dev",
+  "publicFieldValidation": {
+    "passed": 13,
+    "failed": 0
+  }
+}

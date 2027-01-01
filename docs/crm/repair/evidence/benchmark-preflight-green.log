@@ -1,0 +1,93 @@
+Validating production benchmark fixtures: Shalimar.Runtime.Benchmarks (no timings)
+{
+  "mode": "validate",
+  "samples": 15,
+  "operations": 100,
+  "utc": "2027-01-01T20:32:02.3517881+00:00",
+  "environment": {
+    "framework": ".NET 10.0.1",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "architecture": "X64",
+    "processors": 4,
+    "serverGc": false,
+    "stopwatchFrequency": 1000000000,
+    "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor",
+    "cpuQuota": "400000 100000",
+    "memoryLimit": "17179869184",
+    "runtimeAssemblySha256": "25959B80F23E4F01D2089587BFE29CD726CA6FFE59F0441B345BC52AB16464F0",
+    "benchmarkAssemblySha256": "4B4E5857AD3874911A794C7F5A654FABE269D025E675C09E40D58DFD914612F5",
+    "tieredCompilation": null,
+    "tieredPgo": null
+  },
+  "validations": [
+    {
+      "propsBytes": 1024,
+      "jsonBytes": 1284,
+      "htmlBytes": 1786,
+      "assetVersion": "f73a8f508c9a1a918bfe0d41cbe1b6e420878bd7ffc5656bf13039cc613cc94f",
+      "manifestRemoved": true
+    },
+    {
+      "propsBytes": 32768,
+      "jsonBytes": 33028,
+      "htmlBytes": 33530,
+      "assetVersion": "f73a8f508c9a1a918bfe0d41cbe1b6e420878bd7ffc5656bf13039cc613cc94f",
+      "manifestRemoved": true
+    },
+    {
+      "propsBytes": 262144,
+      "jsonBytes": 262404,
+      "htmlBytes": 262906,
+      "assetVersion": "f73a8f508c9a1a918bfe0d41cbe1b6e420878bd7ffc5656bf13039cc613cc94f",
+      "manifestRemoved": true
+    }
+  ],
+  "summary": [],
+  "measurements": []
+}
+Validating production benchmark fixtures: Shalimar.Mutation.Benchmarks (no timings)
+{
+  "mode": "validate",
+  "samples": 15,
+  "operations": 100,
+  "utc": "2027-01-01T20:32:18.5127858+00:00",
+  "environment": {
+    "framework": ".NET 10.0.1",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "architecture": "X64",
+    "processors": 4,
+    "serverGc": false,
+    "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor",
+    "cpuQuota": "400000 100000",
+    "memoryLimit": "17179869184",
+    "runtimeAssemblySha256": "25959B80F23E4F01D2089587BFE29CD726CA6FFE59F0441B345BC52AB16464F0",
+    "benchmarkAssemblySha256": "649E40E57672D23E19626DF8A85A263BD88655A8A55581B6AD248057E62778BA",
+    "tieredCompilation": null,
+    "tieredPgo": null
+  },
+  "validation": [
+    {
+      "bodyBytes": 1024,
+      "lines": 5,
+      "jsonNodes": 61,
+      "paddingBytes": 156,
+      "responseBytes": 155
+    },
+    {
+      "bodyBytes": 32768,
+      "lines": 208,
+      "jsonNodes": 2294,
+      "paddingBytes": 29,
+      "responseBytes": 157
+    },
+    {
+      "bodyBytes": 262144,
+      "lines": 1669,
+      "jsonNodes": 18365,
+      "paddingBytes": 28,
+      "responseBytes": 158
+    }
+  ],
+  "summary": [],
+  "observations": []
+}

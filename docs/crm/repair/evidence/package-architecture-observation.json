@@ -1,0 +1,46 @@
+{
+  "Shalimar.FluentValidation": {
+    "sha256": "488aeacb70c5246e6453ed4be4c71abd6379e57d820306726ece9432e173d09d",
+    "nuspec": "\ufeff<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd\">\n  <metadata>\n    <id>Shalimar.FluentValidation</id>\n    <version>1.0.0-local</version>\n    <authors>Shalimar.FluentValidation</authors>\n    <description>FluentValidation rules mapped to Shalimar mutation field errors using the fixed JSON contract.</description>\n    <repository type=\"git\" commit=\"22d829595a665278672e44a616566dd8ddb266bc\" />\n    <dependencies>\n      <group targetFramework=\"net10.0\">\n        <dependency id=\"Shalimar.Runtime\" version=\"1.0.0-local\" exclude=\"Build,Analyzers\" />\n        <dependency id=\"FluentValidation\" version=\"11.11.0\" exclude=\"Build,Analyzers\" />\n      </group>\n    </dependencies>\n    <frameworkReferences>\n      <group targetFramework=\"net10.0\">\n        <frameworkReference name=\"Microsoft.AspNetCore.App\" />\n      </group>\n    </frameworkReferences>\n  </metadata>\n</package>",
+    "legacyClientPaths": []
+  },
+  "Shalimar.Templates": {
+    "sha256": "e0cc7b9d4d533697d938d487b2f9223ded35f945bf785584135e63192a5341ce",
+    "nuspec": "\ufeff<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://schemas.microsoft.com/packaging/2011/10/nuspec.xsd\">\n  <metadata>\n    <id>Shalimar.Templates</id>\n    <version>1.0.0-local</version>\n    <authors>Shalimar.Templates</authors>\n    <description>Project templates for Shalimar framework</description>\n    <packageTypes>\n      <packageType name=\"Template\" />\n    </packageTypes>\n    <repository type=\"git\" commit=\"22d829595a665278672e44a616566dd8ddb266bc\" />\n  </metadata>\n</package>",
+    "legacyClientPaths": [],
+    "ownedPaths": [
+      "content/templates/shalimar/Features/Example/ExampleProps.cs",
+      "content/templates/shalimar/Features/Example/QuoteContracts.cs",
+      "content/templates/shalimar/Features/Example/QuoteForm.tsx",
+      "content/templates/shalimar/Features/Home/HomeProps.cs",
+      "content/templates/shalimar/Shared/main.tsx",
+      "content/templates/shalimar/Shared/root.tsx"
+    ]
+  },
+  "freshApp": {
+    "clientExists": false,
+    "requiredFeatures": {
+      "Features/Home/HomeProps.cs": true,
+      "Features/Example/ExampleProps.cs": true,
+      "Features/Example/QuoteContracts.cs": true,
+      "Features/Example/QuoteForm.tsx": true
+    },
+    "manifest": {
+      "Shared/main.tsx": {
+        "file": "assets/main-C4kQlHFy.js",
+        "name": "main",
+        "src": "Shared/main.tsx",
+        "isEntry": true
+      }
+    },
+    "project": "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net10.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n    <!-- Template is standalone, not using repo's CPM -->\n    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>\n    <!-- Enable source generator output to disk for TypeScript extraction -->\n    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Shalimar.Runtime\" Version=\"1.0.0-local\" />\n    <PackageReference Include=\"Shalimar.FluentValidation\" Version=\"1.0.0-local\" />\n    <PackageReference Include=\"Shalimar.Vite\" Version=\"1.0.0-local\" />\n    <PackageReference Include=\"Shalimar.SourceGenerator\" Version=\"1.0.0-local\" OutputItemType=\"Analyzer\" ReferenceOutputAssembly=\"false\" />\n    <PackageReference Include=\"Shalimar.RoslynAnalyzer\" Version=\"1.0.0-local\" OutputItemType=\"Analyzer\" ReferenceOutputAssembly=\"false\" />\n    <PackageReference Include=\"Shalimar.MSBuildTasks\" Version=\"1.0.0-local\" />\n  </ItemGroup>\n</Project>\n",
+    "rootUsesShared": true
+  },
+  "observedProcesses": [
+    "    677     669 /usr/local/bin/cloud-agent-log-forwarder mcp /home/agent/.local/state/browser/mcp.log -- /usr/local/bin/cloud-agent-mcp-gateway --host 127.0.0.1 --port 8001 --node-repl-bin /opt/codex/cua_node/bin/node --node-repl-arg /opt/codex/cua_node/lib/node_modules/@oai/cua-repl/bin/cua-repl.mjs --forward-sandbox-state",
+    "    678     677 /usr/local/bin/cloud-agent-mcp-gateway --host 127.0.0.1 --port 8001 --node-repl-bin /opt/codex/cua_node/bin/node --node-repl-arg /opt/codex/cua_node/lib/node_modules/@oai/cua-repl/bin/cua-repl.mjs --forward-sandbox-state",
+    "  16718   12195 /home/agent/.dotnet/dotnet exec /workspace/shalimar/scripts/../src/Shalimar.IntegrationApp/bin/Debug/net10.0/Shalimar.IntegrationApp.dll",
+    "  16839   16809 /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node /workspace/shalimar/tests/Shalimar.IntegrationPlaywrightTests/bin/Release/net10.0/.playwright/package/cli.js run-driver"
+  ],
+  "listeners": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                   \nLISTEN 0      0            0.0.0.0:9001       0.0.0.0:*    users:((\"codex\",pid=614,fd=13))          \nLISTEN 0      0          127.0.0.1:44837      0.0.0.0:*    users:((\"dotnet\",pid=16797,fd=128))      \nLISTEN 0      0            0.0.0.0:3000       0.0.0.0:*    users:((\"dotnet\",pid=11656,fd=215))      \nLISTEN 0      0          127.0.0.1:5099       0.0.0.0:*    users:((\"dotnet\",pid=16718,fd=213))      \nLISTEN 0      0            0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=230,fd=6))            \nLISTEN 0      0          127.0.0.1:8001       0.0.0.0:*    users:((\"cloud-agent-mcp\",pid=678,fd=10))\nLISTEN 0      0            0.0.0.0:1040       0.0.0.0:*    users:((\"caas-prefix-tra\",pid=3,fd=3))   \nLISTEN 0      0            0.0.0.0:8085       0.0.0.0:*    users:((\"cloud-agent-bro\",pid=669,fd=12))\nLISTEN 0      0              [::1]:5099             *:*    users:((\"dotnet\",pid=16718,fd=214))      \nLISTEN 0      0                  *:22               *:*    users:((\"sshd\",pid=230,fd=7))            \n"
+}

@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { pages } from '../../Client/pages'
-import { CrmPage } from '../../Client/CrmPage'
-const Pipeline = lazy(() => import('../../Client/views/Pipeline'))
+import { pages } from '../../Shared/pages'
+import { CrmPage } from '../../Shared/CrmPage'
+const Pipeline = lazy(() => import('./Pipeline'))
 
 export const Route = createFileRoute('/pipeline')({
     ...pages.route('pipelineProps'),

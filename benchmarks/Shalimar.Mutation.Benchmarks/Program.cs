@@ -25,7 +25,7 @@ var inputJson = ShalimarMutationProtocol.InputJsonOptions;
 var root = Path.Combine(Path.GetTempPath(), "shalimar-mutation-bench-" + Guid.NewGuid().ToString("N"));
 Directory.CreateDirectory(Path.Combine(root, "wwwroot", "dist", ".vite"));
 await File.WriteAllTextAsync(Path.Combine(root, "wwwroot", "dist", ".vite", "manifest.json"),
-    "{\"Client/main.tsx\":{\"file\":\"assets/main.js\"}}");
+    "{\"Shared/main.tsx\":{\"file\":\"assets/main.js\"}}");
 try
 {
     var builder = WebApplication.CreateBuilder(new WebApplicationOptions
