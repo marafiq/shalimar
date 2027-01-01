@@ -1,6 +1,7 @@
 # Mutation request pipeline benchmark
 
-Harness under preparation while APIs stabilize. No measurements or speed claims yet. Build once in Release, validate, then measure in a coordinated quiet window:
+Build once in Release, validate, then measure in a coordinated quiet window.
+Captured runs and their source identities are in [the mutation evidence directory](../results/mutations/README.md).
 
 ```sh
 dotnet build benchmarks/Shalimar.Mutation.Benchmarks -c Release

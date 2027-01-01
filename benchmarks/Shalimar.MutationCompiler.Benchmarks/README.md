@@ -1,6 +1,7 @@
 # Mutation compiler scaling
 
-Prepared for the mutation compiler; no speed claim until fixtures and generated C# validate.
+Fixtures and generated C# are validated before reporting measurements. Captured runs
+and source identities are in [the mutation evidence directory](../results/mutations/README.md).
 
 ```sh
 dotnet build benchmarks/Shalimar.MutationCompiler.Benchmarks -c Release

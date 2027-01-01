@@ -6,7 +6,7 @@
 
 ## What is Shalimar?
 
-Shalimar is a .NET 10 + React framework that derives client contracts from C# endpoint declarations and JSON DTOs. Its Roslyn compiler generates TypeScript wire types, URL helpers, and route metadata. You write the React components; .NET serves initial HTML, fresh navigation data, and typed mutations through authenticated endpoints. Shared client validation and deferred data loading remain roadmap goals.
+Shalimar is a .NET 10 + React framework that derives client contracts from C# endpoint declarations and JSON DTOs. Its Roslyn compiler generates TypeScript wire types, URL helpers, and route metadata. You write the React components; .NET serves initial HTML, fresh navigation data, and typed mutations through standard ASP.NET endpoints. Shared client validation and deferred data loading remain roadmap goals.
 
 ---
 
@@ -125,7 +125,8 @@ See [the supported contract surface and verification model](docs/contracts.md).
 
 See [the page protocol](docs/runtime-protocol.md) for registration, middleware order,
 wire behavior, and its supported boundaries. See [typed mutations](docs/mutations.md)
-for request contracts, server validation, and safe write transport.
+for request contracts, server validation, and safe write transport, and
+[mutation quality evidence](docs/mutation-quality.md) for verification and independent reviews.
 
 ## Generated artifacts
 

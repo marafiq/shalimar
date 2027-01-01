@@ -1,0 +1,45 @@
+{
+  "mode": "validate",
+  "samples": 15,
+  "operations": 100,
+  "utc": "2027-01-01T08:14:42.6412458+00:00",
+  "environment": {
+    "framework": ".NET 10.0.1",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "architecture": "X64",
+    "processors": 4,
+    "serverGc": false,
+    "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor",
+    "cpuQuota": "400000 100000",
+    "memoryLimit": "17179869184",
+    "runtimeAssemblySha256": "9396442B777BFEFE0E16A6DDB764326E50176599C7D9F0256FC67391A163B071",
+    "benchmarkAssemblySha256": "BB8036684F1A184AB85DD9DE0ADDD74F701572C756ED606926A3D719F83C8797",
+    "tieredCompilation": null,
+    "tieredPgo": null
+  },
+  "validation": [
+    {
+      "bodyBytes": 1024,
+      "lines": 5,
+      "jsonNodes": 61,
+      "paddingBytes": 156,
+      "responseBytes": 155
+    },
+    {
+      "bodyBytes": 32768,
+      "lines": 208,
+      "jsonNodes": 2294,
+      "paddingBytes": 29,
+      "responseBytes": 157
+    },
+    {
+      "bodyBytes": 262144,
+      "lines": 1669,
+      "jsonNodes": 18365,
+      "paddingBytes": 28,
+      "responseBytes": 158
+    }
+  ],
+  "summary": [],
+  "observations": []
+}

@@ -1,0 +1,32 @@
+{
+  "count": 10,
+  "grouped": true,
+  "cold": true,
+  "validateOnly": true,
+  "samples": 1,
+  "runtime": ".NET 10.0.1",
+  "processors": 4,
+  "environment": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "architecture": "X64",
+    "serverGc": false,
+    "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor",
+    "cpuQuota": "400000 100000",
+    "memoryLimit": "17179869184",
+    "generatorAssemblySha256": "B9CA46BF0451ECE9B8B237E01C72A2E786D8CFB8E72436BF7BBF23042105FAC5",
+    "runtimeAssemblySha256": "9396442B777BFEFE0E16A6DDB764326E50176599C7D9F0256FC67391A163B071",
+    "benchmarkAssemblySha256": "1076D044B8BC5113F9B61F75D84630B7C7E5EF81AF9DD67D35CE0E2133B4D382"
+  },
+  "referenceCount": 318,
+  "sourceFiles": 4,
+  "sourceChars": 5039,
+  "generatedChars": {
+    "MutationCatalog.g.cs": 29892,
+    "Routes.g.cs": 100,
+    "ShalimarTypes.g.cs": 7238,
+    "ShalimarPaths.g.cs": 7626,
+    "ShalimarRouteDefs.g.cs": 160,
+    "ShalimarRoutes.g.cs": 246
+  },
+  "measurements": []
+}

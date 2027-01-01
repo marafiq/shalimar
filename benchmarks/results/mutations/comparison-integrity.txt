@@ -1,0 +1,1 @@
+PASS: environment fields, fixture/result validation metadata and 270 observations per runtime process match across all six runs.

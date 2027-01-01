@@ -1,0 +1,383 @@
+Shalimar verify (zero-step)...
+  Repo: /workspace/shalimar-mutations/scripts/..
+  Configuration: Debug
+  Version: 1.0.0-local
+  SkipIntegration: False
+  SkipE2E: False
+
+[1/4] Restore
+Restoring Shalimar dependencies...
+[1/2] Restoring .NET packages...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+[2/2] Installing bun dependencies...
+bun install v1.5.0 (9749a871a)
+
+Done! Checked 19 packages (no changes) [12.00ms]
+
+✓ All dependencies restored
+
+[2/4] Build
+Building Shalimar (Debug)...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.RoslynAnalyzer -> /workspace/shalimar-mutations/src/Shalimar.RoslynAnalyzer/bin/Debug/netstandard2.0/Shalimar.RoslynAnalyzer.dll
+  Shalimar.MSBuildTasks -> /workspace/shalimar-mutations/src/Shalimar.MSBuildTasks/bin/Debug/netstandard2.0/Shalimar.MSBuildTasks.dll
+  Shalimar.Templates -> /workspace/shalimar-mutations/src/Shalimar.Templates/bin/Debug/netstandard2.0/Shalimar.Templates.dll
+  Shalimar.SourceGenerator -> /workspace/shalimar-mutations/src/Shalimar.SourceGenerator/bin/Debug/netstandard2.0/Shalimar.SourceGenerator.dll
+  Shalimar.RoslynAnalyzer.Tests -> /workspace/shalimar-mutations/tests/Shalimar.RoslynAnalyzer.Tests/bin/Debug/net10.0/Shalimar.RoslynAnalyzer.Tests.dll
+  Shalimar.Runtime -> /workspace/shalimar-mutations/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.Vite -> /workspace/shalimar-mutations/src/Shalimar.Vite/bin/Debug/net10.0/Shalimar.Vite.dll
+  Shalimar.Runtime.Tests -> /workspace/shalimar-mutations/tests/Shalimar.Runtime.Tests/bin/Debug/net10.0/Shalimar.Runtime.Tests.dll
+  Shalimar.Vite.Tests -> /workspace/shalimar-mutations/tests/Shalimar.Vite.Tests/bin/Debug/net10.0/Shalimar.Vite.Tests.dll
+  Shalimar.IntegrationPlaywrightTests -> /workspace/shalimar-mutations/tests/Shalimar.IntegrationPlaywrightTests/bin/Debug/net10.0/Shalimar.IntegrationPlaywrightTests.dll
+  Shalimar.SourceGenerator.Tests -> /workspace/shalimar-mutations/tests/Shalimar.SourceGenerator.Tests/bin/Debug/net10.0/Shalimar.SourceGenerator.Tests.dll
+  Shalimar.MSBuildTasks.Tests -> /workspace/shalimar-mutations/tests/Shalimar.MSBuildTasks.Tests/bin/Debug/net10.0/Shalimar.MSBuildTasks.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:39.89
+
+✓ Build complete
+
+[3/4] Unit tests
+$ bun run --cwd src/Shalimar.Runtime/ts typecheck
+$ tsc --noEmit && tsc --noEmit -p tests/tsconfig.json
+$ bun test src/Shalimar.Runtime/ts/tests
+bun test v1.5.0 (9749a871a)
+
+src/Shalimar.Runtime/ts/tests/router.test.ts:
+(pass) real router preserves initial raw query ?q=1.0 and reuses bootstrap [18.57ms]
+(pass) real router preserves initial raw query ?q=%61 and reuses bootstrap [2.12ms]
+(pass) real router preserves initial raw query ?q=a%20b&q=2 and reuses bootstrap [1.15ms]
+(pass) real router preserves initial raw query ?q=true and reuses bootstrap [0.92ms]
+(pass) real router preserves initial raw query ?__proto__=value and reuses bootstrap [0.75ms]
+(pass) real router preserves initial raw query ?q=9007199254740993 and reuses bootstrap [0.49ms]
+
+src/Shalimar.Runtime/ts/tests/router-races.test.ts:
+(pass) obsolete reload cannot publish while newer navigation waits in beforeLoad [7.27ms]
+(pass) obsolete redirect cannot publish while newer navigation waits in beforeLoad [3.05ms]
+(pass) obsolete success cannot publish while newer navigation waits in beforeLoad [2.62ms]
+(pass) obsolete error cannot publish while newer navigation waits in beforeLoad [3.20ms]
+
+src/Shalimar.Runtime/ts/tests/mutations.test.ts:
+(pass) uses a fresh token and exact fixed transport settings for each independent invocation [3.86ms]
+(pass) recognizes only matching typed outcomes (200) [0.42ms]
+(pass) recognizes only matching typed outcomes (409) [0.08ms]
+(pass) recognizes only matching typed outcomes (422) [0.07ms]
+(pass) recognizes only matching typed outcomes (409) [0.08ms]
+(pass) recognizes only matching typed outcomes (400) [0.04ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.18ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.08ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.05ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.02ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.06ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.03ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.04ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.03ms]
+(pass) malformed or mismatched envelopes leave the outcome unknown [0.04ms]
+(pass) nonprotocol HTTP 401 never triggers navigation or replay [0.24ms]
+(pass) nonprotocol HTTP 403 never triggers navigation or replay [0.13ms]
+(pass) nonprotocol HTTP 500 never triggers navigation or replay [0.07ms]
+(pass) nonprotocol HTTP 502 never triggers navigation or replay [0.04ms]
+(pass) nonprotocol HTTP 302 never triggers navigation or replay [0.02ms]
+(pass) network loss after a recorded write is unknown and is never retried [0.28ms]
+(pass) cancellation before dispatch performs no requests [0.28ms]
+(pass) cancellation while obtaining a token prevents dispatch [0.34ms]
+(pass) cancellation after dispatch remains unknown even when the response arrives [0.35ms]
+(pass) cancellation during response parsing remains unknown [0.43ms]
+(pass) overlapping calls may finish in reverse order without losing either outcome [0.19ms]
+(pass) aborting one caller does not cancel another [0.22ms]
+(pass) stale token version prevents POST without replacing the page contract version [0.14ms]
+(pass) invalid token responses prevent POST [0.08ms]
+(pass) invalid token responses prevent POST [0.06ms]
+(pass) invalid token responses prevent POST [0.11ms]
+(pass) rejects unsafe paths before token acquisition (https://elsewhere.test/items) [0.13ms]
+(pass) rejects unsafe paths before token acquisition (//elsewhere.test/items) [0.02ms]
+(pass) rejects unsafe paths before token acquisition (/\elsewhere.test/items) [0.07ms]
+(pass) rejects unsafe paths before token acquisition (/items#fragment) [0.95ms]
+(pass) unserializable input never dispatches [0.69ms]
+(pass) unserializable input never dispatches [0.03ms]
+(pass) unserializable input never dispatches [0.01ms]
+(pass) unserializable input never dispatches [0.03ms]
+(pass) malformed response body after dispatch remains unknown [0.16ms]
+(pass) first-use concurrent calls cannot mint competing antiforgery cookies [1.46ms]
+(pass) a caller can cancel while waiting for another token without cancelling that caller [1.96ms]
+(pass) rejects path normalization (/../write) [0.37ms]
+(pass) rejects path normalization (/%2e%2e/write) [0.02ms]
+(pass) rejects path normalization (/.%2E/write) [0.01ms]
+(pass) rejects path normalization (/a/./write)
+(pass) rejects path normalization (/a	/write) [0.01ms]
+(pass) rejects malformed configuration paths [0.37ms]
+(pass) rejects malformed configuration paths [0.07ms]
+(pass) rejects malformed configuration paths [0.02ms]
+
+src/Shalimar.Runtime/ts/tests/basepath.test.ts:
+(pass) mounted router uses public URL for bootstrap/navigation/status200 [3.27ms]
+(pass) mounted router uses public URL for bootstrap/navigation/status302 [2.75ms]
+(pass) mounted router uses public URL for bootstrap/navigation/status409 [2.18ms]
+
+src/Shalimar.Runtime/ts/tests/page-transport.test.ts:
+(pass) bootstrap consumed once; subsequent query and history requests fetch [0.37ms]
+(pass) superseded response cannot trigger reload [0.35ms]
+(pass) ownership is checked after JSON body [0.18ms]
+(pass) redirect directives cannot outlive request ownership [0.15ms]
+(pass) abort wins over response [0.35ms]
+(pass) invalid response rejected [0.23ms]
+(pass) invalid response rejected [0.05ms]
+(pass) invalid response rejected [0.30ms]
+(pass) invalid response rejected [0.06ms]
+(pass) invalid response rejected [0.01ms]
+(pass) invalid response rejected [0.02ms]
+(pass) version mismatch reloads; malformed409 does not [1.50ms]
+(pass) unreserved encodings normalize; encoded slash stays distinct [0.22ms]
+(pass) late network rejection is converted into cancellation after newer request [0.16ms]
+(pass) fetch and document handoff retain requested query spelling [0.15ms]
+
+src/Shalimar.Runtime/ts/tests/search.test.ts:
+(pass) clones and unrelated updates preserve raw query order ?q=1&Q=2&q=3 [0.20ms]
+(pass) clones and unrelated updates preserve raw query order ?q=%61&x=a%20b&q=2 [1.24ms]
+(pass) clones and unrelated updates preserve raw query order ?__shalimar_query__=user&q=1.0 [0.30ms]
+(pass) updated keys replace original positions without regrouping unrelated keys [0.16ms]
+(pass) non-scalar query values rejected [0.08ms]
+(pass) non-scalar query values rejected
+(pass) non-scalar query values rejected
+(pass) TanStack search:true/updater retains current order across structural sharing [5.00ms]
+
+ 86 pass
+ 0 fail
+ 197 expect() calls
+Ran 86 tests across 6 files. [152.00ms]
+Running unit tests...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.Runtime -> /workspace/shalimar-mutations/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.Runtime.Tests -> /workspace/shalimar-mutations/tests/Shalimar.Runtime.Tests/bin/Debug/net10.0/Shalimar.Runtime.Tests.dll
+Test run for /workspace/shalimar-mutations/tests/Shalimar.Runtime.Tests/bin/Debug/net10.0/Shalimar.Runtime.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    79, Skipped:     0, Total:    79, Duration: 4 s - Shalimar.Runtime.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.MSBuildTasks -> /workspace/shalimar-mutations/src/Shalimar.MSBuildTasks/bin/Debug/netstandard2.0/Shalimar.MSBuildTasks.dll
+  Shalimar.Runtime -> /workspace/shalimar-mutations/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.SourceGenerator -> /workspace/shalimar-mutations/src/Shalimar.SourceGenerator/bin/Debug/netstandard2.0/Shalimar.SourceGenerator.dll
+  Shalimar.SourceGenerator.Tests -> /workspace/shalimar-mutations/tests/Shalimar.SourceGenerator.Tests/bin/Debug/net10.0/Shalimar.SourceGenerator.Tests.dll
+Test run for /workspace/shalimar-mutations/tests/Shalimar.SourceGenerator.Tests/bin/Debug/net10.0/Shalimar.SourceGenerator.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   287, Skipped:     0, Total:   287, Duration: 1 m 49 s - Shalimar.SourceGenerator.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.RoslynAnalyzer -> /workspace/shalimar-mutations/src/Shalimar.RoslynAnalyzer/bin/Debug/netstandard2.0/Shalimar.RoslynAnalyzer.dll
+  Shalimar.RoslynAnalyzer.Tests -> /workspace/shalimar-mutations/tests/Shalimar.RoslynAnalyzer.Tests/bin/Debug/net10.0/Shalimar.RoslynAnalyzer.Tests.dll
+Test run for /workspace/shalimar-mutations/tests/Shalimar.RoslynAnalyzer.Tests/bin/Debug/net10.0/Shalimar.RoslynAnalyzer.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     7, Skipped:     0, Total:     7, Duration: 117 ms - Shalimar.RoslynAnalyzer.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.MSBuildTasks -> /workspace/shalimar-mutations/src/Shalimar.MSBuildTasks/bin/Debug/netstandard2.0/Shalimar.MSBuildTasks.dll
+  Shalimar.Runtime -> /workspace/shalimar-mutations/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.SourceGenerator -> /workspace/shalimar-mutations/src/Shalimar.SourceGenerator/bin/Debug/netstandard2.0/Shalimar.SourceGenerator.dll
+  Shalimar.MSBuildTasks.Tests -> /workspace/shalimar-mutations/tests/Shalimar.MSBuildTasks.Tests/bin/Debug/net10.0/Shalimar.MSBuildTasks.Tests.dll
+Test run for /workspace/shalimar-mutations/tests/Shalimar.MSBuildTasks.Tests/bin/Debug/net10.0/Shalimar.MSBuildTasks.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    11, Skipped:     0, Total:    11, Duration: 45 s - Shalimar.MSBuildTasks.Tests.dll (net10.0)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.Runtime -> /workspace/shalimar-mutations/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.Vite -> /workspace/shalimar-mutations/src/Shalimar.Vite/bin/Debug/net10.0/Shalimar.Vite.dll
+  Shalimar.Vite.Tests -> /workspace/shalimar-mutations/tests/Shalimar.Vite.Tests/bin/Debug/net10.0/Shalimar.Vite.Tests.dll
+Test run for /workspace/shalimar-mutations/tests/Shalimar.Vite.Tests/bin/Debug/net10.0/Shalimar.Vite.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    13, Skipped:     0, Total:    13, Duration: 132 ms - Shalimar.Vite.Tests.dll (net10.0)
+
+✓ All tests passed
+
+[4/4] Integration pipeline (template -> IntegrationApp)
+╔══════════════════════════════════════╗
+║  Shalimar Integration Setup          ║
+╚══════════════════════════════════════╝
+
+[1/6] Packing...
+  Adding TS marker to runtime (temporary): SHALIMAR_VERIFY_TS_PROPAGATION__20270101081205393
+Packing Shalimar 1.0.0-local...
+[1/2] Building .NET projects...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.RoslynAnalyzer -> /workspace/shalimar-mutations/src/Shalimar.RoslynAnalyzer/bin/Release/netstandard2.0/Shalimar.RoslynAnalyzer.dll
+  Shalimar.Templates -> /workspace/shalimar-mutations/src/Shalimar.Templates/bin/Release/netstandard2.0/Shalimar.Templates.dll
+  Shalimar.Runtime -> /workspace/shalimar-mutations/src/Shalimar.Runtime/bin/Release/net10.0/Shalimar.Runtime.dll
+  Shalimar.SourceGenerator -> /workspace/shalimar-mutations/src/Shalimar.SourceGenerator/bin/Release/netstandard2.0/Shalimar.SourceGenerator.dll
+  Shalimar.RoslynAnalyzer.Tests -> /workspace/shalimar-mutations/tests/Shalimar.RoslynAnalyzer.Tests/bin/Release/net10.0/Shalimar.RoslynAnalyzer.Tests.dll
+  Shalimar.MSBuildTasks -> /workspace/shalimar-mutations/src/Shalimar.MSBuildTasks/bin/Release/netstandard2.0/Shalimar.MSBuildTasks.dll
+  Shalimar.Runtime.Tests -> /workspace/shalimar-mutations/tests/Shalimar.Runtime.Tests/bin/Release/net10.0/Shalimar.Runtime.Tests.dll
+  Shalimar.SourceGenerator.Tests -> /workspace/shalimar-mutations/tests/Shalimar.SourceGenerator.Tests/bin/Release/net10.0/Shalimar.SourceGenerator.Tests.dll
+  Shalimar.Vite -> /workspace/shalimar-mutations/src/Shalimar.Vite/bin/Release/net10.0/Shalimar.Vite.dll
+  Shalimar.MSBuildTasks.Tests -> /workspace/shalimar-mutations/tests/Shalimar.MSBuildTasks.Tests/bin/Release/net10.0/Shalimar.MSBuildTasks.Tests.dll
+  Shalimar.IntegrationPlaywrightTests -> /workspace/shalimar-mutations/tests/Shalimar.IntegrationPlaywrightTests/bin/Release/net10.0/Shalimar.IntegrationPlaywrightTests.dll
+  Shalimar.Vite.Tests -> /workspace/shalimar-mutations/tests/Shalimar.Vite.Tests/bin/Release/net10.0/Shalimar.Vite.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:13.93
+[2/2] Packing NuGet packages...
+  The package Shalimar.Runtime.1.0.0-local is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+  Successfully created package '/workspace/shalimar-mutations/artifacts/Shalimar.Runtime.1.0.0-local.nupkg'.
+  The package Shalimar.SourceGenerator.1.0.0-local is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+  Successfully created package '/workspace/shalimar-mutations/artifacts/Shalimar.SourceGenerator.1.0.0-local.nupkg'.
+  The package Shalimar.MSBuildTasks.1.0.0-local is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+  Successfully created package '/workspace/shalimar-mutations/artifacts/Shalimar.MSBuildTasks.1.0.0-local.nupkg'.
+  The package Shalimar.RoslynAnalyzer.1.0.0-local is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+  Successfully created package '/workspace/shalimar-mutations/artifacts/Shalimar.RoslynAnalyzer.1.0.0-local.nupkg'.
+  The package Shalimar.Vite.1.0.0-local is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+  Successfully created package '/workspace/shalimar-mutations/artifacts/Shalimar.Vite.1.0.0-local.nupkg'.
+  The package Shalimar.Templates.1.0.0-local is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+  Successfully created package '/workspace/shalimar-mutations/artifacts/Shalimar.Templates.1.0.0-local.nupkg'.
+
+Artifacts:
+  /workspace/shalimar-mutations/artifacts/Shalimar.MSBuildTasks.1.0.0-local.nupkg
+  /workspace/shalimar-mutations/artifacts/Shalimar.RoslynAnalyzer.1.0.0-local.nupkg
+  /workspace/shalimar-mutations/artifacts/Shalimar.Runtime.1.0.0-local.nupkg
+  /workspace/shalimar-mutations/artifacts/Shalimar.SourceGenerator.1.0.0-local.nupkg
+  /workspace/shalimar-mutations/artifacts/Shalimar.Templates.1.0.0-local.nupkg
+  /workspace/shalimar-mutations/artifacts/Shalimar.Vite.1.0.0-local.nupkg
+
+[2/6] Cleaning...
+  Removing existing IntegrationApp...
+  Removing cached package: shalimar.msbuildtasks
+  Removing cached package: shalimar.roslynanalyzer
+  Removing cached package: shalimar.runtime
+  Removing cached package: shalimar.sourcegenerator
+  Removing cached package: shalimar.vite
+
+[3/6] Installing template...
+Success: Shalimar.Templates::1.0.0-local was uninstalled.
+  Installing: Shalimar.Templates.1.0.0-local.nupkg
+The following template packages will be installed:
+   /workspace/shalimar-mutations/artifacts/Shalimar.Templates.1.0.0-local.nupkg
+
+Success: Shalimar.Templates::1.0.0-local installed the following templates:
+Template Name             Short Name  Language  Tags             
+------------------------  ----------  --------  -----------------
+Shalimar Web Application  shalimar    [C#]      Web/ASP.NET/React
+
+
+[4/6] Creating IntegrationApp...
+The template "Shalimar Web Application" was created successfully.
+
+
+  ✓ Verified TS marker delivered via template to Shared/runtime/index.ts
+
+[5/6] Building IntegrationApp...
+  dotnet restore...
+  Determining projects to restore...
+  Restored /workspace/shalimar-mutations/src/Shalimar.IntegrationApp/Shalimar.IntegrationApp.csproj (in 1.59 sec).
+  bun install...
+bun install v1.5.0 (9749a871a)
+Resolving dependencies
+Resolved, downloaded and extracted [87]
+Saved lockfile
+
++ @tanstack/router-devtools@1.167.7
++ @tanstack/router-plugin@1.170.3
++ @tanstack/virtual-file-routes@1.162.1
++ @types/react@19.3.4
++ @types/react-dom@19.3.0
++ @vitejs/plugin-react@4.7.0 (v6.4.0 available)
++ typescript@5.9.3 (v7.1.2 available)
++ vite@6.4.6 (v8.4.6 available)
++ @tanstack/react-router@1.172.1
++ react@19.3.1
++ react-dom@19.3.1
+
+98 packages installed [1.74s]
+  dotnet build...
+  Shalimar.IntegrationApp -> /workspace/shalimar-mutations/src/Shalimar.IntegrationApp/bin/Debug/net10.0/Shalimar.IntegrationApp.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.98
+  bun run build (vite)...
+$ vite build && tsc --noEmit
+vite v6.4.6 building for production...
+transforming...
+✓ 149 modules transformed.
+rendering chunks...
+computing gzip size...
+wwwroot/dist/.vite/manifest.json        0.14 kB │ gzip:   0.12 kB
+wwwroot/dist/assets/main-CG4U6nq7.js  316.60 kB │ gzip: 103.34 kB
+✓ built in 3.98s
+
+Verifying build outputs...
+  ✓ Generated/routeTree.gen.ts (TanStack Router)
+  ✓ wwwroot/dist/.vite/manifest.json (Vite)
+  ✓ Generated/shalimar-routes.g.ts (Source Generator)
+  ✓ Generated/shalimar-route-defs.g.ts (Source Generator)
+  ✓ Generated/shalimar-types.g.ts (Source Generator)
+  ✓ Generated/shalimar-paths.g.ts (Source Generator)
+
+[6/6] Running Playwright E2E tests...
+
+Running Playwright integration tests...
+  Ensuring Playwright browsers are installed...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.Runtime -> /workspace/shalimar-mutations/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.SourceGenerator -> /workspace/shalimar-mutations/src/Shalimar.SourceGenerator/bin/Debug/netstandard2.0/Shalimar.SourceGenerator.dll
+  Shalimar.IntegrationPlaywrightTests -> /workspace/shalimar-mutations/tests/Shalimar.IntegrationPlaywrightTests/bin/Debug/net10.0/Shalimar.IntegrationPlaywrightTests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.88
+  Starting IntegrationApp on port 5099...
+  Waiting for app to start...
+  App is ready!
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.Runtime -> /workspace/shalimar-mutations/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.SourceGenerator -> /workspace/shalimar-mutations/src/Shalimar.SourceGenerator/bin/Debug/netstandard2.0/Shalimar.SourceGenerator.dll
+  Shalimar.IntegrationPlaywrightTests -> /workspace/shalimar-mutations/tests/Shalimar.IntegrationPlaywrightTests/bin/Debug/net10.0/Shalimar.IntegrationPlaywrightTests.dll
+Test run for /workspace/shalimar-mutations/tests/Shalimar.IntegrationPlaywrightTests/bin/Debug/net10.0/Shalimar.IntegrationPlaywrightTests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    23, Skipped:     0, Total:    23, Duration: 25 s - Shalimar.IntegrationPlaywrightTests.dll (net10.0)
+  Stopping IntegrationApp...
+
+✓ All tests passed
+
+╔══════════════════════════════════════╗
+║  Integration Complete                ║
+╚══════════════════════════════════════╝
+Run: cd src/Shalimar.IntegrationApp && dotnet run
+
+✓ Verify complete

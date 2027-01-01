@@ -1,0 +1,633 @@
+{
+  "count": 10,
+  "grouped": true,
+  "cold": false,
+  "validateOnly": false,
+  "samples": 15,
+  "runtime": ".NET 10.0.1",
+  "processors": 4,
+  "environment": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "architecture": "X64",
+    "serverGc": false,
+    "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor",
+    "cpuQuota": "400000 100000",
+    "memoryLimit": "17179869184",
+    "generatorAssemblySha256": "B25105B029FC0474E0DB8B4E99F20EC9322D1AA7A2FCBAE2DC6BF501CE41E0E7",
+    "runtimeAssemblySha256": "BB60DAFDA9B32DFA1EB8CEF367238A068258CED464DE172B71990A7D03A20286",
+    "benchmarkAssemblySha256": "C3322FB4FC984B6A8EF67343C63E4C658864DDE5297B7D5BCCAD7FB6AFCBD74F"
+  },
+  "referenceCount": 318,
+  "sourceFiles": 4,
+  "sourceChars": 5039,
+  "generatedChars": {
+    "MutationCatalog.g.cs": 29892,
+    "Routes.g.cs": 100,
+    "ShalimarTypes.g.cs": 7238,
+    "ShalimarPaths.g.cs": 7626,
+    "ShalimarRouteDefs.g.cs": 160,
+    "ShalimarRoutes.g.cs": 246
+  },
+  "measurements": [
+    {
+      "name": "metadata_references",
+      "sample": 0,
+      "ms": 87.6031,
+      "allocatedBytes": 490576
+    },
+    {
+      "name": "parse_and_create_compilation",
+      "sample": 0,
+      "ms": 144.215,
+      "allocatedBytes": 4926936
+    },
+    {
+      "name": "initial_binding_and_diagnostics",
+      "sample": 0,
+      "ms": 2721.6117,
+      "allocatedBytes": 14878416
+    },
+    {
+      "name": "first_generator_prebound",
+      "sample": 0,
+      "ms": 454.4813,
+      "allocatedBytes": 2591696
+    },
+    {
+      "name": "validate_generated_csharp",
+      "sample": 0,
+      "ms": 691.0327,
+      "allocatedBytes": 5736568
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 0,
+      "ms": 43.8094,
+      "allocatedBytes": 2231392
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 1,
+      "ms": 56.3732,
+      "allocatedBytes": 2231392
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 2,
+      "ms": 128.8058,
+      "allocatedBytes": 2231392
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 3,
+      "ms": 120.2377,
+      "allocatedBytes": 2231392
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 4,
+      "ms": 119.8635,
+      "allocatedBytes": 2231392
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 5,
+      "ms": 153.2238,
+      "allocatedBytes": 2231672
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 6,
+      "ms": 105.5488,
+      "allocatedBytes": 2231392
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 7,
+      "ms": 118.8967,
+      "allocatedBytes": 2231392
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 8,
+      "ms": 84.2535,
+      "allocatedBytes": 2231392
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 9,
+      "ms": 28.8394,
+      "allocatedBytes": 2231392
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 10,
+      "ms": 26.8263,
+      "allocatedBytes": 2231392
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 11,
+      "ms": 37.355,
+      "allocatedBytes": 2231392
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 12,
+      "ms": 115.1358,
+      "allocatedBytes": 2233304
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 13,
+      "ms": 70.6074,
+      "allocatedBytes": 2231416
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 14,
+      "ms": 80.8503,
+      "allocatedBytes": 2231392
+    },
+    {
+      "name": "retained_noop",
+      "sample": 0,
+      "ms": 5.3042,
+      "allocatedBytes": 6776
+    },
+    {
+      "name": "retained_noop",
+      "sample": 1,
+      "ms": 1.2221,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 2,
+      "ms": 0.2154,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 3,
+      "ms": 0.0391,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 4,
+      "ms": 0.0726,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 5,
+      "ms": 0.0303,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 6,
+      "ms": 0.0209,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 7,
+      "ms": 0.0209,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 8,
+      "ms": 0.0213,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 9,
+      "ms": 0.0205,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 10,
+      "ms": 0.0217,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 11,
+      "ms": 0.0203,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 12,
+      "ms": 0.0201,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 13,
+      "ms": 0.0236,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 14,
+      "ms": 0.0245,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 15,
+      "ms": 0.0221,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 16,
+      "ms": 0.0981,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 17,
+      "ms": 0.0358,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 18,
+      "ms": 0.0223,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "retained_noop",
+      "sample": 19,
+      "ms": 0.02,
+      "allocatedBytes": 6712
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 0,
+      "ms": 0.288,
+      "allocatedBytes": 16008
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 1,
+      "ms": 0.1592,
+      "allocatedBytes": 16008
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 2,
+      "ms": 0.1641,
+      "allocatedBytes": 16432
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 3,
+      "ms": 0.1382,
+      "allocatedBytes": 16008
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 4,
+      "ms": 2.0466,
+      "allocatedBytes": 16008
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 5,
+      "ms": 0.23,
+      "allocatedBytes": 16008
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 6,
+      "ms": 0.1424,
+      "allocatedBytes": 16008
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 7,
+      "ms": 0.169,
+      "allocatedBytes": 16008
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 8,
+      "ms": 0.1891,
+      "allocatedBytes": 16008
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 9,
+      "ms": 0.1433,
+      "allocatedBytes": 16008
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 10,
+      "ms": 0.1446,
+      "allocatedBytes": 16752
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 11,
+      "ms": 0.1674,
+      "allocatedBytes": 16008
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 12,
+      "ms": 0.231,
+      "allocatedBytes": 16008
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 13,
+      "ms": 0.1567,
+      "allocatedBytes": 16008
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 14,
+      "ms": 0.2121,
+      "allocatedBytes": 16008
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 0,
+      "ms": 129.4037,
+      "allocatedBytes": 3207568
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 1,
+      "ms": 132.8645,
+      "allocatedBytes": 3212792
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 2,
+      "ms": 85.5211,
+      "allocatedBytes": 3207992
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 3,
+      "ms": 209.577,
+      "allocatedBytes": 3207568
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 4,
+      "ms": 208.4178,
+      "allocatedBytes": 3208920
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 5,
+      "ms": 157.6111,
+      "allocatedBytes": 3208136
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 6,
+      "ms": 225.22,
+      "allocatedBytes": 3208312
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 7,
+      "ms": 314.5664,
+      "allocatedBytes": 3212912
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 8,
+      "ms": 531.0707,
+      "allocatedBytes": 3207600
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 9,
+      "ms": 469.5645,
+      "allocatedBytes": 3220488
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 10,
+      "ms": 218.6608,
+      "allocatedBytes": 3208784
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 11,
+      "ms": 252.6699,
+      "allocatedBytes": 3207960
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 12,
+      "ms": 155.9487,
+      "allocatedBytes": 3207600
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 13,
+      "ms": 104.7559,
+      "allocatedBytes": 3207600
+    },
+    {
+      "name": "request_dto_edit",
+      "sample": 14,
+      "ms": 143.4846,
+      "allocatedBytes": 3210144
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 0,
+      "ms": 260.1248,
+      "allocatedBytes": 3180552
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 1,
+      "ms": 272.7609,
+      "allocatedBytes": 3180408
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 2,
+      "ms": 71.7568,
+      "allocatedBytes": 3180384
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 3,
+      "ms": 62.2838,
+      "allocatedBytes": 3179960
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 4,
+      "ms": 75.0963,
+      "allocatedBytes": 3190304
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 5,
+      "ms": 104.0591,
+      "allocatedBytes": 3180272
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 6,
+      "ms": 98.3371,
+      "allocatedBytes": 3181312
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 7,
+      "ms": 74.4448,
+      "allocatedBytes": 3180720
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 8,
+      "ms": 67.3188,
+      "allocatedBytes": 3180000
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 9,
+      "ms": 86.7952,
+      "allocatedBytes": 3180000
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 10,
+      "ms": 72.2448,
+      "allocatedBytes": 3180736
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 11,
+      "ms": 93.0463,
+      "allocatedBytes": 3182664
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 12,
+      "ms": 74.7981,
+      "allocatedBytes": 3180448
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 13,
+      "ms": 69.2444,
+      "allocatedBytes": 3190656
+    },
+    {
+      "name": "response_dto_edit",
+      "sample": 14,
+      "ms": 76.3745,
+      "allocatedBytes": 3180000
+    },
+    {
+      "name": "route_edit",
+      "sample": 0,
+      "ms": 70.5448,
+      "allocatedBytes": 3218912
+    },
+    {
+      "name": "route_edit",
+      "sample": 1,
+      "ms": 61.0569,
+      "allocatedBytes": 3218912
+    },
+    {
+      "name": "route_edit",
+      "sample": 2,
+      "ms": 86.5269,
+      "allocatedBytes": 3221880
+    },
+    {
+      "name": "route_edit",
+      "sample": 3,
+      "ms": 53.4229,
+      "allocatedBytes": 3219360
+    },
+    {
+      "name": "route_edit",
+      "sample": 4,
+      "ms": 36.7952,
+      "allocatedBytes": 3218912
+    },
+    {
+      "name": "route_edit",
+      "sample": 5,
+      "ms": 34.8719,
+      "allocatedBytes": 3218912
+    },
+    {
+      "name": "route_edit",
+      "sample": 6,
+      "ms": 53.9517,
+      "allocatedBytes": 3218912
+    },
+    {
+      "name": "route_edit",
+      "sample": 7,
+      "ms": 75.9411,
+      "allocatedBytes": 3219192
+    },
+    {
+      "name": "route_edit",
+      "sample": 8,
+      "ms": 62.7887,
+      "allocatedBytes": 3219416
+    },
+    {
+      "name": "route_edit",
+      "sample": 9,
+      "ms": 42.9239,
+      "allocatedBytes": 3218968
+    },
+    {
+      "name": "route_edit",
+      "sample": 10,
+      "ms": 54.3301,
+      "allocatedBytes": 3219392
+    },
+    {
+      "name": "route_edit",
+      "sample": 11,
+      "ms": 54.4933,
+      "allocatedBytes": 3218968
+    },
+    {
+      "name": "route_edit",
+      "sample": 12,
+      "ms": 81.831,
+      "allocatedBytes": 3218968
+    },
+    {
+      "name": "route_edit",
+      "sample": 13,
+      "ms": 135.9605,
+      "allocatedBytes": 3246792
+    },
+    {
+      "name": "route_edit",
+      "sample": 14,
+      "ms": 60.366,
+      "allocatedBytes": 3218968
+    }
+  ]
+}

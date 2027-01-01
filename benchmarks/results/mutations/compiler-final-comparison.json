@@ -1,0 +1,92 @@
+[
+  {
+    "stage": "fresh_driver_prebound_warm",
+    "baseline": {
+      "medianMs": 562.2293,
+      "minMs": 413.0066,
+      "maxMs": 1584.6108,
+      "allocatedBytes": 99105248
+    },
+    "final": {
+      "medianMs": 520.9024,
+      "minMs": 428.7531,
+      "maxMs": 2111.5336,
+      "allocatedBytes": 99317672
+    }
+  },
+  {
+    "stage": "retained_noop",
+    "baseline": {
+      "medianMs": 0.015600000000000001,
+      "minMs": 0.0107,
+      "maxMs": 3.4723,
+      "allocatedBytes": 6712.0
+    },
+    "final": {
+      "medianMs": 0.015300000000000001,
+      "minMs": 0.0118,
+      "maxMs": 22.1581,
+      "allocatedBytes": 6712.0
+    }
+  },
+  {
+    "stage": "unrelated_edit",
+    "baseline": {
+      "medianMs": 0.1327,
+      "minMs": 0.1108,
+      "maxMs": 0.9472,
+      "allocatedBytes": 16008
+    },
+    "final": {
+      "medianMs": 0.1256,
+      "minMs": 0.1048,
+      "maxMs": 0.2861,
+      "allocatedBytes": 16008
+    }
+  },
+  {
+    "stage": "request_dto_edit",
+    "baseline": {
+      "medianMs": 1274.4096,
+      "minMs": 930.1974,
+      "maxMs": 1674.9754,
+      "allocatedBytes": 141732144
+    },
+    "final": {
+      "medianMs": 1164.4795,
+      "minMs": 921.7746,
+      "maxMs": 1744.5263,
+      "allocatedBytes": 141744576
+    }
+  },
+  {
+    "stage": "response_dto_edit",
+    "baseline": {
+      "medianMs": 1234.498,
+      "minMs": 909.0115,
+      "maxMs": 1698.6929,
+      "allocatedBytes": 140797888
+    },
+    "final": {
+      "medianMs": 1227.7244,
+      "minMs": 915.0641,
+      "maxMs": 1772.6787,
+      "allocatedBytes": 140494840
+    }
+  },
+  {
+    "stage": "route_edit",
+    "baseline": {
+      "medianMs": 1430.7641,
+      "minMs": 1141.3128,
+      "maxMs": 2062.7224,
+      "allocatedBytes": 142882264
+    },
+    "final": {
+      "medianMs": 1543.7288,
+      "minMs": 901.477,
+      "maxMs": 2168.6834,
+      "allocatedBytes": 143010328
+    }
+  }
+]

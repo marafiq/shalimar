@@ -1,0 +1,142 @@
+[
+  {
+    "depth": 4,
+    "bytes": 101,
+    "validation_ms": [
+      110.4775,
+      0.5485,
+      0.0178,
+      0.009,
+      0.0078
+    ]
+  },
+  {
+    "depth": 8,
+    "bytes": 189,
+    "validation_ms": [
+      0.1127,
+      0.2698,
+      0.02,
+      0.0778,
+      0.0202
+    ]
+  },
+  {
+    "depth": 12,
+    "bytes": 277,
+    "validation_ms": [
+      0.1873,
+      0.0339,
+      0.1001,
+      0.0587,
+      0.0781
+    ]
+  },
+  {
+    "depth": 16,
+    "bytes": 365,
+    "validation_ms": [
+      0.169,
+      0.0696,
+      0.3052,
+      0.1125,
+      0.0854
+    ]
+  },
+  {
+    "depth": 20,
+    "bytes": 453,
+    "validation_ms": [
+      0.2902,
+      0.0847,
+      0.0629,
+      0.1876,
+      0.0766
+    ]
+  },
+  {
+    "depth": 24,
+    "bytes": 541,
+    "validation_ms": [
+      0.269,
+      0.1428,
+      0.14,
+      0.1,
+      0.1256
+    ]
+  },
+  {
+    "test": "null-discriminator",
+    "errors": [
+      {
+        "Path": "/node/$type",
+        "Code": "discriminator",
+        "Message": "Unknown or invalid type discriminator."
+      }
+    ]
+  },
+  {
+    "test": "unknown-discriminator",
+    "errors": [
+      {
+        "Path": "/node/$type",
+        "Code": "discriminator",
+        "Message": "Unknown or invalid type discriminator."
+      }
+    ]
+  },
+  {
+    "test": "missing-discriminator",
+    "errors": [
+      {
+        "Path": "/node/$type",
+        "Code": "required",
+        "Message": "A type discriminator is required."
+      }
+    ]
+  },
+  {
+    "test": "duplicate-discriminator",
+    "errors": [
+      {
+        "Path": "/node/$type",
+        "Code": "type",
+        "Message": "Value does not match the declared input type."
+      },
+      {
+        "Path": "/node/$type",
+        "Code": "duplicate",
+        "Message": "Duplicate JSON property."
+      }
+    ]
+  },
+  {
+    "test": "duplicate-same-discriminator",
+    "errors": [
+      {
+        "Path": "/node/$type",
+        "Code": "duplicate",
+        "Message": "Duplicate JSON property."
+      }
+    ]
+  },
+  {
+    "test": "null-root-node",
+    "errors": [
+      {
+        "Path": "/node/$type",
+        "Code": "required",
+        "Message": "A type discriminator is required."
+      }
+    ]
+  },
+  {
+    "boundaryChecks": 394,
+    "publicAndStrictFastPathParity": true,
+    "generatedWidths": [
+      63,
+      64,
+      65
+    ]
+  }
+]
