@@ -23,6 +23,7 @@ test('production visual review artifacts', async ({ page }, testInfo) => {
   for (const [name, path] of [['dashboard', '/'], ['contacts', '/contacts'], ['pipeline', '/pipeline'], ['reports', '/reports'], ['settings', '/settings']]) {
     await page.goto(path!)
     await expect(page.getByRole('main')).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Open navigation', exact: true })).toBeHidden()
     await page.evaluate(() => document.fonts.ready)
     await page.screenshot({ path: `${directory}/desktop-${name}.png`, fullPage: true })
@@ -30,6 +31,7 @@ test('production visual review artifacts', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
   await expect(page.getByRole('main')).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await noBodyOverflow(page)
   await page.screenshot({ path: `${directory}/mobile-dashboard.png`, fullPage: true })
   await page.getByRole('button', { name: 'Open navigation', exact: true }).click()

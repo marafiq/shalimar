@@ -1,13 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
-    ArrowDown,
-    ArrowUp,
-    Download,
-    Pencil,
-    Plus,
-    Trash2,
-    Users,
-} from 'lucide-react'
+    flexRender,
+    getCoreRowModel,
+    getPaginationRowModel,
+    getSortedRowModel,
+    useReactTable,
+    type ColumnDef,
+    type PaginationState,
+    type RowSelectionState,
+    type SortingState,
+    type VisibilityState,
+} from '@tanstack/react-table'
+import { Download, Pencil, Plus, Trash2, Users, X } from 'lucide-react'
 import { useCrm, usePreferences, type Contact, type TeamMember } from '../store'
 import { useEditor } from '../forms'
 import {
@@ -25,8 +29,14 @@ import {
     statusTone,
     surfaceClass,
 } from './view-utils'
+import { ContactSelectionCheckbox } from './ContactSelectionCheckbox'
+import {
+    ContactColumnsMenu,
+    defaultContactVisibility,
+} from './ContactColumnsMenu'
+import { ContactTableHead } from './ContactTableHead'
+import { ContactPagination } from './ContactPagination'
 
-type SortKey = 'name' | 'company' | 'status' | 'lastContact'
 export default function Contacts() {
     const { data, removeContact, notify } = useCrm()
     const { preferences } = usePreferences()
@@ -34,16 +44,28 @@ export default function Contacts() {
     const [search, setSearch] = useState('')
     const [status, setStatus] = useState<Contact['status'] | null>(null)
     const [owner, setOwner] = useState<TeamMember['id'] | null>(null)
-    const [sort, setSort] = useState<SortKey>('name')
-    const [ascending, setAscending] = useState(true)
-    const companyName = (id: Contact['companyId']) =>
-        data.companies.find((company) => company.id === id)?.name ??
-        'Independent'
-    const ownerName = (id: Contact['ownerId']) =>
-        data.members.find((member) => member.id === id)?.name ?? 'Unassigned'
-    const query = search.trim().toLocaleLowerCase()
-    const contacts = data.contacts
-        .filter(
+    const [sorting, setSorting] = useState<SortingState>([
+        { id: 'name', desc: false },
+    ])
+    const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(
+        defaultContactVisibility,
+    )
+    const [rowSelection, setRowSelection] = useState<RowSelectionState>({})
+    const [pagination, setPagination] = useState<PaginationState>({
+        pageIndex: 0,
+        pageSize: 25,
+    })
+    const companies = useMemo(
+        () => new Map(data.companies.map((company) => [company.id, company])),
+        [data.companies],
+    )
+    const members = useMemo(
+        () => new Map(data.members.map((member) => [member.id, member])),
+        [data.members],
+    )
+    const contacts = useMemo(() => {
+        const query = search.trim().toLocaleLowerCase()
+        return data.contacts.filter(
             (contact) =>
                 (status === null || contact.status === status) &&
                 (owner === null || contact.ownerId === owner) &&
@@ -52,37 +74,254 @@ export default function Contacts() {
                         contact.name,
                         contact.email,
                         contact.role,
-                        companyName(contact.companyId),
+                        contact.companyId
+                            ? (companies.get(contact.companyId)?.name ??
+                              'Independent')
+                            : 'Independent',
                         ...contact.tags,
                     ]
                         .join(' ')
                         .toLocaleLowerCase()
                         .includes(query)),
         )
-        .sort(
-            (a, b) =>
-                ((sort === 'company'
-                    ? companyName(a.companyId).localeCompare(
-                          companyName(b.companyId),
-                      )
-                    : a[sort].localeCompare(b[sort])) ||
-                    a.name.localeCompare(b.name)) * (ascending ? 1 : -1),
-        )
-    function sortBy(key: SortKey) {
-        if (sort === key) setAscending(!ascending)
-        else {
-            setSort(key)
-            setAscending(true)
-        }
+    }, [data.contacts, companies, search, status, owner])
+
+    // A saved edit/delete may change the current result set without a filter gesture.
+    // Never resurrect selection for records which no longer match or no longer exist.
+    useEffect(() => {
+        const matchingIds = new Set(contacts.map((contact) => contact.id))
+        setRowSelection((previous) => {
+            const selected = Object.entries(previous).filter(
+                ([id, value]) => value && matchingIds.has(id),
+            )
+            return selected.length === Object.keys(previous).length
+                ? previous
+                : Object.fromEntries(selected)
+        })
+    }, [contacts])
+
+    const columns = useMemo<ColumnDef<Contact>[]>(
+        () => [
+            {
+                id: 'name',
+                accessorKey: 'name',
+                header: 'Name',
+                enableHiding: false,
+                sortingFn: 'alphanumeric',
+                cell: ({ row }) => (
+                    <div className="flex items-center gap-3">
+                        <ContactSelectionCheckbox
+                            checked={row.getIsSelected()}
+                            onChange={(value) => row.toggleSelected(value)}
+                            label={`Select ${row.original.name}`}
+                        />
+                        <Avatar name={row.original.name} />
+                        <div className="min-w-0">
+                            <button
+                                type="button"
+                                onClick={() => showContact(row.original)}
+                                className="text-left font-semibold text-slate-800 hover:text-emerald-800 hover:underline"
+                            >
+                                {row.original.name}
+                            </button>
+                            <p className="mt-0.5 text-xs text-slate-500">
+                                {row.original.email}
+                            </p>
+                        </div>
+                    </div>
+                ),
+            },
+            {
+                id: 'company',
+                accessorFn: (contact) =>
+                    contact.companyId
+                        ? (companies.get(contact.companyId)?.name ??
+                          'Independent')
+                        : 'Independent',
+                header: 'Company',
+                cell: ({ row }) => {
+                    const company = row.original.companyId
+                        ? companies.get(row.original.companyId)
+                        : undefined
+                    return (
+                        <div>
+                            {company ? (
+                                <button
+                                    type="button"
+                                    onClick={() => showCompany(company)}
+                                    className="text-left text-slate-700 hover:text-emerald-800 hover:underline"
+                                >
+                                    {company.name}
+                                </button>
+                            ) : (
+                                <span className="text-slate-400">
+                                    Independent
+                                </span>
+                            )}
+                            <p className="mt-1 text-xs text-slate-400">
+                                {row.original.role}
+                            </p>
+                        </div>
+                    )
+                },
+            },
+            {
+                id: 'status',
+                accessorKey: 'status',
+                header: 'Status',
+                cell: ({ row }) => (
+                    <Badge tone={statusTone(row.original.status)}>
+                        {
+                            data.options.contactStatuses.find(
+                                (option) =>
+                                    option.value === row.original.status,
+                            )?.label
+                        }
+                    </Badge>
+                ),
+            },
+            {
+                id: 'owner',
+                accessorFn: (contact) =>
+                    members.get(contact.ownerId)?.name ?? 'Unassigned',
+                header: 'Owner',
+                cell: ({ row }) => (
+                    <span className="whitespace-nowrap text-xs text-slate-600">
+                        {members.get(row.original.ownerId)?.name ??
+                            'Unassigned'}
+                    </span>
+                ),
+            },
+            {
+                id: 'lastContact',
+                accessorKey: 'lastContact',
+                header: 'Last contact',
+                sortDescFirst: true,
+                cell: ({ row }) => (
+                    <span className="whitespace-nowrap text-xs text-slate-500">
+                        {formatDate(row.original.lastContact)}
+                    </span>
+                ),
+            },
+            {
+                id: 'role',
+                accessorKey: 'role',
+                header: 'Role',
+                cell: ({ row }) => (
+                    <span className="text-xs text-slate-600">
+                        {row.original.role || 'Not specified'}
+                    </span>
+                ),
+            },
+            {
+                id: 'phone',
+                accessorKey: 'phone',
+                header: 'Phone',
+                cell: ({ row }) => (
+                    <span className="whitespace-nowrap text-xs text-slate-600">
+                        {row.original.phone || 'Not specified'}
+                    </span>
+                ),
+            },
+            {
+                id: 'tags',
+                accessorFn: (contact) => contact.tags.join(', '),
+                header: 'Tags',
+                cell: ({ row }) => (
+                    <div className="flex max-w-56 flex-wrap gap-1">
+                        {row.original.tags.length ? (
+                            row.original.tags.map((tag) => (
+                                <Badge key={tag} tone="slate">
+                                    {tag}
+                                </Badge>
+                            ))
+                        ) : (
+                            <span className="text-xs text-slate-400">
+                                No tags
+                            </span>
+                        )}
+                    </div>
+                ),
+            },
+            {
+                id: 'actions',
+                header: 'Actions',
+                enableHiding: false,
+                enableSorting: false,
+                cell: ({ row }) => (
+                    <div className="flex justify-end gap-1">
+                        <Button
+                            variant="ghost"
+                            aria-label={`Edit ${row.original.name}`}
+                            onClick={() => editContact(row.original)}
+                        >
+                            <Pencil size={15} aria-hidden="true" />
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            aria-label={`Delete ${row.original.name}`}
+                            onClick={() => removeContact(row.original.id)}
+                        >
+                            <Trash2 size={15} aria-hidden="true" />
+                        </Button>
+                    </div>
+                ),
+            },
+        ],
+        [
+            companies,
+            members,
+            data.options.contactStatuses,
+            showContact,
+            showCompany,
+            editContact,
+            removeContact,
+        ],
+    )
+
+    const table = useReactTable({
+        data: contacts,
+        columns,
+        getRowId: (contact) => contact.id,
+        state: { sorting, columnVisibility, rowSelection, pagination },
+        onSortingChange: setSorting,
+        onColumnVisibilityChange: setColumnVisibility,
+        onRowSelectionChange: setRowSelection,
+        onPaginationChange: setPagination,
+        getCoreRowModel: getCoreRowModel(),
+        getSortedRowModel: getSortedRowModel(),
+        getPaginationRowModel: getPaginationRowModel(),
+        enableRowSelection: true,
+        enableMultiSort: true,
+        enableSortingRemoval: false,
+        autoResetPageIndex: true,
+    })
+    const matchingRows = table.getPrePaginationRowModel().rows
+    const selectedRows = matchingRows.filter((row) => row.getIsSelected())
+    const pageRows = table.getRowModel().rows
+    const selectedOnPage = pageRows.filter((row) => row.getIsSelected()).length
+    const offPageSelected = selectedRows.length - selectedOnPage
+    const padding = preferences.compactRows ? 'px-5 py-2.5' : 'px-5 py-4'
+
+    function resetFilterContext() {
+        setRowSelection({})
+        table.setPageIndex(0)
     }
     function clearFilters() {
         setSearch('')
         setStatus(null)
         setOwner(null)
+        resetFilterContext()
     }
-    function download() {
+    function download(selectedOnly: boolean) {
+        const exported = (selectedOnly ? selectedRows : matchingRows).map(
+            (row) => row.original,
+        )
+        if (!exported.length) return
         exportCsv(
-            'shalimar-contacts.csv',
+            selectedOnly
+                ? 'shalimar-selected-contacts.csv'
+                : 'shalimar-contacts.csv',
             [
                 'Name',
                 'Email',
@@ -95,27 +334,25 @@ export default function Contacts() {
                 'Tags',
                 'Notes',
             ],
-            contacts.map((contact) => [
+            exported.map((contact) => [
                 contact.name,
                 contact.email,
                 contact.phone,
                 contact.role,
-                companyName(contact.companyId),
+                contact.companyId
+                    ? (companies.get(contact.companyId)?.name ?? 'Independent')
+                    : 'Independent',
                 contact.status,
-                ownerName(contact.ownerId),
+                members.get(contact.ownerId)?.name ?? 'Unassigned',
                 contact.lastContact,
                 contact.tags.join('; '),
                 contact.notes,
             ]),
         )
-        notify(`Exported ${contacts.length} contacts`)
+        notify(
+            `Exported ${exported.length} ${selectedOnly ? 'selected matching' : 'matching'} contacts`,
+        )
     }
-    const padding = preferences.compactRows ? 'px-5 py-2.5' : 'px-5 py-4'
-    const headers: { key: SortKey; label: string }[] = [
-        { key: 'name', label: 'Name' },
-        { key: 'company', label: 'Company' },
-        { key: 'status', label: 'Status' },
-    ]
     return (
         <div className="space-y-6">
             <PageHeading
@@ -126,14 +363,16 @@ export default function Contacts() {
                     <>
                         <Button
                             variant="secondary"
-                            onClick={download}
+                            onClick={() => download(false)}
                             disabled={!contacts.length}
+                            title="Export every matching contact, across all result pages"
                         >
-                            <Download size={16} aria-hidden="true" /> Export
-                            contacts
+                            <Download size={16} aria-hidden="true" />
+                            Export contacts
                         </Button>
                         <Button variant="primary" onClick={() => editContact()}>
-                            <Plus size={16} aria-hidden="true" /> New contact
+                            <Plus size={16} aria-hidden="true" />
+                            New contact
                         </Button>
                     </>
                 }
@@ -168,20 +407,29 @@ export default function Contacts() {
                     <SearchInput
                         label="Search contacts"
                         value={search}
-                        onChange={setSearch}
+                        onChange={(value) => {
+                            setSearch(value)
+                            resetFilterContext()
+                        }}
                         placeholder="Search names, companies, or tags…"
                     />
                     <ChoiceFilter
                         label="Contact status"
                         value={status}
-                        onChange={setStatus}
+                        onChange={(value) => {
+                            setStatus(value)
+                            resetFilterContext()
+                        }}
                         options={data.options.contactStatuses}
                         allLabel="All statuses"
                     />
                     <ChoiceFilter
                         label="Contact owner"
                         value={owner}
-                        onChange={setOwner}
+                        onChange={(value) => {
+                            setOwner(value)
+                            resetFilterContext()
+                        }}
                         options={data.members.map((member) => ({
                             value: member.id,
                             label: member.name,
@@ -193,239 +441,114 @@ export default function Contacts() {
                             Clear filters
                         </Button>
                     )}
+                    <ContactColumnsMenu table={table} />
                 </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-3 text-xs text-slate-500">
+                    <div>
+                        <p id="contact-sort-help">
+                            Shift-click a column to combine sorts. CSV exports
+                            include full contact details across matching pages.
+                        </p>
+                        {sorting.length > 0 && (
+                            <p
+                                className="mt-1 text-emerald-800"
+                                aria-live="polite"
+                            >
+                                Sorted by{' '}
+                                {sorting
+                                    .map((entry, index) => {
+                                        const label = table.getColumn(entry.id)
+                                            ?.columnDef.header
+                                        return `${index + 1}. ${typeof label === 'string' ? label : entry.id} ${entry.desc ? 'descending' : 'ascending'}`
+                                    })
+                                    .join(' · ')}
+                            </p>
+                        )}
+                    </div>
+                    {sorting.length > 0 && (
+                        <button
+                            type="button"
+                            onClick={() => setSorting([])}
+                            className="inline-flex items-center gap-1 rounded px-1 py-0.5 text-emerald-800 hover:bg-emerald-50"
+                        >
+                            <X size={12} aria-hidden="true" />
+                            Clear sorting ({sorting.length})
+                        </button>
+                    )}
+                </div>
+                {selectedRows.length > 0 && (
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 bg-emerald-50/70 px-5 py-3">
+                        <div
+                            className="text-xs text-emerald-900"
+                            aria-live="polite"
+                        >
+                            <strong>
+                                {selectedRows.length} selected in matching
+                                results
+                            </strong>
+                            <p className="mt-1">
+                                {offPageSelected
+                                    ? `${offPageSelected} selected on other pages; selected export includes them.`
+                                    : 'All selected contacts are on this page.'}{' '}
+                                Changing filters clears selection.
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                            <Button
+                                variant="secondary"
+                                onClick={() => setRowSelection({})}
+                            >
+                                Clear selection
+                            </Button>
+                            <Button
+                                variant="primary"
+                                onClick={() => download(true)}
+                            >
+                                <Download size={14} aria-hidden="true" />
+                                Export selected ({selectedRows.length})
+                            </Button>
+                        </div>
+                    </div>
+                )}
                 {contacts.length ? (
-                    <div className="overflow-x-auto">
+                    <div
+                        className="max-w-full overflow-x-auto"
+                        role="region"
+                        aria-label="Scrollable contact table"
+                        tabIndex={0}
+                    >
                         <table className="w-full min-w-[840px] text-left text-sm">
                             <caption className="sr-only">
-                                Contacts matching your filters. Select a name to
-                                view details.
+                                Contacts matching your filters. Select a name
+                                for details. Row selections use contact IDs and
+                                may span result pages.
                             </caption>
-                            <thead className="border-b border-slate-100 bg-slate-50/60 text-xs text-slate-500">
-                                <tr>
-                                    {headers.map((header) => (
-                                        <th
-                                            key={header.key}
-                                            scope="col"
-                                            aria-sort={
-                                                sort === header.key
-                                                    ? ascending
-                                                        ? 'ascending'
-                                                        : 'descending'
-                                                    : 'none'
-                                            }
-                                            className="px-5 py-3 font-medium"
-                                        >
-                                            <button
-                                                type="button"
-                                                onClick={() =>
-                                                    sortBy(header.key)
-                                                }
-                                                className="inline-flex items-center gap-2"
-                                            >
-                                                {header.label}
-                                                {sort === header.key &&
-                                                    (ascending ? (
-                                                        <ArrowUp
-                                                            size={13}
-                                                            aria-hidden="true"
-                                                        />
-                                                    ) : (
-                                                        <ArrowDown
-                                                            size={13}
-                                                            aria-hidden="true"
-                                                        />
-                                                    ))}
-                                            </button>
-                                        </th>
-                                    ))}
-                                    <th
-                                        scope="col"
-                                        className="px-5 py-3 font-medium"
-                                    >
-                                        Owner
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        aria-sort={
-                                            sort === 'lastContact'
-                                                ? ascending
-                                                    ? 'ascending'
-                                                    : 'descending'
-                                                : 'none'
-                                        }
-                                        className="px-5 py-3 font-medium"
-                                    >
-                                        <button
-                                            type="button"
-                                            onClick={() =>
-                                                sortBy('lastContact')
-                                            }
-                                            className="inline-flex items-center gap-2"
-                                        >
-                                            Last contact
-                                            {sort === 'lastContact' &&
-                                                (ascending ? (
-                                                    <ArrowUp
-                                                        size={13}
-                                                        aria-hidden="true"
-                                                    />
-                                                ) : (
-                                                    <ArrowDown
-                                                        size={13}
-                                                        aria-hidden="true"
-                                                    />
-                                                ))}
-                                        </button>
-                                    </th>
-                                    <th scope="col" className="px-5 py-3">
-                                        <span className="sr-only">Actions</span>
-                                    </th>
-                                </tr>
-                            </thead>
+                            <ContactTableHead table={table} />
                             <tbody className="divide-y divide-slate-100">
-                                {contacts.map((contact) => {
-                                    const company = data.companies.find(
-                                        (item) => item.id === contact.companyId,
-                                    )
-                                    return (
-                                        <tr
-                                            key={contact.id}
-                                            className="transition hover:bg-emerald-50/25"
-                                        >
-                                            <td className={padding}>
-                                                <div className="flex items-center gap-3">
-                                                    <Avatar
-                                                        name={contact.name}
-                                                    />
-                                                    <div>
-                                                        <button
-                                                            type="button"
-                                                            onClick={() =>
-                                                                showContact(
-                                                                    contact,
-                                                                )
-                                                            }
-                                                            className="font-semibold text-slate-800 hover:text-emerald-800 hover:underline"
-                                                        >
-                                                            {contact.name}
-                                                        </button>
-                                                        <p className="mt-0.5 text-xs text-slate-500">
-                                                            {contact.email}
-                                                        </p>
-                                                        {contact.tags.length >
-                                                            0 && (
-                                                            <div className="mt-1.5 flex gap-1">
-                                                                {contact.tags
-                                                                    .slice(0, 2)
-                                                                    .map(
-                                                                        (
-                                                                            tag,
-                                                                        ) => (
-                                                                            <span
-                                                                                key={
-                                                                                    tag
-                                                                                }
-                                                                                className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500"
-                                                                            >
-                                                                                {
-                                                                                    tag
-                                                                                }
-                                                                            </span>
-                                                                        ),
-                                                                    )}
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td className={padding}>
-                                                {company ? (
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            showCompany(company)
-                                                        }
-                                                        className="text-slate-700 hover:text-emerald-800 hover:underline"
-                                                    >
-                                                        {company.name}
-                                                    </button>
-                                                ) : (
-                                                    <span className="text-slate-400">
-                                                        Independent
-                                                    </span>
-                                                )}
-                                                <p className="mt-1 text-xs text-slate-400">
-                                                    {contact.role}
-                                                </p>
-                                            </td>
-                                            <td className={padding}>
-                                                <Badge
-                                                    tone={statusTone(
-                                                        contact.status,
-                                                    )}
-                                                >
-                                                    {
-                                                        data.options.contactStatuses.find(
-                                                            (option) =>
-                                                                option.value ===
-                                                                contact.status,
-                                                        )?.label
-                                                    }
-                                                </Badge>
-                                            </td>
-                                            <td className={padding}>
-                                                <span className="whitespace-nowrap text-xs text-slate-600">
-                                                    {ownerName(contact.ownerId)}
-                                                </span>
-                                            </td>
+                                {pageRows.map((row) => (
+                                    <tr
+                                        key={row.id}
+                                        data-selected={row.getIsSelected()}
+                                        className="transition hover:bg-emerald-50/30 data-[selected=true]:bg-emerald-50/70"
+                                    >
+                                        {row.getVisibleCells().map((cell) => (
                                             <td
-                                                className={`${padding} whitespace-nowrap text-xs text-slate-500`}
+                                                key={cell.id}
+                                                className={padding}
                                             >
-                                                {contact.lastContact
-                                                    ? formatDate(
-                                                          contact.lastContact,
-                                                      )
-                                                    : 'Not contacted'}
+                                                {flexRender(
+                                                    cell.column.columnDef.cell,
+                                                    cell.getContext(),
+                                                )}
                                             </td>
-                                            <td className={padding}>
-                                                <div className="flex justify-end gap-1">
-                                                    <Button
-                                                        variant="ghost"
-                                                        aria-label={`Edit ${contact.name}`}
-                                                        onClick={() =>
-                                                            editContact(contact)
-                                                        }
-                                                    >
-                                                        <Pencil
-                                                            size={15}
-                                                            aria-hidden="true"
-                                                        />
-                                                    </Button>
-                                                    <Button
-                                                        variant="ghost"
-                                                        aria-label={`Delete ${contact.name}`}
-                                                        onClick={() =>
-                                                            removeContact(
-                                                                contact.id,
-                                                            )
-                                                        }
-                                                    >
-                                                        <Trash2
-                                                            size={15}
-                                                            aria-hidden="true"
-                                                        />
-                                                    </Button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    )
-                                })}
+                                        ))}
+                                    </tr>
+                                ))}
                             </tbody>
                         </table>
                     </div>
                 ) : (
-                    <div className="p-10">
+                    <div className="p-6 sm:p-10">
                         <EmptyState
                             title="No contacts found"
                             description={
@@ -450,13 +573,10 @@ export default function Contacts() {
                         />
                     </div>
                 )}
-                <div className="flex flex-wrap justify-between gap-2 border-t border-slate-100 px-5 py-3 text-xs text-slate-500">
-                    <p aria-live="polite">
-                        Showing {contacts.length} of {data.contacts.length}{' '}
-                        contacts
-                    </p>
-                    <p>Changes stay in this browser</p>
-                </div>
+                <ContactPagination
+                    table={table}
+                    totalContacts={data.contacts.length}
+                />
             </section>
         </div>
     )

@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "baseURL": "http://127.0.0.1:3000",
+  "initialRequests": [
+    "http://127.0.0.1:3000/",
+    "http://127.0.0.1:3000/dist/assets/main-C1y8asir.css",
+    "http://127.0.0.1:3000/dist/assets/main-DJ-N5gHt.js"
+  ],
+  "navigationRequests": [
+    "http://127.0.0.1:3000/dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "http://127.0.0.1:3000/reports",
+    "http://127.0.0.1:3000/dist/assets/Reports-DmOgqtMt.js",
+    "http://127.0.0.1:3000/dist/assets/index-4ER4bezt.js",
+    "http://127.0.0.1:3000/dist/assets/index-DtEgw7wF.js"
+  ],
+  "pageErrors": [],
+  "sizes": {
+    "main": {
+      "file": "assets/main-DJ-N5gHt.js",
+      "bytes": 380511,
+      "gzipBytes": 117571
+    },
+    "Contacts": {
+      "file": "assets/Contacts-Bu9r5JLN.js",
+      "bytes": 145908,
+      "gzipBytes": 45748
+    },
+    "Pipeline": {
+      "file": "assets/Pipeline-B0cWZLyB.js",
+      "bytes": 58932,
+      "gzipBytes": 19353
+    },
+    "Reports": {
+      "file": "assets/Reports-DmOgqtMt.js",
+      "bytes": 515451,
+      "gzipBytes": 147288
+    }
+  }
+}

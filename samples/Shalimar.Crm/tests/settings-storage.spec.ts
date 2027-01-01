@@ -55,7 +55,7 @@ for (const corruption of ['malformed JSON', 'unknown contact enum', 'broken rela
       }
     }, { dataKey, corruption })
     await page.goto('/contacts')
-    await expect(page.getByRole('status')).toContainText('Showing the original sample data')
+    await expect(page.getByRole('status').filter({ hasText: 'Saved demo data could not be read.' })).toContainText('Showing the original sample data')
     await expect(page.getByRole('button', { name: 'Maya Chen', exact: true })).toBeVisible()
     await expect(page.getByText('InvalidStatus', { exact: true })).toHaveCount(0)
     await page.getByRole('button', { name: 'New contact', exact: true }).click()

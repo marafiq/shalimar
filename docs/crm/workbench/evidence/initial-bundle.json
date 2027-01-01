@@ -1,0 +1,25 @@
+{
+  "note": "Broad run published asset identities captured before refresh",
+  "assets": [
+    {
+      "file": "assets/main-DJ-N5gHt.js",
+      "sha256": "97d37ed77194e5005d19b7f85c023a92b76d353b56964a4f7104b11710b0a8fb"
+    },
+    {
+      "file": "assets/Reports-DmOgqtMt.js",
+      "sha256": "11342bbc743dff1add8641ab674cb64d6e58f42fc07dc669f2676c90285ba7ac"
+    },
+    {
+      "file": "assets/Contacts-Bu9r5JLN.js",
+      "sha256": "50e41a788389b4f5786be1936910a0b40ac5af89b2446c459098b51fd7f134cd"
+    },
+    {
+      "file": "assets/Pipeline-B0cWZLyB.js",
+      "sha256": "f5e8c458f1db1c1021e8284812e4a8e6d455486eb02cbb76a665723a5f4ab652"
+    },
+    {
+      "file": "assets/main-C1y8asir.css",
+      "sha256": "6ea60f72337bafab84a93e9101a901072c36c25cc24d51e006577a5ea3c1c290"
+    }
+  ]
+}

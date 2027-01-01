@@ -27,6 +27,7 @@ for (const width of [320, 390]) {
     for (const path of ['/', '/contacts', '/companies', '/pipeline', '/tasks', '/reports', '/settings']) {
       await page.goto(path)
       await expect(page.getByRole('main')).toBeVisible()
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await noBodyOverflow(page)
     }
     await page.goto('/contacts')

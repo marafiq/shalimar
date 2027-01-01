@@ -21,7 +21,7 @@ test('contact name sort reverses the displayed order', async ({ page }) => {
   const initial = await names.allTextContents()
   expect(initial.length).toBeGreaterThan(5)
   await page.getByRole('button', { name: 'Name', exact: true }).click()
-  await expect(page.getByRole('columnheader', { name: 'Name', exact: true })).toHaveAttribute('aria-sort', 'descending')
+  await expect(page.getByRole('columnheader').filter({ has: page.getByRole('button', { name: 'Name', exact: true }) })).toHaveAttribute('aria-sort', 'descending')
   await expect(names.first()).toHaveText(initial.at(-1)!)
   await page.getByRole('button', { name: 'Name', exact: true }).click()
   await expect(names.first()).toHaveText(initial[0]!)

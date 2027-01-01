@@ -1,0 +1,26 @@
+{
+  "sourceHead": "7e390508e4888ad154742fd36606ee372a9cc2e9",
+  "sourceNote": "Published Release source with calendar, legend contrast and Independent search fixes. Parent owns build.",
+  "assets": [
+    {
+      "file": "assets/main-BGmlSSDc.js",
+      "sha256": "cb0ee13400bf15395ecfdbfbb7423645049ee7790c9f1e2552213fcb2d9b27f0"
+    },
+    {
+      "file": "assets/Contacts-Dl5Kt9AH.js",
+      "sha256": "7077450ce7a9c4ba5bd686e1f43ee2d05b20b187455e459dc175f65d045a27d1"
+    },
+    {
+      "file": "assets/Pipeline-BR_D9l-_.js",
+      "sha256": "37034df5f194f2e4c17a5447235170a8edeaf1ac8bee5806d01c8edb5299ca55"
+    },
+    {
+      "file": "assets/Reports-DSkTi08c.js",
+      "sha256": "039cc53a0ea3815ce69ad9abb8dfa99ede03cc3877eab6c2c981dffcf74fb6f3"
+    },
+    {
+      "file": "assets/main-C1y8asir.css",
+      "sha256": "6ea60f72337bafab84a93e9101a901072c36c25cc24d51e006577a5ea3c1c290"
+    }
+  ]
+}

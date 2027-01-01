@@ -3,6 +3,7 @@ benchmarks/results/**/*.diff -whitespace linguist-generated=true
 benchmarks/results/**/*.log -whitespace linguist-generated=true
 benchmarks/results/**/*.json linguist-generated=true
 docs/crm/evidence/**/*.log -whitespace linguist-generated=true
+docs/crm/workbench/evidence/**/*.log -whitespace linguist-generated=true
 docs/crm/evidence/types/probe/crm-types.g.ts -whitespace linguist-generated=true
 docs/crm/evidence/types/probe/edge-types.ts -whitespace linguist-generated=true
 docs/crm/evidence/types/probe/generated/** -whitespace linguist-generated=true

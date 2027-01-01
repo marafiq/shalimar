@@ -1,17 +1,9 @@
-import { useState } from 'react'
-import {
-    CalendarDays,
-    Download,
-    Kanban,
-    List,
-    Pencil,
-    Plus,
-    Trash2,
-} from 'lucide-react'
+import { useRef, useState } from 'react'
+import { PipelineBoard } from './PipelineBoard'
+import { Download, Kanban, List, Pencil, Plus, Trash2 } from 'lucide-react'
 import { useCrm, type Deal, type TeamMember } from '../store'
 import { useEditor } from '../forms'
 import {
-    Avatar,
     Button,
     EmptyState,
     PageHeading,
@@ -38,6 +30,8 @@ export default function Pipeline() {
     const [owner, setOwner] = useState<TeamMember['id'] | null>(null)
     const [sort, setSort] = useState('date')
     const [saving, setSaving] = useState<Deal['id'] | null>(null)
+    const savingRef = useRef<Deal['id'] | null>(null)
+    const [moveMessage, setMoveMessage] = useState('')
     const companyName = (id: Deal['companyId']) =>
         data.companies.find((company) => company.id === id)?.name ??
         'Independent'
@@ -75,22 +69,43 @@ export default function Pipeline() {
             (stage === 'active' && !option.isClosed) ||
             stage === option.value,
     )
-    async function moveDeal(deal: Deal, nextStage: Deal['stage']) {
+    async function moveDeal(
+        deal: Deal,
+        nextStage: Deal['stage'],
+    ): Promise<boolean> {
+        if (savingRef.current !== null) return false
+        const option = data.options.dealStages.find(
+            (item) => item.value === nextStage,
+        )
+        if (!option || deal.stage === option.value) return false
+        savingRef.current = deal.id
         setSaving(deal.id)
+        setMoveMessage(`Saving ${deal.name}…`)
         try {
-            const option = data.options.dealStages.find(
-                (item) => item.value === nextStage,
+            const saved = await saveDeal(
+                {
+                    ...deal,
+                    stage: option.value,
+                    probability: option.defaultProbability,
+                },
+                deal,
             )
-            if (option)
-                await saveDeal(
-                    {
-                        ...deal,
-                        stage: option.value,
-                        probability: option.defaultProbability,
-                    },
-                    deal,
-                )
+            setMoveMessage(
+                saved
+                    ? `${deal.name} moved to ${option.label}.`
+                    : 'Move not saved. Review the latest deal and try again.',
+            )
+            return saved
+        } catch {
+            notify(
+                'The stage change could not be completed. Review the deal before trying again.',
+            )
+            setMoveMessage(
+                'Move not saved. Review the latest deal and try again.',
+            )
+            return false
         } finally {
+            savingRef.current = null
             setSaving(null)
         }
     }
@@ -272,157 +287,21 @@ export default function Pipeline() {
             <p className="text-xs text-slate-500" aria-live="polite">
                 {saving
                     ? 'Saving stage…'
-                    : `${deals.length} opportunities shown. Change a card's stage using its dropdown.`}
+                    : moveMessage ||
+                      `${deals.length} opportunities shown. Drag a handle between stages, or use the stage dropdown. Choose All stages to include won and lost deals.`}
             </p>
             {view === 'board' ? (
-                <div
-                    className="max-w-full overflow-x-auto pb-4"
-                    tabIndex={0}
-                    role="region"
-                    aria-label="Deal board, scroll horizontally for more stages"
-                >
-                    <div className="flex min-w-full items-start gap-4">
-                        {visibleStages.map((option) => {
-                            const value = option.value
-                            const column = deals.filter(
-                                (deal) => deal.stage === value,
-                            )
-                            return (
-                                <section
-                                    key={value}
-                                    className="w-72 min-w-64 flex-1 rounded-xl bg-slate-100/80 p-3"
-                                    aria-label={`${option.label} deals`}
-                                >
-                                    <div className="flex items-center justify-between px-1 pt-1">
-                                        <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-700">
-                                            <span
-                                                className={`h-2 w-2 rounded-full ${value === 'Won' ? 'bg-emerald-600' : value === 'Lost' ? 'bg-rose-400' : value === 'Negotiation' ? 'bg-amber-400' : value === 'Proposal' ? 'bg-blue-400' : 'bg-slate-400'}`}
-                                                aria-hidden="true"
-                                            />
-                                            {option.label}
-                                            <span className="rounded bg-white px-1.5 py-0.5 text-[11px] font-medium text-slate-500">
-                                                {column.length}
-                                            </span>
-                                        </h2>
-                                    </div>
-                                    <p className="mb-4 mt-2 px-1 text-xs text-slate-400">
-                                        {formatMoney(
-                                            column.reduce(
-                                                (sum, deal) => sum + deal.value,
-                                                0,
-                                            ),
-                                        )}
-                                    </p>
-                                    <div className="space-y-3">
-                                        {column.map((deal) => {
-                                            const member = data.members.find(
-                                                (item) =>
-                                                    item.id === deal.ownerId,
-                                            )
-                                            const company = data.companies.find(
-                                                (item) =>
-                                                    item.id === deal.companyId,
-                                            )
-                                            return (
-                                                <article
-                                                    key={deal.id}
-                                                    className={`${surfaceClass} p-4`}
-                                                >
-                                                    <div className="flex items-start gap-2">
-                                                        <h3 className="min-w-0 flex-1 text-sm font-semibold leading-5 text-slate-800">
-                                                            <button
-                                                                type="button"
-                                                                onClick={() =>
-                                                                    editDeal(
-                                                                        deal,
-                                                                    )
-                                                                }
-                                                                className="text-left hover:text-emerald-800 hover:underline"
-                                                            >
-                                                                {deal.name}
-                                                            </button>
-                                                        </h3>
-                                                        <button
-                                                            type="button"
-                                                            aria-label={`Delete ${deal.name}`}
-                                                            onClick={() =>
-                                                                removeDeal(
-                                                                    deal.id,
-                                                                )
-                                                            }
-                                                            className="shrink-0 rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
-                                                        >
-                                                            <Trash2
-                                                                size={14}
-                                                                aria-hidden="true"
-                                                            />
-                                                        </button>
-                                                    </div>
-                                                    {company ? (
-                                                        <button
-                                                            type="button"
-                                                            onClick={() =>
-                                                                showCompany(
-                                                                    company,
-                                                                )
-                                                            }
-                                                            className="mt-1 text-left text-xs text-slate-400 hover:text-emerald-800"
-                                                        >
-                                                            {company.name}
-                                                        </button>
-                                                    ) : (
-                                                        <p className="mt-1 text-xs text-slate-400">
-                                                            Independent
-                                                        </p>
-                                                    )}
-                                                    <p className="mt-4 text-xl font-semibold tracking-tight text-slate-900">
-                                                        {formatMoney(
-                                                            deal.value,
-                                                        )}
-                                                    </p>
-                                                    <div className="mb-4 mt-3 flex items-center justify-between gap-2">
-                                                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
-                                                            <CalendarDays
-                                                                size={13}
-                                                                aria-hidden="true"
-                                                            />
-                                                            {formatDate(
-                                                                deal.closeDate,
-                                                            )}
-                                                        </span>
-                                                        <span className="text-xs text-slate-400">
-                                                            {deal.probability}%
-                                                            probability
-                                                        </span>
-                                                    </div>
-                                                    {stageSelect(deal)}
-                                                    <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-3">
-                                                        <Avatar
-                                                            name={
-                                                                member?.name ??
-                                                                'Unassigned'
-                                                            }
-                                                            size="sm"
-                                                        />
-                                                        <span className="text-xs text-slate-500">
-                                                            {member?.name ??
-                                                                'Unassigned'}
-                                                        </span>
-                                                    </div>
-                                                </article>
-                                            )
-                                        })}
-                                        {column.length === 0 && (
-                                            <p className="rounded-lg border border-dashed border-slate-300 px-4 py-10 text-center text-xs text-slate-400">
-                                                No matching deals in this stage.
-                                            </p>
-                                        )}
-                                    </div>
-                                </section>
-                            )
-                        })}
-                    </div>
-                </div>
+                <PipelineBoard
+                    data={data}
+                    deals={deals}
+                    stages={visibleStages}
+                    saving={saving}
+                    moveDeal={moveDeal}
+                    stageSelect={stageSelect}
+                    editDeal={editDeal}
+                    showCompany={showCompany}
+                    removeDeal={removeDeal}
+                />
             ) : deals.length ? (
                 <div className={`${surfaceClass} overflow-x-auto`}>
                     <table className="w-full min-w-[900px] text-left text-sm">
