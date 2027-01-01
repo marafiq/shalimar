@@ -1,0 +1,34 @@
+{
+  "revision": "671a940",
+  "routes": 500,
+  "shape": "flat",
+  "tieredCompilation": "0",
+  "referenceCount": 318,
+  "wholeDriverMs": 540.1068,
+  "steps": {
+    "SourceOutput": {
+      "ms": 0.028999999999999998,
+      "outputs": {
+        "New": 2
+      }
+    },
+    "ContractCompilation": {
+      "ms": 499.1284,
+      "outputs": {
+        "New": 1
+      }
+    },
+    "ContractInputs": {
+      "ms": 27.5777,
+      "outputs": {
+        "New": 1
+      }
+    },
+    "Compilation": {
+      "ms": 0.0009,
+      "outputs": {
+        "New": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "count": 100,
+  "grouped": false,
+  "cold": true,
+  "samples": 15,
+  "runtime": ".NET 10.0.1",
+  "processors": 4,
+  "referenceCount": 318,
+  "sourceFiles": 102,
+  "sourceChars": 48690,
+  "generatedChars": {
+    "Routes.g.cs": 40180,
+    "ShalimarTypes.g.cs": 50486,
+    "ShalimarPaths.g.cs": 68831,
+    "ShalimarRouteDefs.g.cs": 5140,
+    "ShalimarRoutes.g.cs": 7526
+  },
+  "measurements": [
+    {
+      "name": "metadata_references",
+      "sample": 0,
+      "ms": 67.5267,
+      "allocatedBytes": 490608
+    },
+    {
+      "name": "parse_and_create_compilation",
+      "sample": 0,
+      "ms": 253.2779,
+      "allocatedBytes": 6325728
+    },
+    {
+      "name": "initial_binding_and_diagnostics",
+      "sample": 0,
+      "ms": 2342.9266,
+      "allocatedBytes": 31122440
+    },
+    {
+      "name": "first_generator_prebound",
+      "sample": 0,
+      "ms": 571.5593,
+      "allocatedBytes": 13679656
+    },
+    {
+      "name": "validate_generated_csharp",
+      "sample": 0,
+      "ms": 1230.777,
+      "allocatedBytes": 30288024
+    }
+  ]
+}

@@ -56,6 +56,13 @@ public static class ShalimarExtensions
         string version = "1.0.0")
         where TContext : class
     {
+        var contract = httpContext.GetEndpoint()?.Metadata.GetMetadata<ShalimarComponentMetadata>();
+        if (contract != null && contract.PropsType != typeof(TProps))
+            throw new InvalidOperationException(
+                $"Shalimar: Endpoint declares props '{contract.PropsType}' but renders '{typeof(TProps)}'. " +
+                "Render the exact declared props type so the response matches the generated contract.");
+        if (contract != null && props is null)
+            throw new InvalidOperationException("Shalimar: Component props cannot be null. Render a value matching the declared contract.");
         var shellRenderer = httpContext.RequestServices.GetRequiredService<ShellRenderer>();
         var html = await shellRenderer.RenderAsync(context, props, title, version);
         return Results.Content(html, "text/html");

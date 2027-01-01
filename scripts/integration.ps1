@@ -44,7 +44,7 @@ if (-not $SkipPack) {
             Add-Content -Path $RuntimeIndexTs -Value "`n// $VerifyTsMarker`n"
             & "$PSScriptRoot/pack.ps1" -Version $Version
         } finally {
-            Set-Content -Path $RuntimeIndexTs -Value $original
+            Set-Content -Path $RuntimeIndexTs -Value $original -NoNewline
         }
     } else {
     & "$PSScriptRoot/pack.ps1" -Version $Version
@@ -168,10 +168,9 @@ foreach ($file in $sourceGenFiles) {
     if (Test-Path $filePath) {
         Write-Host "  ✓ Generated/$file (Source Generator)" -ForegroundColor Green
         $foundSourceGen++
+    } else {
+        throw "Missing required contract artifact: Generated/$file"
     }
-}
-if ($foundSourceGen -eq 0) {
-    Write-Host "  ⚠ Source generator files not yet implemented" -ForegroundColor Yellow
 }
 
 # Step 6: Run Playwright tests

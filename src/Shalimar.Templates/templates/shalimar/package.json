@@ -4,10 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build && tsc --noEmit"
   },
   "dependencies": {
-    "@tanstack/react-router": "^1.100.0",
+    "@tanstack/react-router": "1.172.1",
     "@tanstack/store": "^0.7.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
@@ -15,7 +15,7 @@
   "devDependencies": {
     "@tanstack/router-devtools": "^1.100.0",
     "@tanstack/router-plugin": "^1.100.0",
-    "@tanstack/virtual-file-routes": "^1.100.0",
+    "@tanstack/virtual-file-routes": "1.162.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.4.0",

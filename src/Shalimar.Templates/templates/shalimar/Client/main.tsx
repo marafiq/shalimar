@@ -2,13 +2,12 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { routeTree } from '@generated/routeTree.gen'
+import type { ComponentProps } from '@generated/shalimar-types.g'
 
 // Get context from server-injected globals
 declare global {
     interface Window {
-        __SHALIMAR_CONTEXT__?: { environment: string }
-        __SHALIMAR_VERSION__?: string
-        __SHALIMAR_PROPS__?: { message: string }
+        __SHALIMAR_PROPS__?: ComponentProps['homeProps']
     }
 }
 
