@@ -1,0 +1,24 @@
+The push refers to repository [registry.fly.io/shalimar-crm-marafiq]
+157563535526: Preparing
+5c3328793cb0: Preparing
+3ce45995a883: Preparing
+ca8bb6847637: Preparing
+4782218af722: Preparing
+7836f3585f93: Preparing
+1c30f830ba84: Preparing
+89825478855a: Preparing
+abfaf422f1c1: Preparing
+7836f3585f93: Waiting
+1c30f830ba84: Waiting
+89825478855a: Waiting
+abfaf422f1c1: Waiting
+4782218af722: Layer already exists
+3ce45995a883: Layer already exists
+ca8bb6847637: Layer already exists
+89825478855a: Layer already exists
+1c30f830ba84: Layer already exists
+7836f3585f93: Layer already exists
+abfaf422f1c1: Layer already exists
+5c3328793cb0: Pushed
+157563535526: Pushed
+repair-217cc69: digest: sha256:4dbe2ad1a1173da546804e6a2ff6973222c5b42c77149b69fd39406491759622 size: 2206

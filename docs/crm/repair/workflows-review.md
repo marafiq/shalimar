@@ -1,6 +1,21 @@
 # Independent validation repair browser review
 
-Verdict: **PASS for the final published-preview browser workflow and field-validation scope.** A single complete run passed all 55 maintained cases in 4.5 minutes, including all 13 new field-validation cases. No remaining browser workflow blocker was observed. The deployed public site separately passed all 13 field-validation cases in 1.3 minutes.
+## Current verdict — revised build and source C deployment
+
+**PASS for the reviewed Chromium workflow and field-validation scope.** The revised local published build passed a fresh complete **55/55** suite in **4.4 minutes**. The subsequently deployed source C separately passed **13/13** field-validation cases in **1.1 minutes**. No remaining browser workflow blocker was observed. The public run is a focused 13-case replay, not a full 55 public run.
+
+Deployed source: `217cc694f6065a65bf0d2b4f408d75ae2b3063f4`. Parent-provided immutable image digest: `sha256:4dbe2ad1a1173da546804e6a2ff6973222c5b42c77149b69fd39406491759622`. Independently fetched live entry: `main-Cz1Q6a8l.js`, SHA256 `997fd4f5d23fc46db2b83f645902e51b3ac6bcd387c225dd9f9b648d6d6eb977`. Backend hashes in `revision-preview-assets.json` distinguish the revised local build from source A even though its entry JavaScript is unchanged.
+
+Current evidence:
+
+- Local: `browser-revision.log`, `browser-revision-last-run.json`, `revision-preview-assets.json`; fresh `revision-screenshots/` and `revision-workbench-screenshots/`.
+- Public: `public-field-validation-revision.log`, `public-field-validation-revision-last-run.json`, `public-entry-identity-revision.json`; fresh `public-revision-screenshots/desktop-inline-deal.png` and `mobile-inline-deal.png`, both independently viewed.
+
+The public assertions verify all four required-form cases; persistent error text beneath and programmatically associated with each invalid control; first-error focus; retained drafts and partial correction; blank numeric values versus valid zero; optional Deal company; invalid-edit preservation; 320px layout; empty Close date 422 mapping; probability 101 and value 1.001 server errors; and corrected real 200 saves. No unhandled browser errors occurred. Desktop/mobile screenshots visibly show the persistent message beneath Name after native validation has been bypassed in favor of the structured response. This is not a comprehensive screen-reader, WCAG or cross-browser certification.
+
+## Historical evidence — preserved, not the current deployment
+
+Historical source-A verdict: **PASS for its published-preview browser workflow and field-validation scope.** A single complete run passed all 55 maintained cases in 4.5 minutes, including all 13 new field-validation cases. No remaining browser workflow blocker was observed. The deployed public site separately passed all 13 field-validation cases in 1.3 minutes.
 
 The maintained public-release regression reproduced the user's New Deal issue: native validation remained enabled (`form.noValidate=false`) and the blank Name control received neither `aria-invalid` nor associated persistent inline feedback. The preserved RED run is `inline-red.log`, with trace and screenshot in `inline-red-results/`.
 
@@ -29,4 +44,4 @@ Deployed source: `cb2caf273f15f5ab24e092004eba2d93669c7ea7`. Parent-provided imm
 
 After subsequent review changes to the validation adapter and benchmark entry paths, the rebuilt local published preview passed a new complete run: **55/55 in 4.4 minutes**. Evidence is separate: `browser-revision.log`, `browser-revision-last-run.json`, `revision-preview-assets.json`, `revision-screenshots/`, and `revision-workbench-screenshots/`. The previous sourceA preview/public records above remain preserved and are not substituted for this revision.
 
-Revision source HEAD at replay start: `909f284824e4daeeab56fdd0c9ac0581709dc1a9`. The published FluentValidation DLL SHA256 is `0fc4dcd4f689148f0ae8f71328d00177a4d3e85720e0c446a5fb5e7e8a5f3a8e`, and Runtime DLL SHA256 is `25959b80f23e4f01d2089587bfe29cd726ca6ffe59f0441b345bc52ab16464f0`. JavaScript remains `main-Cz1Q6a8l.js`; backend identities distinguish this replay from sourceA. All 13 field cases passed unchanged. Revision public replay is pending its deployment.
+Revision source HEAD at replay start: `909f284824e4daeeab56fdd0c9ac0581709dc1a9`. The published FluentValidation DLL SHA256 is `0fc4dcd4f689148f0ae8f71328d00177a4d3e85720e0c446a5fb5e7e8a5f3a8e`, and Runtime DLL SHA256 is `25959b80f23e4f01d2089587bfe29cd726ca6ffe59f0441b345bc52ab16464f0`. JavaScript remains `main-Cz1Q6a8l.js`; backend identities distinguish this replay from sourceA. All 13 field cases passed unchanged. Revision public replay subsequently passed; see the current verdict above.

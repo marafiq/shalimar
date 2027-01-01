@@ -1,5 +1,5 @@
 {
-  "checkedAtUtc": "2027-01-01T20:23:08.931870+00:00",
+  "checkedAtUtc": "2027-01-01T21:01:35.522793+00:00",
   "baseUrl": "https://shalimar-crm-marafiq.fly.dev",
   "transport": "curl default certificate verification; HTTPS only; no insecure options",
   "routes": [
@@ -127,6 +127,6 @@
     "status": 404,
     "message": "Page not found"
   },
-  "assetVersion": "046aa116e6e9fa4d26cbaa21dbbb27f0f570574c5ba44bdf9e82294c90d74e09",
+  "assetVersion": "bcdfe1db2a0c70a73b42daf1ccc94c3b5cc18b3b7a7baab82f7b6835e273116e",
   "verdict": "PASS"
 }

@@ -66,6 +66,26 @@ and [25 passing adapter tests](evidence/tagged-collections-final.log).
 
 ## Vision and remaining work
 
+The [original expanded README](https://github.com/marafiq/shalimar/blob/d86c6ad/README.md)
+states: “Unlocks React echosystem without writing SPA or involving NodeJS in production.”
+Its eight named feature promises receive these acceptance grades after this repair:
+
+| Original promise | Grade | Delivered state |
+| --- | --- | --- |
+| Zero Magic Strings | Partial | Generated typed routes, props and mutation contracts work; generated hooks and invalidation are missing |
+| Server-Driven Data Modes | Partial | Immediate page data works; Deferred, Lazy and Streamed are missing |
+| Real-time SSE | Missing | No generated typed subscription pipeline |
+| FluentValidation → Zod | Missing | Server FluentValidation and inline delivery work; generated client schemas/defaults do not exist |
+| Mutations with Typed Invalidation | Partial | Typed mutations work; automatic typed invalidation is missing |
+| HMR in Development | Unverified here | Vite integration exists; this repair verified production behavior, not a live hot-reload cycle |
+| Hashed Assets in Production | Passed | .NET serves fingerprinted assets; public hashes match the reviewed build |
+| No Node.js Runtime | Passed | The deployed production image contains neither Node nor Bun |
+
+The separate application-ownership requirement is now verified: no Client app,
+feature-owned C#/React code, and a .NET production host. The original one-command
+HMR getting-started promise is not established by these checks; current guidance
+requires a separate development Vite command. The overall vision remains incomplete.
+
 The original goal remains a .NET-owned reactive application with generated browser
 integrations and no separately maintained SPA or Node.js production service.
 Production already ran on .NET; this repair corrects application organization and
@@ -87,9 +107,10 @@ devices, cross-browser performance or multi-user persistence.
 Live: **https://shalimar-crm-marafiq.fly.dev/**.
 
 The image was built from a clean archive of reviewed application commit
-`cb2caf273f15f5ab24e092004eba2d93669c7ea7`, pushed and deployed by immutable digest
-`sha256:914836130cf461ef1db02f1ee4460a158320df0acc9ca4777aea2b1773209515`.
-Subsequent changes in this PR record delivery evidence and update documentation.
+`217cc694f6065a65bf0d2b4f408d75ae2b3063f4`, pushed and deployed by immutable digest
+`sha256:4dbe2ad1a1173da546804e6a2ff6973222c5b42c77149b69fd39406491759622`.
+This includes the tagged-collection adapter correction. Subsequent changes in this
+PR record delivery evidence and update documentation only.
 The final image runs as UID 1654 with `dotnet Shalimar.Crm.dll`; an executed image
 check confirmed no Node or Bun executable. One Fly machine remains in `iad` with
 the existing automatic stop/start behavior.
@@ -101,12 +122,14 @@ routes, health, 404 recovery and five hashed assets. All five asset hashes match
 the verified production preview. This is a public replay of the validation suite;
 the complete 55-case suite ran against the local production publish.
 
-[Release identity](evidence/release-identity.json), [image check](evidence/image-runtime-check.log),
-[build](evidence/docker-build.log), [rollout](evidence/fly-deploy.log),
-[public browser results](evidence/public-field-validation.log) and
+[Release identity](evidence/release-identity-revision.json), [image check](evidence/image-revision-runtime-check.log),
+[build](evidence/docker-revision-build.log), [rollout](evidence/fly-revision-deploy.log),
+[public browser results](evidence/public-field-validation-revision.log) and
 [public route/asset checks](evidence/public-delivery.json) record the delivered artifact.
-Public inline-error captures: [desktop](screenshots/public-desktop-inline-deal.png)
-and [mobile](screenshots/public-mobile-inline-deal.png).
+Public inline-error captures: [desktop](screenshots/public-revision-desktop-inline-deal.png)
+and [mobile](screenshots/public-revision-mobile-inline-deal.png).
+The earlier source-A release records remain historical evidence; they are not
+substituted for the corrected image's public replay.
 
 The build used the same temporary CA-secret mounts documented in the prior
 deployment record. TLS verification remained enabled; the CA bundle was not

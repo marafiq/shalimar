@@ -1,0 +1,24 @@
+==> Verifying app config
+Validating samples/Shalimar.Crm/fly.toml
+[32m✓[0m Configuration is valid
+--> Verified app config
+==> Building image
+Searching for image 'registry.fly.io/shalimar-crm-marafiq@sha256:4dbe2ad1a1173da546804e6a2ff6973222c5b42c77149b69fd39406491759622' remotely...
+image found: img_8y6w4zk2km1247rn
+
+Watch your deployment at https://fly.io/apps/shalimar-crm-marafiq/monitoring
+
+Updating existing machines in 'shalimar-crm-marafiq' with rolling strategy
+> Acquiring lease for 80e615eb19e5e8
+> Acquired lease for 80e615eb19e5e8
+> Updating machine config for 80e615eb19e5e8
+> Updating 80e615eb19e5e8 [app]
+> Updated machine config for 80e615eb19e5e8
+✔ Machine 80e615eb19e5e8 is now in a good state
+> Clearing lease for 80e615eb19e5e8
+✔ Cleared lease for 80e615eb19e5e8
+Checking DNS configuration for shalimar-crm-marafiq.fly.dev
+Skipping DNS verification because the public resolver could not be reached directly.
+
+Visit your newly deployed app at https://shalimar-crm-marafiq.fly.dev/
+

@@ -1,0 +1,23 @@
+$ playwright test field-validation.spec.ts "--reporter=list" "--output=/workspace/repair-evidence/public-field-validation-revision-results"
+
+Running 13 tests using 1 worker
+
+(node:28346) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28346) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 field-validation.spec.ts:31:1 › New Deal blank name shows persistent associated inline error and corrects through real save (7.1s)
+  ✓   2 field-validation.spec.ts:82:3 › contact required field has inline feedback, focus and corrected real save (3.9s)
+  ✓   3 field-validation.spec.ts:82:3 › company required field has inline feedback, focus and corrected real save (3.9s)
+  ✓   4 field-validation.spec.ts:82:3 › task required field has inline feedback, focus and corrected real save (4.5s)
+  ✓   5 field-validation.spec.ts:112:1 › correcting one contact error retains other field errors and draft values (12.5s)
+  ✓   6 field-validation.spec.ts:147:3 › deal blank numeric draft stays blank and zero remains valid (4.4s)
+  ✓   7 field-validation.spec.ts:147:3 › company blank numeric draft stays blank and zero remains valid (3.5s)
+  ✓   8 field-validation.spec.ts:186:1 › Deal optional company saves null through the real typed endpoint (3.8s)
+  ✓   9 field-validation.spec.ts:208:1 › invalid edited deal preserves persisted original and retains the invalid draft (4.9s)
+  ✓  10 field-validation.spec.ts:237:1 › 320px Deal inline error remains visible and associated after scrolling (3.3s)
+  ✓  11 field-validation.spec.ts:267:1 › empty Deal close date returns a scalar field error with focus and correction (4.6s)
+  ✓  12 field-validation.spec.ts:295:3 › Deal Probability (%) delegates range or precision failure to server inline validation (3.7s)
+  ✓  13 field-validation.spec.ts:295:3 › Deal Value (USD) delegates range or precision failure to server inline validation (3.1s)
+
+  13 passed (1.1m)
