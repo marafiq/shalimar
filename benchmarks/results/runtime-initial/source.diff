@@ -1,0 +1,496 @@
+diff --git a/src/Shalimar.Runtime/RouteBuilderExtensions.cs b/src/Shalimar.Runtime/RouteBuilderExtensions.cs
+index 528822b..c7697f2 100644
+--- a/src/Shalimar.Runtime/RouteBuilderExtensions.cs
++++ b/src/Shalimar.Runtime/RouteBuilderExtensions.cs
+@@ -15,6 +15,7 @@ public static class RouteBuilderExtensions
+     {
+         // Store metadata for source generator to process
+         builder.WithMetadata(new ShalimarComponentMetadata(typeof(TProps)));
++        builder.Finally(endpoint => endpoint.Metadata.Add(ShalimarOutputCachePolicy.Instance));
+         return builder;
+     }
+ 
+@@ -31,7 +32,17 @@ public static class RouteBuilderExtensions
+ /// <summary>
+ /// Metadata indicating this route is a Shalimar component.
+ /// </summary>
+-public record ShalimarComponentMetadata(Type PropsType);
++public record ShalimarComponentMetadata(Type PropsType)
++{
++    /// <summary>Matches the compiler's ComponentProps key, including closed generic props.</summary>
++    public string ComponentId { get; } = ComponentKey(PropsType);
++
++    private static string ComponentKey(Type type)
++    {
++        var name = type.Name.Split('`')[0];
++        return char.ToLowerInvariant(name[0]) + name.Substring(1);
++    }
++}
+ 
+ /// <summary>
+ /// Metadata for the JSX file path.
+diff --git a/src/Shalimar.Runtime/ShalimarExtensions.cs b/src/Shalimar.Runtime/ShalimarExtensions.cs
+index 41ce958..81891c2 100644
+--- a/src/Shalimar.Runtime/ShalimarExtensions.cs
++++ b/src/Shalimar.Runtime/ShalimarExtensions.cs
+@@ -1,70 +1,82 @@
+-using System.Text.Json;
+ using Microsoft.AspNetCore.Builder;
+-using Microsoft.AspNetCore.Hosting;
+ using Microsoft.AspNetCore.Http;
+ using Microsoft.Extensions.DependencyInjection;
++using Microsoft.Extensions.Hosting;
+ 
+ namespace Shalimar;
+ 
+-/// <summary>
+-/// Extension methods to configure Shalimar in ASP.NET Core applications.
+-/// </summary>
+ public static class ShalimarExtensions
+ {
+-    /// <summary>
+-    /// Adds Shalimar services to the dependency injection container.
+-    /// </summary>
+-    public static IServiceCollection AddShalimar<TContext>(
+-        this IServiceCollection services,
++    public static IServiceCollection AddShalimar<TContext>(this IServiceCollection services,
+         Action<ShalimarOptions<TContext>>? configure = null) where TContext : class
+     {
++        if (services.Any(service => service.ServiceType == typeof(IShalimarApplication)))
++            throw new InvalidOperationException("Shalimar: Register exactly one application context with AddShalimar<TContext>.");
+         var options = new ShalimarOptions<TContext>();
+         configure?.Invoke(options);
++        if (options.ContextFactory != null && options.ContextFactoryAsync != null)
++            throw new InvalidOperationException("Shalimar: Configure either ContextFactory or ContextFactoryAsync, not both.");
+         services.AddSingleton(options);
+-
+-        // Register ShellRenderer as scoped (uses IWebHostEnvironment)
+-        services.AddScoped<ShellRenderer>(sp =>
+-        {
+-            var env = sp.GetRequiredService<IWebHostEnvironment>();
+-            return new ShellRenderer(env, new JsonSerializerOptions
+-            {
+-                PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+-            });
+-        });
+-
++        services.AddSingleton<IShalimarApplication>(new ShalimarApplication<TContext>(options));
++        services.AddSingleton<ShalimarAssets>();
++        services.AddSingleton<IHostedService>(provider => provider.GetRequiredService<ShalimarAssets>());
++        services.AddSingleton<ShellRenderer>();
+         return services;
+     }
+ 
+     /// <summary>
+-    /// Configures the application to use Shalimar middleware.
++    /// Establishes routing and page cache headers. Call before explicit UseAuthentication,
++    /// UseAuthorization and UseOutputCache so short-circuited responses are also protected.
+     /// </summary>
+     public static IApplicationBuilder UseShalimar(this IApplicationBuilder app)
+     {
++        app.UseRouting();
++        app.Use(async (http, next) =>
++        {
++            var pageRequest = http.GetEndpoint()?.Metadata.GetMetadata<ShalimarComponentMetadata>() != null ||
++                ShalimarProtocol.Negotiate(http.Request) != PageRepresentation.Html;
++            if (pageRequest)
++            {
++                http.Response.OnStarting(() =>
++                {
++                    ShalimarProtocol.SetPrivateHeaders(http.Response);
++                    return Task.CompletedTask;
++                });
++            }
++            await next(http);
++        });
+         app.UseStaticFiles();
+         return app;
+     }
+ 
+-    /// <summary>
+-    /// Renders an HTML shell with the specified context and props.
+-    /// This is a convenience method for rendering Shalimar components.
+-    /// </summary>
+-    public static async Task<IResult> RenderComponent<TContext, TProps>(
+-        this HttpContext httpContext,
+-        TContext context,
+-        TProps props,
+-        string title = "Shalimar App",
+-        string version = "1.0.0")
+-        where TContext : class
++    public static Task<IResult> RenderComponent<TContext, TProps>(this HttpContext http,
++        TContext context, TProps props, string title = "Shalimar App") where TContext : class
++    {
++        http.RequestAborted.ThrowIfCancellationRequested();
++        ArgumentNullException.ThrowIfNull(title);
++        ValidateProps(http, props);
++        var application = http.RequestServices.GetRequiredService<IShalimarApplication>();
++        if (typeof(TContext) != application.ContextType || context is null)
++            throw new InvalidOperationException("Shalimar: Render the exact configured, non-null application context type.");
++        return Task.FromResult<IResult>(new ShalimarPageResult<TContext, TProps>(context, props, title));
++    }
++
++    public static IResult RenderPage<TProps>(this HttpContext http, TProps props, string title = "Shalimar App")
++    {
++        http.RequestAborted.ThrowIfCancellationRequested();
++        ArgumentNullException.ThrowIfNull(title);
++        ValidateProps(http, props);
++        _ = http.RequestServices.GetRequiredService<IShalimarApplication>();
++        return new ShalimarFactoryPageResult<TProps>(props, title);
++    }
++
++    internal static ShalimarComponentMetadata ValidateProps<TProps>(HttpContext http, TProps props)
+     {
+-        var contract = httpContext.GetEndpoint()?.Metadata.GetMetadata<ShalimarComponentMetadata>();
+-        if (contract != null && contract.PropsType != typeof(TProps))
+-            throw new InvalidOperationException(
+-                $"Shalimar: Endpoint declares props '{contract.PropsType}' but renders '{typeof(TProps)}'. " +
+-                "Render the exact declared props type so the response matches the generated contract.");
+-        if (contract != null && props is null)
+-            throw new InvalidOperationException("Shalimar: Component props cannot be null. Render a value matching the declared contract.");
+-        var shellRenderer = httpContext.RequestServices.GetRequiredService<ShellRenderer>();
+-        var html = await shellRenderer.RenderAsync(context, props, title, version);
+-        return Results.Content(html, "text/html");
++        var contract = http.GetEndpoint()?.Metadata.GetMetadata<ShalimarComponentMetadata>()
++            ?? throw new InvalidOperationException("Shalimar: RenderComponent requires an endpoint declared with AsComponent<TProps>().");
++        if (contract.PropsType != typeof(TProps))
++            throw new InvalidOperationException($"Shalimar: Endpoint declares props '{contract.PropsType}' but renders '{typeof(TProps)}'. Render the exact declared props type so the response matches the generated contract.");
++        if (props is null) throw new InvalidOperationException("Shalimar: Component props cannot be null. Render a value matching the declared contract.");
++        return contract;
+     }
+ }
+diff --git a/src/Shalimar.Runtime/ShalimarOptions.cs b/src/Shalimar.Runtime/ShalimarOptions.cs
+index ee484d7..33078c6 100644
+--- a/src/Shalimar.Runtime/ShalimarOptions.cs
++++ b/src/Shalimar.Runtime/ShalimarOptions.cs
+@@ -2,13 +2,40 @@ using Microsoft.AspNetCore.Http;
+ 
+ namespace Shalimar;
+ 
+-/// <summary>
+-/// Configuration options for Shalimar framework.
+-/// </summary>
+ public class ShalimarOptions<TContext> where TContext : class
+ {
+-    /// <summary>
+-    /// Factory function to create the application context for each request.
+-    /// </summary>
++    /// <summary>Creates the application context after routing and authorization.</summary>
+     public Func<IServiceProvider, HttpContext, TContext>? ContextFactory { get; set; }
++
++    /// <summary>Asynchronous alternative to ContextFactory; receives RequestAborted.</summary>
++    public Func<IServiceProvider, HttpContext, CancellationToken, ValueTask<TContext>>? ContextFactoryAsync { get; set; }
++
++    /// <summary>Optional deployment identity. Default: application build and asset-manifest fingerprint.</summary>
++    public string? AssetVersion { get; set; }
++}
++
++internal interface IShalimarApplication
++{
++    Type ContextType { get; }
++    string? AssetVersion { get; }
++    Task<IResult> CreatePageAsync<TProps>(HttpContext http, TProps props, string title);
++}
++
++internal sealed class ShalimarApplication<TContext>(ShalimarOptions<TContext> options) : IShalimarApplication where TContext : class
++{
++    private readonly Func<IServiceProvider, HttpContext, TContext>? _factory = options.ContextFactory;
++    private readonly Func<IServiceProvider, HttpContext, CancellationToken, ValueTask<TContext>>? _asyncFactory = options.ContextFactoryAsync;
++    public Type ContextType => typeof(TContext);
++    public string? AssetVersion { get; } = options.AssetVersion;
++
++    public async Task<IResult> CreatePageAsync<TProps>(HttpContext http, TProps props, string title)
++    {
++        http.RequestAborted.ThrowIfCancellationRequested();
++        var context = _asyncFactory != null
++            ? await _asyncFactory(http.RequestServices, http, http.RequestAborted)
++            : _factory?.Invoke(http.RequestServices, http);
++        http.RequestAborted.ThrowIfCancellationRequested();
++        if (context == null) throw new InvalidOperationException("Shalimar: Configure a context factory returning a non-null value before using RenderPage(props, title).");
++        return new ShalimarPageResult<TContext, TProps>(context, props, title);
++    }
+ }
+diff --git a/src/Shalimar.Runtime/ShellRenderer.cs b/src/Shalimar.Runtime/ShellRenderer.cs
+index 1168c44..65da5dd 100644
+--- a/src/Shalimar.Runtime/ShellRenderer.cs
++++ b/src/Shalimar.Runtime/ShellRenderer.cs
+@@ -1,173 +1,31 @@
+-using System.Text.Json;
+-using Microsoft.AspNetCore.Hosting;
+-using Microsoft.Extensions.Hosting;
++using System.Text.Encodings.Web;
+ 
+ namespace Shalimar;
+ 
+-/// <summary>
+-/// Renders the HTML shell for Shalimar applications.
+-/// Handles Vite manifest parsing, asset injection, and context/props serialization.
+-/// </summary>
+-public class ShellRenderer
++/// <summary>Renders the document shell from the same serialized envelope returned for navigation.</summary>
++public sealed class ShellRenderer
+ {
+-    private readonly IWebHostEnvironment _environment;
+-    private readonly JsonSerializerOptions _jsonOptions;
+-    private string? _cachedManifest;
+-    private Dictionary<string, ViteManifestEntry>? _manifestEntries;
+-
+-    public ShellRenderer(IWebHostEnvironment environment, JsonSerializerOptions? jsonOptions = null)
+-    {
+-        _environment = environment;
+-        _jsonOptions = jsonOptions ?? new JsonSerializerOptions
+-        {
+-            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+-        };
+-    }
+-
+-    /// <summary>
+-    /// Renders the HTML shell with context and props injected.
+-    /// </summary>
+-    public async Task<string> RenderAsync<TContext, TProps>(
+-        TContext context,
+-        TProps props,
+-        string title = "Shalimar App",
+-        string version = "1.0.0")
+-        where TContext : class
++    internal string Render(string pageJson, string title, AssetSnapshot assets, string pathBase)
+     {
+-        var scriptPath = await GetMainScriptPathAsync();
+-        var cssLinks = await GetCssLinksAsync();
+-        var devHmrClient = _environment.IsDevelopment()
+-            ? """<script type="module" src="/@vite/client"></script>"""
+-            : "";
+-
+-        var contextJson = JsonSerializer.Serialize(context, _jsonOptions);
+-        var propsJson = JsonSerializer.Serialize(props, _jsonOptions);
+-
+-        return $"""
++        static string Escape(string value) => HtmlEncoder.Default.Encode(value);
++        var css = string.Join("\n", assets.CssPaths.Select(path => $"<link rel=\"stylesheet\" href=\"{Escape(pathBase + path)}\">"));
++        var hmr = assets.Development ? $"<script type=\"module\" src=\"{Escape(pathBase + "/@vite/client")}\"></script>" : "";
++        return $$"""
+             <!DOCTYPE html>
+             <html lang="en">
+             <head>
+                 <meta charset="UTF-8">
+                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-                <title>{EscapeHtml(title)}</title>
+-                {cssLinks}
++                <title>{{Escape(title)}}</title>
++                {{css}}
+             </head>
+             <body>
+                 <div id="root"></div>
+-                <script>
+-                    window.__SHALIMAR_CONTEXT__ = {contextJson};
+-                    window.__SHALIMAR_VERSION__ = "{EscapeJs(version)}";
+-                    window.__SHALIMAR_PROPS__ = {propsJson};
+-                </script>
+-                {devHmrClient}
+-                <script type="module" src="{scriptPath}"></script>
++                <script id="{{ShalimarProtocol.BootstrapId}}" type="application/json">{{pageJson}}</script>
++                {{hmr}}
++                <script type="module" src="{{Escape(pathBase + assets.ScriptPath)}}"></script>
+             </body>
+             </html>
+             """;
+     }
+-
+-    /// <summary>
+-    /// Gets the main script path from Vite manifest (production) or dev server (development).
+-    /// </summary>
+-    public async Task<string> GetMainScriptPathAsync(string entryPoint = "Client/main.tsx")
+-    {
+-        if (_environment.IsDevelopment())
+-        {
+-            // In development, request local paths that can be proxied to Vite for HMR.
+-            return $"/{entryPoint}";
+-        }
+-
+-        // In production, read from manifest
+-        var manifest = await LoadManifestAsync();
+-        if (manifest == null)
+-            throw new InvalidOperationException(
+-                $"Shalimar: Vite manifest not found at '{Path.Combine(_environment.WebRootPath, "dist", ".vite", "manifest.json")}'. " +
+-                "Run a Vite build to produce wwwroot/dist (e.g. `bun run build`).");
+-
+-        if (!manifest.TryGetValue(entryPoint, out var entry) || string.IsNullOrWhiteSpace(entry.File))
+-            throw new InvalidOperationException(
+-                $"Shalimar: Vite manifest missing entry '{entryPoint}'. Ensure Vite is configured with build.rollupOptions.input = '{entryPoint}'.");
+-
+-        return $"/dist/{entry.File}";
+-    }
+-
+-    /// <summary>
+-    /// Gets CSS links from Vite manifest for production builds.
+-    /// </summary>
+-    public async Task<string> GetCssLinksAsync(string entryPoint = "Client/main.tsx")
+-    {
+-        if (_environment.IsDevelopment())
+-        {
+-            // Vite dev server handles CSS injection
+-            return "";
+-        }
+-
+-        var manifest = await LoadManifestAsync();
+-        if (manifest == null || !manifest.TryGetValue(entryPoint, out var entry) || entry.Css == null)
+-        {
+-            return "";
+-        }
+-
+-        var links = entry.Css.Select(css => $"<link rel=\"stylesheet\" href=\"/dist/{css}\">");
+-        return string.Join("\n    ", links);
+-    }
+-
+-    private async Task<Dictionary<string, ViteManifestEntry>?> LoadManifestAsync()
+-    {
+-        if (_manifestEntries != null)
+-            return _manifestEntries;
+-
+-        var manifestPath = Path.Combine(_environment.WebRootPath, "dist", ".vite", "manifest.json");
+-        if (!File.Exists(manifestPath))
+-            return null;
+-
+-        try
+-        {
+-            var json = await File.ReadAllTextAsync(manifestPath);
+-            if (json == _cachedManifest && _manifestEntries != null)
+-                return _manifestEntries;
+-
+-            _cachedManifest = json;
+-            // Vite manifest JSON uses camelCase (e.g. { "file": "assets/..." }).
+-            // Ensure we deserialize using matching options; otherwise `File` stays empty and we emit `/dist/`.
+-            _manifestEntries = JsonSerializer.Deserialize<Dictionary<string, ViteManifestEntry>>(
+-                json,
+-                new JsonSerializerOptions
+-                {
+-                    PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+-                    PropertyNameCaseInsensitive = true
+-                });
+-            return _manifestEntries;
+-        }
+-        catch
+-        {
+-            return null;
+-        }
+-    }
+-
+-    private static string EscapeHtml(string text)
+-    {
+-        return text
+-            .Replace("&", "&amp;")
+-            .Replace("<", "&lt;")
+-            .Replace(">", "&gt;")
+-            .Replace("\"", "&quot;");
+-    }
+-
+-    private static string EscapeJs(string text)
+-    {
+-        return text
+-            .Replace("\\", "\\\\")
+-            .Replace("\"", "\\\"")
+-            .Replace("\n", "\\n")
+-            .Replace("\r", "\\r");
+-    }
+-
+-    private class ViteManifestEntry
+-    {
+-        public string File { get; set; } = "";
+-        public string[]? Css { get; set; }
+-        public string[]? Assets { get; set; }
+-        public bool IsEntry { get; set; }
+-    }
+ }
+diff --git a/src/Shalimar.Runtime/ts/src/context.tsx b/src/Shalimar.Runtime/ts/src/context.tsx
+index 034ebf4..85f6bb5 100644
+--- a/src/Shalimar.Runtime/ts/src/context.tsx
++++ b/src/Shalimar.Runtime/ts/src/context.tsx
+@@ -1,36 +1,2 @@
+-import { createContext, useContext, type ReactNode } from 'react'
+-import type { ShalimarContext, ShalimarProviderProps } from './types'
+-
+-const ShalimarContextInternal = createContext<ShalimarContext | null>(null)
+-
+-/**
+- * Hook to access the Shalimar context injected by the server
+- */
+-export function useShalimarContext<T extends ShalimarContext = ShalimarContext>(): T {
+-    const context = useContext(ShalimarContextInternal)
+-    if (!context) {
+-        // Try to get from window if not in provider
+-        if (typeof window !== 'undefined' && window.__SHALIMAR_CONTEXT__) {
+-            return window.__SHALIMAR_CONTEXT__ as T
+-        }
+-        throw new Error('useShalimarContext must be used within ShalimarProvider or context must be injected')
+-    }
+-    return context as T
+-}
+-
+-/**
+- * Provider component for Shalimar context
+- */
+-export function ShalimarProvider({ children, context }: ShalimarProviderProps): ReactNode {
+-    const value = context ?? (typeof window !== 'undefined' ? window.__SHALIMAR_CONTEXT__ : null)
+-
+-    if (!value) {
+-        throw new Error('ShalimarProvider requires context prop or window.__SHALIMAR_CONTEXT__')
+-    }
+-
+-    return (
+-        <ShalimarContextInternal.Provider value={value}>
+-            {children}
+-        </ShalimarContextInternal.Provider>
+-    )
+-}
++// Page context is scoped to committed TanStack matches through createPageClient().Provider.
++export { createPageClient } from './pages'
+diff --git a/src/Shalimar.Runtime/ts/src/index.ts b/src/Shalimar.Runtime/ts/src/index.ts
+index 5337775..69fe28e 100644
+--- a/src/Shalimar.Runtime/ts/src/index.ts
++++ b/src/Shalimar.Runtime/ts/src/index.ts
+@@ -1,8 +1,4 @@
+-/**
+- * @shalimar/runtime
+- * Client-side runtime for Shalimar framework
+- */
+-
+-export { useShalimarContext, ShalimarProvider } from './context'
+-export { createRouter } from './router'
+-export type { ShalimarContext, ShalimarProviderProps } from './types'
++export { createPageClient } from './pages'
++export { PageProtocolError } from './page-transport'
++export type { PageEnvelope } from './page-transport'
++export { createRouter } from '@tanstack/react-router'
+diff --git a/src/Shalimar.Runtime/ts/src/types.ts b/src/Shalimar.Runtime/ts/src/types.ts
+index f01796d..dbf87fc 100644
+--- a/src/Shalimar.Runtime/ts/src/types.ts
++++ b/src/Shalimar.Runtime/ts/src/types.ts
+@@ -1,27 +1 @@
+-import type { ReactNode } from 'react'
+-
+-/**
+- * Base context interface injected by server as __SHALIMAR_CONTEXT__
+- */
+-export interface ShalimarContext {
+-    environment: string
+-    [key: string]: unknown
+-}
+-
+-/**
+- * Props for the ShalimarProvider component
+- */
+-export interface ShalimarProviderProps {
+-    children: ReactNode
+-    context?: ShalimarContext
+-}
+-
+-/**
+- * Global window augmentation for Shalimar injected data
+- */
+-declare global {
+-    interface Window {
+-        __SHALIMAR_CONTEXT__?: ShalimarContext
+-        __SHALIMAR_VERSION__?: string
+-    }
+-}
++export type { PageEnvelope } from './page-transport'

@@ -4,9 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Shalimar is a .NET 10 + React framework. ASP.NET serves the HTML shell and production assets; React renders the UI in the browser. The contract compiler derives TypeScript JSON types, URL helpers, and route metadata from C# declarations. It does not generate React components, hooks, Zod schemas, forms, mutations, or subscriptions yet.
+Shalimar is a .NET 10 + React framework. ASP.NET serves the HTML shell, production assets, and navigation data through the same component endpoints; React renders the UI in the browser. The contract compiler derives TypeScript JSON types, application context, URL helpers, and route metadata from C# declarations. It does not generate React components, hooks, Zod schemas, forms, mutations, or subscriptions yet.
 
 Read [the support profile](docs/contracts.md) and [compiler architecture](docs/compiler-architecture.md) before extending contract behavior. Unsupported contracts must fail explicitly and suppress every artifact.
+
+Read [the page protocol](docs/runtime-protocol.md) before changing rendering or navigation. Maintain one serializer for HTML/bootstrap and JSON, declared generic types, the normal ASP.NET authorization pipeline, cancellation, and isolation between users and navigations.
 
 ## Commands
 
@@ -81,11 +83,13 @@ dotnet test tests/Shalimar.IntegrationPlaywrightTests --filter "Category=Integra
 ```
 
 **Key E2E validations:**
-- `Shell_Contains_Context` - `__SHALIMAR_CONTEXT__` injection
-- `Shell_Contains_Version` - `__SHALIMAR_VERSION__` present
+- `Shell_Contains_Context` - context in inert `__SHALIMAR_PAGE__` bootstrap
+- `Shell_Contains_Version` - deployment identity in the page envelope
 - `Shell_Has_Hashed_Assets` - `/dist/assets/` in HTML
 - `Home_Renders` - `<h1>Welcome` visible
 - `No_Console_Errors` - Zero browser console errors
+- Page navigation - fresh parameter/query/history data, committed context/title,
+  deployment reloads, redirect handoff, and obsolete-response rejection
 
 **Prerequisites:** Run `./scripts/integration.ps1` before Playwright tests to create IntegrationApp.
 

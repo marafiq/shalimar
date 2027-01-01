@@ -1,0 +1,12 @@
+bun test v1.5.0 (9749a871a)
+
+src/Shalimar.Runtime/ts/tests/router-races.test.ts:
+(pass) obsolete reload cannot publish while newer navigation waits in beforeLoad [44.34ms]
+(pass) obsolete redirect cannot publish while newer navigation waits in beforeLoad [5.18ms]
+(pass) obsolete success cannot publish while newer navigation waits in beforeLoad [8.02ms]
+(pass) obsolete error cannot publish while newer navigation waits in beforeLoad [2.38ms]
+
+ 4 pass
+ 0 fail
+ 32 expect() calls
+Ran 4 tests across 1 file. [520.00ms]

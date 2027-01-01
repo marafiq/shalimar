@@ -1,0 +1,158 @@
+╔══════════════════════════════════════╗
+║  Shalimar Integration Setup          ║
+╚══════════════════════════════════════╝
+
+[1/6] Packing...
+Packing Shalimar 1.0.0-local...
+[1/2] Building .NET projects...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.MSBuildTasks -> /workspace/shalimar-runtime/src/Shalimar.MSBuildTasks/bin/Release/netstandard2.0/Shalimar.MSBuildTasks.dll
+  Shalimar.RoslynAnalyzer -> /workspace/shalimar-runtime/src/Shalimar.RoslynAnalyzer/bin/Release/netstandard2.0/Shalimar.RoslynAnalyzer.dll
+  Shalimar.Runtime -> /workspace/shalimar-runtime/src/Shalimar.Runtime/bin/Release/net10.0/Shalimar.Runtime.dll
+  Shalimar.SourceGenerator -> /workspace/shalimar-runtime/src/Shalimar.SourceGenerator/bin/Release/netstandard2.0/Shalimar.SourceGenerator.dll
+  Shalimar.Templates -> /workspace/shalimar-runtime/src/Shalimar.Templates/bin/Release/netstandard2.0/Shalimar.Templates.dll
+  Shalimar.IntegrationPlaywrightTests -> /workspace/shalimar-runtime/tests/Shalimar.IntegrationPlaywrightTests/bin/Release/net10.0/Shalimar.IntegrationPlaywrightTests.dll
+  Shalimar.Runtime.Tests -> /workspace/shalimar-runtime/tests/Shalimar.Runtime.Tests/bin/Release/net10.0/Shalimar.Runtime.Tests.dll
+  Shalimar.MSBuildTasks.Tests -> /workspace/shalimar-runtime/tests/Shalimar.MSBuildTasks.Tests/bin/Release/net10.0/Shalimar.MSBuildTasks.Tests.dll
+  Shalimar.Vite -> /workspace/shalimar-runtime/src/Shalimar.Vite/bin/Release/net10.0/Shalimar.Vite.dll
+  Shalimar.SourceGenerator.Tests -> /workspace/shalimar-runtime/tests/Shalimar.SourceGenerator.Tests/bin/Release/net10.0/Shalimar.SourceGenerator.Tests.dll
+  Shalimar.Vite.Tests -> /workspace/shalimar-runtime/tests/Shalimar.Vite.Tests/bin/Release/net10.0/Shalimar.Vite.Tests.dll
+  Shalimar.RoslynAnalyzer.Tests -> /workspace/shalimar-runtime/tests/Shalimar.RoslynAnalyzer.Tests/bin/Release/net10.0/Shalimar.RoslynAnalyzer.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:16.21
+[2/2] Packing NuGet packages...
+  The package Shalimar.Runtime.1.0.0-local is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+  Successfully created package '/workspace/shalimar-runtime/artifacts/Shalimar.Runtime.1.0.0-local.nupkg'.
+  The package Shalimar.SourceGenerator.1.0.0-local is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+  Successfully created package '/workspace/shalimar-runtime/artifacts/Shalimar.SourceGenerator.1.0.0-local.nupkg'.
+  The package Shalimar.MSBuildTasks.1.0.0-local is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+  Successfully created package '/workspace/shalimar-runtime/artifacts/Shalimar.MSBuildTasks.1.0.0-local.nupkg'.
+  The package Shalimar.RoslynAnalyzer.1.0.0-local is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+  Successfully created package '/workspace/shalimar-runtime/artifacts/Shalimar.RoslynAnalyzer.1.0.0-local.nupkg'.
+  The package Shalimar.Vite.1.0.0-local is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+  Successfully created package '/workspace/shalimar-runtime/artifacts/Shalimar.Vite.1.0.0-local.nupkg'.
+  The package Shalimar.Templates.1.0.0-local is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+  Successfully created package '/workspace/shalimar-runtime/artifacts/Shalimar.Templates.1.0.0-local.nupkg'.
+
+Artifacts:
+  /workspace/shalimar-runtime/artifacts/Shalimar.MSBuildTasks.1.0.0-local.nupkg
+  /workspace/shalimar-runtime/artifacts/Shalimar.RoslynAnalyzer.1.0.0-local.nupkg
+  /workspace/shalimar-runtime/artifacts/Shalimar.Runtime.1.0.0-local.nupkg
+  /workspace/shalimar-runtime/artifacts/Shalimar.SourceGenerator.1.0.0-local.nupkg
+  /workspace/shalimar-runtime/artifacts/Shalimar.Templates.1.0.0-local.nupkg
+  /workspace/shalimar-runtime/artifacts/Shalimar.Vite.1.0.0-local.nupkg
+
+[2/6] Cleaning...
+  Removing existing IntegrationApp...
+  Removing cached package: shalimar.msbuildtasks
+  Removing cached package: shalimar.roslynanalyzer
+  Removing cached package: shalimar.runtime
+  Removing cached package: shalimar.sourcegenerator
+  Removing cached package: shalimar.vite
+
+[3/6] Installing template...
+Success: Shalimar.Templates::1.0.0-local was uninstalled.
+  Installing: Shalimar.Templates.1.0.0-local.nupkg
+The following template packages will be installed:
+   /workspace/shalimar-runtime/artifacts/Shalimar.Templates.1.0.0-local.nupkg
+
+Success: Shalimar.Templates::1.0.0-local installed the following templates:
+Template Name             Short Name  Language  Tags             
+------------------------  ----------  --------  -----------------
+Shalimar Web Application  shalimar    [C#]      Web/ASP.NET/React
+
+
+[4/6] Creating IntegrationApp...
+The template "Shalimar Web Application" was created successfully.
+
+
+
+[5/6] Building IntegrationApp...
+  dotnet restore...
+  Determining projects to restore...
+  Restored /workspace/shalimar-runtime/src/Shalimar.IntegrationApp/Shalimar.IntegrationApp.csproj (in 597 ms).
+  bun install...
+bun install v1.5.0 (9749a871a)
+Saved lockfile
+
++ @tanstack/router-devtools@1.167.7
++ @tanstack/router-plugin@1.170.3
++ @tanstack/virtual-file-routes@1.162.1
++ @types/react@19.3.4
++ @types/react-dom@19.3.0
++ @vitejs/plugin-react@4.7.0 (v6.4.0 available)
++ typescript@5.9.3 (v7.1.2 available)
++ vite@6.4.6 (v8.4.6 available)
++ @tanstack/react-router@1.172.1
++ react@19.3.1
++ react-dom@19.3.1
+
+98 packages installed [267.00ms]
+  dotnet build...
+  Shalimar.IntegrationApp -> /workspace/shalimar-runtime/src/Shalimar.IntegrationApp/bin/Debug/net10.0/Shalimar.IntegrationApp.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:11.10
+  bun run build (vite)...
+$ vite build && tsc --noEmit
+vite v6.4.6 building for production...
+transforming...
+✓ 145 modules transformed.
+rendering chunks...
+computing gzip size...
+wwwroot/dist/.vite/manifest.json        0.14 kB │ gzip:   0.12 kB
+wwwroot/dist/assets/main-L5zXUzjL.js  308.86 kB │ gzip: 100.96 kB
+✓ built in 5.62s
+
+Verifying build outputs...
+  ✓ Generated/routeTree.gen.ts (TanStack Router)
+  ✓ wwwroot/dist/.vite/manifest.json (Vite)
+  ✓ Generated/shalimar-routes.g.ts (Source Generator)
+  ✓ Generated/shalimar-route-defs.g.ts (Source Generator)
+  ✓ Generated/shalimar-types.g.ts (Source Generator)
+  ✓ Generated/shalimar-paths.g.ts (Source Generator)
+
+[6/6] Running Playwright E2E tests...
+
+Running Playwright integration tests...
+  Ensuring Playwright browsers are installed...
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.Runtime -> /workspace/shalimar-runtime/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.IntegrationPlaywrightTests -> /workspace/shalimar-runtime/tests/Shalimar.IntegrationPlaywrightTests/bin/Debug/net10.0/Shalimar.IntegrationPlaywrightTests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.69
+  Starting IntegrationApp on port 5099...
+  Waiting for app to start...
+  App is ready!
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.Runtime -> /workspace/shalimar-runtime/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.IntegrationPlaywrightTests -> /workspace/shalimar-runtime/tests/Shalimar.IntegrationPlaywrightTests/bin/Debug/net10.0/Shalimar.IntegrationPlaywrightTests.dll
+Test run for /workspace/shalimar-runtime/tests/Shalimar.IntegrationPlaywrightTests/bin/Debug/net10.0/Shalimar.IntegrationPlaywrightTests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    18, Skipped:     0, Total:    18, Duration: 22 s - Shalimar.IntegrationPlaywrightTests.dll (net10.0)
+  Stopping IntegrationApp...
+
+✓ All tests passed
+
+╔══════════════════════════════════════╗
+║  Integration Complete                ║
+╚══════════════════════════════════════╝
+Run: cd src/Shalimar.IntegrationApp && dotnet run

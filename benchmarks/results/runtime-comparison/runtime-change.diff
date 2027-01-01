@@ -1,0 +1,159 @@
+diff --git a/src/Shalimar.Runtime/RouteBuilderExtensions.cs b/src/Shalimar.Runtime/RouteBuilderExtensions.cs
+index c7697f2..4d65929 100644
+--- a/src/Shalimar.Runtime/RouteBuilderExtensions.cs
++++ b/src/Shalimar.Runtime/RouteBuilderExtensions.cs
+@@ -13,7 +13,7 @@ public static class RouteBuilderExtensions
+     /// </summary>
+     public static RouteHandlerBuilder AsComponent<TProps>(this RouteHandlerBuilder builder)
+     {
+-        // Store metadata for source generator to process
++        // Runtime identity and props validation; the compiler independently resolves this declaration.
+         builder.WithMetadata(new ShalimarComponentMetadata(typeof(TProps)));
+         builder.Finally(endpoint => endpoint.Metadata.Add(ShalimarOutputCachePolicy.Instance));
+         return builder;
+diff --git a/src/Shalimar.Runtime/ShalimarExtensions.cs b/src/Shalimar.Runtime/ShalimarExtensions.cs
+index 81891c2..8b624cb 100644
+--- a/src/Shalimar.Runtime/ShalimarExtensions.cs
++++ b/src/Shalimar.Runtime/ShalimarExtensions.cs
+@@ -49,6 +49,17 @@ public static class ShalimarExtensions
+         return app;
+     }
+ 
++    /// <summary>
++    /// Creates a page result with an explicit context and props. Their declared generic
++    /// types must exactly match AddShalimar and AsComponent; neither root may be null.
++    /// Serialization and representation negotiation occur when the result executes.
++    /// </summary>
++    /// <remarks>
++    /// This compatibility API returns Task&lt;IResult&gt;. In Minimal APIs use an async
++    /// block with an explicit return, so RequestDelegate does not discard the result:
++    /// <code>async (HttpContext http) => { return await http.RenderComponent(context, props); }</code>
++    /// Prefer RenderPage when using the configured application context factory.
++    /// </remarks>
+     public static Task<IResult> RenderComponent<TContext, TProps>(this HttpContext http,
+         TContext context, TProps props, string title = "Shalimar App") where TContext : class
+     {
+@@ -61,6 +72,16 @@ public static class ShalimarExtensions
+         return Task.FromResult<IResult>(new ShalimarPageResult<TContext, TProps>(context, props, title));
+     }
+ 
++    /// <summary>
++    /// Creates a page result using the configured synchronous or asynchronous context
++    /// factory. Props must match the selected AsComponent endpoint and be non-null.
++    /// </summary>
++    /// <remarks>
++    /// Returns IResult synchronously for ordinary Minimal API handlers. The context
++    /// factory runs during ExecuteAsync after endpoint filters, using the request
++    /// service scope and RequestAborted. HTML and navigation JSON serialize the same
++    /// versioned envelope; serialization completes before any response bytes are written.
++    /// </remarks>
+     public static IResult RenderPage<TProps>(this HttpContext http, TProps props, string title = "Shalimar App")
+     {
+         http.RequestAborted.ThrowIfCancellationRequested();
+diff --git a/src/Shalimar.Runtime/ShalimarPageResult.cs b/src/Shalimar.Runtime/ShalimarPageResult.cs
+index 6a1c8f2..0dd32b0 100644
+--- a/src/Shalimar.Runtime/ShalimarPageResult.cs
++++ b/src/Shalimar.Runtime/ShalimarPageResult.cs
+@@ -1,4 +1,4 @@
+-using System.Text;
++using System.IO.Pipelines;
+ using System.Text.Json;
+ using Microsoft.AspNetCore.Http;
+ using Microsoft.AspNetCore.Http.Extensions;
+@@ -43,22 +43,45 @@ internal sealed class ShalimarPageResult<TContext, TProps>(TContext context, TPr
+             return;
+         }
+         var envelope = new PageEnvelope<TContext, TProps>(metadata.ComponentId, url, title, assets.Version, context, props);
+-        using var buffer = new MemoryStream();
+-        await JsonSerializer.SerializeAsync(buffer, envelope, ShalimarProtocol.Json, token);
+-        token.ThrowIfCancellationRequested();
+-        if (representation == PageRepresentation.Json)
++        // Buffer the complete envelope before touching the response. A disabled pause
++        // threshold is intentional: there is no reader until serialization succeeds.
++        // Pipe's framework-owned pool avoids repeated contiguous payload allocations.
++        var buffer = new Pipe(new PipeOptions(pauseWriterThreshold: 0, resumeWriterThreshold: 0,
++            useSynchronizationContext: false));
++        var writerCompleted = false;
++        try
+         {
+-            http.Response.ContentType = ShalimarProtocol.MediaType;
+-            http.Response.ContentLength = buffer.Length;
+-            buffer.Position = 0;
+-            await buffer.CopyToAsync(http.Response.Body, token);
++            await JsonSerializer.SerializeAsync(buffer.Writer, envelope, ShalimarProtocol.Json, token);
++            await buffer.Writer.CompleteAsync();
++            writerCompleted = true;
++            var read = await buffer.Reader.ReadAsync(token);
++            token.ThrowIfCancellationRequested();
++            if (read.IsCanceled) throw new OperationCanceledException(token);
++            var bytes = read.Buffer;
++            ShellParts? shell = null;
++            if (representation == PageRepresentation.Json)
++            {
++                http.Response.ContentType = ShalimarProtocol.MediaType;
++                http.Response.ContentLength = bytes.Length;
++            }
++            else
++            {
++                shell = http.RequestServices.GetRequiredService<ShellRenderer>()
++                    .RenderParts(title, assets, http.Request.PathBase.ToUriComponent());
++                http.Response.ContentType = "text/html; charset=utf-8";
++                await http.Response.WriteAsync(shell.Prefix, token);
++            }
++            foreach (var segment in bytes)
++                await http.Response.Body.WriteAsync(segment, token);
++            if (shell != null) await http.Response.WriteAsync(shell.Suffix, token);
++            buffer.Reader.AdvanceTo(bytes.End);
+         }
+-        else
++        finally
+         {
+-            var json = Encoding.UTF8.GetString(buffer.GetBuffer(), 0, checked((int)buffer.Length));
+-            var html = http.RequestServices.GetRequiredService<ShellRenderer>().Render(json, title, assets, http.Request.PathBase.ToUriComponent());
+-            http.Response.ContentType = "text/html; charset=utf-8";
+-            await http.Response.WriteAsync(html, token);
++            // Release rented buffers even when serialization, response writing, or
++            // cancellation fails before the reader has consumed any of the sequence.
++            try { if (!writerCompleted) await buffer.Writer.CompleteAsync(); }
++            finally { await buffer.Reader.CompleteAsync(); }
+         }
+     }
+ }
+diff --git a/src/Shalimar.Runtime/ShellRenderer.cs b/src/Shalimar.Runtime/ShellRenderer.cs
+index 65da5dd..13d1697 100644
+--- a/src/Shalimar.Runtime/ShellRenderer.cs
++++ b/src/Shalimar.Runtime/ShellRenderer.cs
+@@ -5,12 +5,12 @@ namespace Shalimar;
+ /// <summary>Renders the document shell from the same serialized envelope returned for navigation.</summary>
+ public sealed class ShellRenderer
+ {
+-    internal string Render(string pageJson, string title, AssetSnapshot assets, string pathBase)
++    internal ShellParts RenderParts(string title, AssetSnapshot assets, string pathBase)
+     {
+         static string Escape(string value) => HtmlEncoder.Default.Encode(value);
+         var css = string.Join("\n", assets.CssPaths.Select(path => $"<link rel=\"stylesheet\" href=\"{Escape(pathBase + path)}\">"));
+         var hmr = assets.Development ? $"<script type=\"module\" src=\"{Escape(pathBase + "/@vite/client")}\"></script>" : "";
+-        return $$"""
++        var prefix = $$"""
+             <!DOCTYPE html>
+             <html lang="en">
+             <head>
+@@ -21,11 +21,17 @@ public sealed class ShellRenderer
+             </head>
+             <body>
+                 <div id="root"></div>
+-                <script id="{{ShalimarProtocol.BootstrapId}}" type="application/json">{{pageJson}}</script>
++                <script id="{{ShalimarProtocol.BootstrapId}}" type="application/json">
++            """;
++        var suffix = $$"""
++            </script>
+                 {{hmr}}
+                 <script type="module" src="{{Escape(pathBase + assets.ScriptPath)}}"></script>
+             </body>
+             </html>
+             """;
++        return new ShellParts(prefix, suffix);
+     }
+ }
++
++internal sealed record ShellParts(string Prefix, string Suffix);

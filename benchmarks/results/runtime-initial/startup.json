@@ -1,0 +1,397 @@
+{
+  "mode": "startup",
+  "samples": 15,
+  "operations": 100,
+  "utc": "2027-01-01T06:41:46.5533115+00:00",
+  "environment": {
+    "framework": ".NET 10.0.1",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "architecture": "X64",
+    "processors": 4,
+    "serverGc": false,
+    "stopwatchFrequency": 1000000000,
+    "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor",
+    "cpuQuota": "400000 100000",
+    "memoryLimit": "17179869184",
+    "runtimeAssemblySha256": "7B946EC78B3322F0683B7D51766825B5CBA47390A1DAE9E022206B2188E90224",
+    "benchmarkAssemblySha256": "8C5862FD0FC86E93BD609A2E7B812F4DEAADECE66943CFE08E030FCB4A906D49",
+    "tieredCompilation": null,
+    "tieredPgo": null
+  },
+  "validations": [
+    {
+      "sample": 0,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    },
+    {
+      "sample": 1,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    },
+    {
+      "sample": 2,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    },
+    {
+      "sample": 3,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    },
+    {
+      "sample": 4,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    },
+    {
+      "sample": 5,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    },
+    {
+      "sample": 6,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    },
+    {
+      "sample": 7,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    },
+    {
+      "sample": 8,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    },
+    {
+      "sample": 9,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    },
+    {
+      "sample": 10,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    },
+    {
+      "sample": 11,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    },
+    {
+      "sample": 12,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    },
+    {
+      "sample": 13,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    },
+    {
+      "sample": 14,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    }
+  ],
+  "summary": [
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 5270.7,
+        "min": 1951.6,
+        "max": 109431.5
+      },
+      "allocatedBytesPerOperation": {
+        "median": 253336,
+        "min": 253336,
+        "max": 402208
+      },
+      "outputBytesPerOperation": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 5163,
+        "min": 1590.9,
+        "max": 103870.8
+      },
+      "allocatedBytesPerOperation": {
+        "median": 91960,
+        "min": 91752,
+        "max": 284024
+      },
+      "outputBytesPerOperation": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 0,
+      "operations": 1,
+      "milliseconds": 109.4315,
+      "allocatedBytes": 402208,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 0,
+      "operations": 1,
+      "milliseconds": 103.8708,
+      "allocatedBytes": 284024,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 1,
+      "operations": 1,
+      "milliseconds": 53.3535,
+      "allocatedBytes": 317728,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 1,
+      "operations": 1,
+      "milliseconds": 12.3643,
+      "allocatedBytes": 187344,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 2,
+      "operations": 1,
+      "milliseconds": 1.9516,
+      "allocatedBytes": 253336,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 2,
+      "operations": 1,
+      "milliseconds": 1.5909,
+      "allocatedBytes": 92664,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 3,
+      "operations": 1,
+      "milliseconds": 7.1874,
+      "allocatedBytes": 253336,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 3,
+      "operations": 1,
+      "milliseconds": 5.0729,
+      "allocatedBytes": 93024,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 4,
+      "operations": 1,
+      "milliseconds": 3.0685,
+      "allocatedBytes": 253336,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 4,
+      "operations": 1,
+      "milliseconds": 5.163,
+      "allocatedBytes": 91960,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 5,
+      "operations": 1,
+      "milliseconds": 3.7296,
+      "allocatedBytes": 262248,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 5,
+      "operations": 1,
+      "milliseconds": 10.8228,
+      "allocatedBytes": 91960,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 6,
+      "operations": 1,
+      "milliseconds": 69.3793,
+      "allocatedBytes": 253336,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 6,
+      "operations": 1,
+      "milliseconds": 4.1391,
+      "allocatedBytes": 91960,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 7,
+      "operations": 1,
+      "milliseconds": 12.0639,
+      "allocatedBytes": 253336,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 7,
+      "operations": 1,
+      "milliseconds": 34.849,
+      "allocatedBytes": 91960,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 8,
+      "operations": 1,
+      "milliseconds": 5.6256,
+      "allocatedBytes": 253336,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 8,
+      "operations": 1,
+      "milliseconds": 5.5102,
+      "allocatedBytes": 92760,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 9,
+      "operations": 1,
+      "milliseconds": 4.7252,
+      "allocatedBytes": 253336,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 9,
+      "operations": 1,
+      "milliseconds": 3.667,
+      "allocatedBytes": 91960,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 10,
+      "operations": 1,
+      "milliseconds": 2.8001,
+      "allocatedBytes": 253336,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 10,
+      "operations": 1,
+      "milliseconds": 4.1864,
+      "allocatedBytes": 91960,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 11,
+      "operations": 1,
+      "milliseconds": 4.804,
+      "allocatedBytes": 253336,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 11,
+      "operations": 1,
+      "milliseconds": 5.0903,
+      "allocatedBytes": 93760,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 12,
+      "operations": 1,
+      "milliseconds": 5.2707,
+      "allocatedBytes": 262248,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 12,
+      "operations": 1,
+      "milliseconds": 5.5294,
+      "allocatedBytes": 92896,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 13,
+      "operations": 1,
+      "milliseconds": 4.7795,
+      "allocatedBytes": 253336,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 13,
+      "operations": 1,
+      "milliseconds": 6.2428,
+      "allocatedBytes": 91752,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 14,
+      "operations": 1,
+      "milliseconds": 5.5897,
+      "allocatedBytes": 253336,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 14,
+      "operations": 1,
+      "milliseconds": 3.5458,
+      "allocatedBytes": 91960,
+      "outputBytes": 0
+    }
+  ]
+}

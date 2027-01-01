@@ -1,0 +1,89 @@
+{
+  "mode": "cold-start",
+  "samples": 1,
+  "operations": 100,
+  "utc": "2027-01-01T06:41:47.1098104+00:00",
+  "environment": {
+    "framework": ".NET 10.0.1",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "architecture": "X64",
+    "processors": 4,
+    "serverGc": false,
+    "stopwatchFrequency": 1000000000,
+    "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor",
+    "cpuQuota": "400000 100000",
+    "memoryLimit": "17179869184",
+    "runtimeAssemblySha256": "7B946EC78B3322F0683B7D51766825B5CBA47390A1DAE9E022206B2188E90224",
+    "benchmarkAssemblySha256": "8C5862FD0FC86E93BD609A2E7B812F4DEAADECE66943CFE08E030FCB4A906D49",
+    "tieredCompilation": null,
+    "tieredPgo": null
+  },
+  "validations": [
+    {
+      "sample": 0,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a"
+    }
+  ],
+  "summary": [
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "samples": 1,
+      "microsecondsPerOperation": {
+        "median": 169584.4,
+        "min": 169584.4,
+        "max": 169584.4
+      },
+      "allocatedBytesPerOperation": {
+        "median": 402208,
+        "min": 402208,
+        "max": 402208
+      },
+      "outputBytesPerOperation": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "samples": 1,
+      "microsecondsPerOperation": {
+        "median": 143162.9,
+        "min": 143162.9,
+        "max": 143162.9
+      },
+      "allocatedBytesPerOperation": {
+        "median": 284024,
+        "min": 284024,
+        "max": 284024
+      },
+      "outputBytesPerOperation": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "name": "host_create_build",
+      "propsBytes": 0,
+      "sample": 0,
+      "operations": 1,
+      "milliseconds": 169.5844,
+      "allocatedBytes": 402208,
+      "outputBytes": 0
+    },
+    {
+      "name": "host_start_including_manifest_version",
+      "propsBytes": 0,
+      "sample": 0,
+      "operations": 1,
+      "milliseconds": 143.1629,
+      "allocatedBytes": 284024,
+      "outputBytes": 0
+    }
+  ]
+}

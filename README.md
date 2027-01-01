@@ -6,7 +6,7 @@
 
 ## What is Shalimar?
 
-Shalimar is a .NET 10 + React framework that derives client contracts from C# endpoint declarations and JSON DTOs. Its Roslyn compiler generates TypeScript wire types, URL helpers, and route metadata. You write the React components; .NET serves their HTML shell and production assets. Typed mutations, shared validation, and advanced data loading remain roadmap goals.
+Shalimar is a .NET 10 + React framework that derives client contracts from C# endpoint declarations and JSON DTOs. Its Roslyn compiler generates TypeScript wire types, URL helpers, and route metadata. You write the React components; .NET serves their initial HTML and fresh navigation data through the same authenticated endpoints. Typed mutations, shared validation, and deferred data loading remain roadmap goals.
 
 ---
 
@@ -116,8 +116,13 @@ See [the supported contract surface and verification model](docs/contracts.md).
 - C# and TypeScript URL helpers with encoded, typed route arguments.
 - JSON wire contracts for supported nested, recursive, generic, and polymorphic DTOs.
 - Explicit diagnostics for unsupported contracts; no partial contract publication.
+- A versioned page protocol with generated context types, authenticated navigation,
+  safe document bootstrap, cancellation, and deployment mismatch handling.
 - Vite development integration and fingerprinted production assets served by .NET.
 - Template packaging, contract compiler tests, and a browser integration pipeline.
+
+See [the page protocol](docs/runtime-protocol.md) for registration, middleware order,
+wire behavior, and its supported boundaries.
 
 ## Generated artifacts
 
@@ -141,11 +146,11 @@ for incremental processing, analysis caches, and extension rules.
 
 ## Roadmap
 
-The broader vision includes server-defined immediate/deferred/lazy/streamed data,
+The broader vision includes server-defined deferred/lazy/streamed data,
 FluentValidation-to-Zod schemas and form defaults, typed mutation hooks with cache
 invalidation, and typed SSE subscriptions. These APIs and generated artifacts are
-not implemented by the current compiler. The HTML shell is not React server-side
-rendering, and route metadata alone does not supply a client navigation/data protocol.
+not implemented by the current compiler. Immediate page data uses the runtime
+navigation protocol. The HTML shell is not React server-side rendering.
 
 ---
 
