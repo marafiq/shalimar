@@ -1,12 +1,12 @@
 # Shalimar
 
-> Unlocks React echosystem without writing SPA or involving NodeJS in production. 
+> React components, C# contracts, and a .NET production host.
 
 ---
 
 ## What is Shalimar?
 
-Shalimar is a .NET 10 + React framework where **server defines everything** and a **Roslyn source generator produces all the TypeScript**. You write C# records, Minimal APIs, and FluentValidation — Shalimar generates typed hooks, Zod schemas, route trees, and form defaults.
+Shalimar is a .NET 10 + React framework that derives client contracts from C# endpoint declarations and JSON DTOs. Its Roslyn compiler generates TypeScript wire types, URL helpers, and route metadata. You write the React components; .NET serves their HTML shell and production assets. Typed mutations, shared validation, and advanced data loading remain roadmap goals.
 
 ---
 
@@ -18,7 +18,7 @@ cd MyApp
 dotnet run
 ```
 
-Open `https://localhost:5001` — you're running with HMR.
+Use the application URL printed by ASP.NET. For development HMR, run the Vite dev server with `bun run dev` alongside the .NET application.
 
 ---
 
@@ -111,75 +111,41 @@ and JSON wire types from semantic C# declarations, including complex DTO graphs.
 Unsupported or ambiguous contracts fail the build instead of producing guessed output.
 See [the supported contract surface and verification model](docs/contracts.md).
 
-The feature list below describes the broader framework vision; data modes, validation
-schemas, mutation hooks, and subscriptions are not yet delivered by this compiler.
+## Implemented foundation
 
-## Features
+- C# and TypeScript URL helpers with encoded, typed route arguments.
+- JSON wire contracts for supported nested, recursive, generic, and polymorphic DTOs.
+- Explicit diagnostics for unsupported contracts; no partial contract publication.
+- Vite development integration and fingerprinted production assets served by .NET.
+- Template packaging, contract compiler tests, and a browser integration pipeline.
 
-**Zero Magic Strings**  
-Routes, props, mutations, invalidations — generated and typed on both C# and TypeScript.
+## Generated artifacts
 
-**Server-Driven Data Modes**  
-Immediate, Deferred, Lazy, Streamed — declared in C#, React Suspense handles the rest.
+For `MapGet("/posts/{id:int}", ...).AsComponent<PostProps>()`, the public helpers
+are `Shalimar.Generated.Routes.PostProps(id)` and `paths.postProps({ id })`.
+The props contract is available as `ComponentProps['postProps']`.
 
-**Real-time SSE**  
-Typed Server-Sent Events with discriminated unions and generated subscription hooks.
-
-**FluentValidation → Zod**  
-Server validation rules generate client schemas and form defaults automatically.
-
-**Mutations with Typed Invalidation**  
-`.Invalidates<T>()` generates client-side cache invalidation.
-
-**HMR in Development**  
-Vite-powered hot module replacement. Edit C# → types regenerate → React updates.
-
-**Hashed Assets in Production**  
-Production builds output fingerprinted bundles. No Node.js server required — .NET serves static assets.
-
-**No Node.js Runtime**  
-Vite for dev tooling only. Production is pure .NET serving static files.
-
----
-
-## What Gets Generated
-
-| You Write (C#) | C# Generated | TypeScript Generated |
-|----------------|--------------|---------------------|
-| `MapGet("/posts/{id}", ...)` | `Routes.Posts.Detail(id)` | `Routes.posts.detail(id)` |
-| `record PostProps(...)` | — | Interface + `usePost()` hook |
-| `AbstractValidator<T>` | — | Zod schema + defaults |
-| `.AsComponent<T>()` | `Components.Posts.Detail` | Route tree entry |
-| `.AsMutation<TReq, TRes>()` | — | `useCreatePost()` hook |
-| `.Invalidates<T>()` | — | Typed invalidation |
-| `.SubscribeTo<TEvent>()` | — | `useCommentsSubscription()` hook |
-
-```
+```text
 Roslyn Source Generator
-         │
-         ├──► C#: Routes.g.cs
-         │
-         └──► TypeScript (embedded, extracted by MSBuild):
-              ├── shalimar-types.g.ts
-              ├── shalimar-zod-schemas.g.ts
-              ├── shalimar-defaults.g.ts
-              ├── shalimar-tanstack-virtual-file-routes.g.ts
-              ├── shalimar-hooks.g.ts
-              ├── shalimar-mutations.g.ts
-              └── shalimar-subscriptions.g.ts
+├── Routes.g.cs
+└── TypeScript embedded in generated C#, extracted by MSBuild:
+    ├── shalimar-types.g.ts
+    ├── shalimar-paths.g.ts
+    ├── shalimar-route-defs.g.ts
+    └── shalimar-routes.g.ts
 ```
 
----
+TanStack's build tooling separately produces `routeTree.gen.ts`. React components
+and application code remain handwritten. See [compiler architecture](docs/compiler-architecture.md)
+for incremental processing, analysis caches, and extension rules.
 
-## Data Modes
+## Roadmap
 
-
-| Mode | Server | Client |
-|------|--------|--------|
-| Immediate | Evaluated before response | Props on first render |
-| Deferred | Fetched after hydration | Suspense boundary |
-| Lazy | Fetched when triggered | `load()` function |
-| Streamed | Chunked response | Progressive render |
+The broader vision includes server-defined immediate/deferred/lazy/streamed data,
+FluentValidation-to-Zod schemas and form defaults, typed mutation hooks with cache
+invalidation, and typed SSE subscriptions. These APIs and generated artifacts are
+not implemented by the current compiler. The HTML shell is not React server-side
+rendering, and route metadata alone does not supply a client navigation/data protocol.
 
 ---
 

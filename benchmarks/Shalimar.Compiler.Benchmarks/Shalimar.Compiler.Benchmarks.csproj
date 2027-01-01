@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <ProjectReference Include="../../src/Shalimar.SourceGenerator/Shalimar.SourceGenerator.csproj" />
+    <ProjectReference Include="../../src/Shalimar.Runtime/Shalimar.Runtime.csproj" />
+  </ItemGroup>
+</Project>

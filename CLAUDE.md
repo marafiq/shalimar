@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Shalimar is a .NET 10 + React framework where the **server defines everything** and a **Roslyn source generator produces all TypeScript**. This is NOT an SPA - browser requests go to .NET first, then Vite assets for HMR only. No Node.js runtime in production.
+Shalimar is a .NET 10 + React framework. ASP.NET serves the HTML shell and production assets; React renders the UI in the browser. The contract compiler derives TypeScript JSON types, URL helpers, and route metadata from C# declarations. It does not generate React components, hooks, Zod schemas, forms, mutations, or subscriptions yet.
 
-**Key Concept:** Write C# records, Minimal APIs, and FluentValidation → Shalimar generates typed hooks, Zod schemas, route trees, and form defaults.
+Read [the support profile](docs/contracts.md) and [compiler architecture](docs/compiler-architecture.md) before extending contract behavior. Unsupported contracts must fail explicitly and suppress every artifact.
 
 ## Commands
 
@@ -47,11 +47,7 @@ Roslyn Source Generator
               ├── shalimar-routes.g.ts
               ├── shalimar-route-defs.g.ts
               ├── shalimar-types.g.ts
-              ├── shalimar-zod-schemas.g.ts
-              ├── shalimar-defaults.g.ts
-              ├── shalimar-hooks.g.ts
-              ├── shalimar-mutations.g.ts
-              └── shalimar-subscriptions.g.ts
+              └── shalimar-paths.g.ts
 ```
 
 **Build-time generation:**
@@ -74,7 +70,7 @@ Roslyn Source Generator
 
 ## Testing
 
-**Unit tests:** xUnit with Verify.Xunit for snapshot testing generated code
+**Unit tests:** xUnit contract compilation/execution, strict TypeScript, serializer parity, route matching, incremental-driver, and build-lifecycle tests
 ```bash
 dotnet test --filter "Category!=Integration"
 ```
@@ -114,16 +110,16 @@ cd MyApp
 dotnet run
 ```
 
-## Version Pinning (January 2026)
+## Version sources
 
-- .NET SDK: 10.0.101 (via global.json)
-- C#: 14
-- React: 19.2.3
-- TanStack Router: 1.146.2
-- Vite: 7.3.1
-- TypeScript: 5.9.3
-- Playwright: 1.57.0
-- bun: latest
+- `global.json`: .NET SDK 10.0.101, with `latestPatch` roll-forward.
+- `Directory.Build.props`: C# 14 by default; Roslyn/MSBuild components use C# 12 and netstandard2.0.
+- `Directory.Packages.props`: centrally managed NuGet versions, including Roslyn 4.12.0 and Playwright 1.57.0.
+- Root `package.json`: TypeScript 5.9.3, TanStack React Router 1.172.1, virtual-file-routes 1.162.1.
+- Template `package.json`: the same exact router pins; React `^19.0.0`, Vite `^6.0.0`, TypeScript `^5.7.0` and other entries remain ranges.
+- `bun.lock`: resolved repository dependency versions. Template installations resolve their declared ranges independently.
+
+Do not describe ranged dependencies as pinned releases or copy stale resolved versions into guidance. Update router parity tests alongside router dependency changes.
 
 ## Troubleshooting
 

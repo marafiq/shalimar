@@ -10,7 +10,7 @@ namespace Shalimar.SourceGenerator.Tests;
 
 internal static class GeneratorTestHarness
 {
-    private static readonly Lazy<ImmutableArray<MetadataReference>> References = new(() =>
+    internal static readonly Lazy<ImmutableArray<MetadataReference>> References = new(() =>
         ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator)
             .Append(typeof(Shalimar.RouteBuilderExtensions).Assembly.Location)
             .Append(typeof(Microsoft.AspNetCore.Builder.WebApplication).Assembly.Location)

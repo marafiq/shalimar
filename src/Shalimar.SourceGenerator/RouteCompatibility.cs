@@ -1,3 +1,4 @@
+using System.Threading;
 namespace Shalimar.SourceGenerator;
 
 /// <summary>
@@ -11,13 +12,15 @@ internal static class RouteCompatibility
     // Narrow precedence proofs only: identical unconstrained prefix followed by a
     // literal vs parameter, or a required parameter vs catch-all. More complex
     // rankings require new real-router parity proofs before they can be admitted.
-    internal static bool HasVerifiedPrecedence(ComponentContract left, ComponentContract right)
+    internal static bool HasVerifiedPrecedence(ComponentContract left, ComponentContract right, CancellationToken cancellationToken = default)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         if (left.Segments.Length == 0 || left.Segments.Length != right.Segments.Length ||
             left.Parameters.Any(p => p.Kind.Length != 0) || right.Parameters.Any(p => p.Kind.Length != 0)) return false;
         var last = left.Segments.Length - 1;
         for (var i = 0; i < last; i++)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             var a = left.Segments[i]; var b = right.Segments[i];
             if (a.Parameter == null && b.Parameter == null)
             {
@@ -31,8 +34,9 @@ internal static class RouteCompatibility
             (x.CatchAll != 0 && !y.Optional || y.CatchAll != 0 && !x.Optional);
     }
 
-    internal static bool Overlaps(ComponentContract left, ComponentContract right)
+    internal static bool Overlaps(ComponentContract left, ComponentContract right, CancellationToken cancellationToken = default)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         // A position is an NFA state. Optional segments have an epsilon transition;
         // terminal catch-alls additionally consume arbitrary segments without advancing.
         // The product has at most (left.Length + 1) * (right.Length + 1) states.
@@ -41,6 +45,7 @@ internal static class RouteCompatibility
         pending.Enqueue((0, 0));
         while (pending.Count != 0)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             var state = pending.Dequeue();
             if (!visited.Add(state)) continue;
             var leftEnd = state.Left == left.Segments.Length;

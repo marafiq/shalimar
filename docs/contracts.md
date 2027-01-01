@@ -16,6 +16,13 @@ The build fails rather than substituting `/`, inventing a type name, or emitting
 6. Bind extraction to a successful compilation fingerprint, then publish the complete
    artifact set from this generator's output directory.
 
+Incremental processing compares a projection of declarations and complete registration
+scopes. Changes to relevant declarations conservatively recompile the whole contract
+set; unrelated executable-body edits can reuse successful artifacts. Directives,
+compiler/parse options, and metadata references remain inputs. Diagnostics attached to
+replaced source trees are recomputed against the current compilation. See
+[compiler architecture](compiler-architecture.md) for the exact cache and extension boundaries.
+
 Generated declarations use collision-safe, encoded fully qualified CLR identities.
 Constructed generics receive distinct declarations. Recursive references reuse the
 same declaration; unbounded expanding generic graphs produce a diagnostic.
@@ -90,7 +97,7 @@ strings so URL construction does not first round through JavaScript numbers.
 
 Runtime route expressions, unresolved builder indirection, complex segments, and
 unverified constraints fail with `SHALIMAR101`. Conflicting client-route shapes or
-component helper names fail with `SHALIMAR102`. The compiler checks intersection of
+component helper names fail with `SHALIMAR102`. A segment trie narrows candidate pairs; exact intersection still checks
 client path patterns with optional/default and catch-all segments included. Constraints
 cannot narrow client matching because TanStack does not evaluate ASP.NET constraints.
 
@@ -140,6 +147,11 @@ TypeScript in strict mode, execute URL helpers in both languages, and compare ac
 error diagnostic and zero generated artifacts. Extraction tests reject incomplete,
 duplicate, and out-of-directory outputs. The integration pipeline packages the
 framework, creates an app from the template, builds its assets, and runs browser tests.
+
+Retained-driver tests cover source projection and current diagnostic locations.
+A generated bounded route corpus compares trie conflict results with exhaustive
+intersection in multiple insertion orders. Session tests cover shared groups,
+shadowed locals, escapes/reassignment, and cancellation.
 
 These checks establish tested behavior for the published surface, not a claim of
 universal support for every CLR serializer or every ASP.NET routing customization.
