@@ -6,5 +6,6 @@ namespace ShalimarApp;
 /// </summary>
 public record AppContextModel
 {
+    public required string RequestPath { get; init; }
     public required string Environment { get; init; }
 }

@@ -9,7 +9,8 @@ builder.Services.AddShalimar<AppContextModel>(options =>
 {
     options.ContextFactory = (sp, http) => new AppContextModel
     {
-        Environment = builder.Environment.EnvironmentName
+        Environment = builder.Environment.EnvironmentName,
+        RequestPath = http.Request.Path.ToString()
     };
 });
 
@@ -20,12 +21,10 @@ var app = builder.Build();
 app.UseShalimar();
 app.UseShalimarVite(app.Environment);
 
-// Serve the shell HTML for the home route
-app.MapGet("/", async (HttpContext http) =>
-{
-    var context = new AppContextModel { Environment = app.Environment.EnvironmentName };
-    var props = new HomeProps("Welcome to Shalimar");
-    return await http.RenderComponent(context, props, "Shalimar App");
-}).AsComponent<HomeProps>();
+app.MapGet("/", (HttpContext http) => http.RenderPage(new HomeProps("Welcome to Shalimar"), "Shalimar App"))
+    .AsComponent<HomeProps>();
+app.MapGet("/examples/{id}", (HttpContext http, string id) =>
+    http.RenderPage(new ExampleProps(id, http.Request.Query["q"].ToString()), "Example " + id))
+    .AsComponent<ExampleProps>();
 
 app.Run();

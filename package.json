@@ -1,10 +1,13 @@
 {
   "name": "shalimar",
   "private": true,
-  "workspaces": ["src/Shalimar.Runtime/ts"],
+  "workspaces": [
+    "src/Shalimar.Runtime/ts"
+  ],
   "scripts": {
     "typecheck": "bun run --cwd src/Shalimar.Runtime/ts typecheck",
-    "clean": "rm -rf artifacts"
+    "clean": "rm -rf artifacts",
+    "test:runtime": "bun test src/Shalimar.Runtime/ts/tests"
   },
   "devDependencies": {
     "@tanstack/react-router": "1.172.1",
