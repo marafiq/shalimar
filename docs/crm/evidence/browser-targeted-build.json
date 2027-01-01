@@ -1,0 +1,20 @@
+{
+  "baseUrl": "http://127.0.0.1:3000",
+  "previewDirectory": "/workspace/shalimar-crm-preview",
+  "tests": [
+    "keyboard-mobile.spec.ts",
+    "visuals-search.spec.ts"
+  ],
+  "result": "6 passed",
+  "duration": "1.9 minutes",
+  "exitCode": 0,
+  "script": {
+    "file": "main-CKhVffzt.js",
+    "sha256": "7b6d98de9b028ff0a292f1289e8f64eb62a51f30ff7596b2b20b92d52c010fc9"
+  },
+  "stylesheet": {
+    "file": "main-BOwDImio.css",
+    "sha256": "07224678b79e43f0d9157017e825f60d38fc87fee54906c0355f7a231c7550c7"
+  },
+  "productionCommit": "114f04b023fb5aa2538311018a4d0b5690729b61"
+}

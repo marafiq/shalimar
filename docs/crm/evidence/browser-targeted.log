@@ -1,0 +1,16 @@
+$ playwright test keyboard-mobile.spec.ts visuals-search.spec.ts "--reporter=list" "--output=/workspace/shalimar-crm/docs/crm/evidence/browser-targeted"
+
+Running 6 tests using 1 worker
+
+(node:92256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:92256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 keyboard-mobile.spec.ts:2:1 › contact editor keeps keyboard focus out of background controls, closes with Escape and restores opener (1.1m)
+  ✓  2 keyboard-mobile.spec.ts:28:3 › workspace pages fit a 320px mobile viewport (9.1s)
+  ✓  3 keyboard-mobile.spec.ts:28:3 › workspace pages fit a 390px mobile viewport (8.6s)
+  ✓  4 keyboard-mobile.spec.ts:56:1 › mobile drawer is keyboard dismissible and closes after navigation (7.5s)
+  ✓  5 visuals-search.spec.ts:3:1 › global search opens a linked record and returns to a usable workspace (5.6s)
+  ✓  6 visuals-search.spec.ts:33:1 › production visual review artifacts (12.0s)
+
+  6 passed (1.9m)
