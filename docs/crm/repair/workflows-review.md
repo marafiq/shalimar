@@ -1,6 +1,6 @@
 # Independent validation repair browser review
 
-Verdict: **PASS for the final published-preview browser workflow and field-validation scope.** A single complete run passed all 55 maintained cases in 4.5 minutes, including all 13 new field-validation cases. No remaining browser workflow blocker was observed. Public post-deployment replay remains pending deployment.
+Verdict: **PASS for the final published-preview browser workflow and field-validation scope.** A single complete run passed all 55 maintained cases in 4.5 minutes, including all 13 new field-validation cases. No remaining browser workflow blocker was observed. The deployed public site separately passed all 13 field-validation cases in 1.3 minutes.
 
 The maintained public-release regression reproduced the user's New Deal issue: native validation remained enabled (`form.noValidate=false`) and the blank Name control received neither `aria-invalid` nor associated persistent inline feedback. The preserved RED run is `inline-red.log`, with trace and screenshot in `inline-red-results/`.
 
@@ -16,3 +16,10 @@ These are Chromium workflow and field-feedback assertions, not a comprehensive s
 Final evidence: `browser-final.log`, `browser-final-last-run.json`, and `final-preview-assets.json`. The final runtime DLL hash is `3a488ff981525f50b8b23436a93592e061fff297807a60694c09bf8693dd0f19`; the entry remains `main-Cz1Q6a8l.js`. The previously failing empty-date case now returns422, binds its error to Close date, focuses that field, retains the blank draft, and saves successfully after correction. The expectation was unchanged between failing and passing runs. Full regression coverage also passed CRUD/relationships, browser-local storage and cross-tab preferences, navigation/history, mobile widths/dialogs, filters/CSV, grid selection/sorting, pointer/keyboard drag and stale-write protection, and exact report calculations.
 
 Final screenshots are outside the repository in `screenshots/` and `workbench-screenshots/`. `desktop-inline-deal.png` and `mobile-inline-deal.png` show the persistent under-Name message. Test source identities are in `browser-test-source-sha256.txt`. Historical evidence was not overwritten.
+
+
+## Public deployment verification
+
+**PASS: 13/13 field-validation cases** at `https://shalimar-crm-marafiq.fly.dev`, in 1.3 minutes. Evidence: `public-field-validation.log`, `public-field-validation-last-run.json`, `public-entry-identity.json`, and desktop/mobile images in `public-screenshots/`. The live desktop and 320px mobile inline-error screenshots were independently viewed. The original blank New Deal regression, all four required-form cases, multi-error correction, numeric empty/zero handling, nullable Deal company, invalid-edit preservation, 320px layout, empty Close date, probability 101 and value 1.001 all passed against the deployed server with real validation/success responses and no unhandled browser errors.
+
+Deployed source: `cb2caf273f15f5ab24e092004eba2d93669c7ea7`. Parent-provided immutable image digest: `sha256:914836130cf461ef1db02f1ee4460a158320df0acc9ca4777aea2b1773209515`. Independently fetched live entry `main-Cz1Q6a8l.js` SHA256: `997fd4f5d23fc46db2b83f645902e51b3ac6bcd387c225dd9f9b648d6d6eb977`; it matches the tested preview. This public result is a focused 13-case replay, not a claim that the complete 55-case suite was rerun over the public network.

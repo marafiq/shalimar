@@ -1,5 +1,9 @@
 # Public Fly.io deployment
 
+This records the earlier workbench release. See the
+[current architecture and validation repair](../repair/README.md) for the latest
+deployed image and public checks.
+
 The CRM is deployed at **https://shalimar-crm-marafiq.fly.dev/**. This record supersedes the earlier reviews' pending Fly.io status.
 
 ## Deployed artifact

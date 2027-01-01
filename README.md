@@ -25,7 +25,9 @@ fictional data and browser-local edits. [Try the live CRM](https://shalimar-crm-
 or build it with `bash scripts/build-crm.sh`.
 The [verification record](docs/crm/verification.md) includes screenshots, independent
 reviews, test results, and deployment status.
-The [Fly.io delivery record](docs/crm/deployment/README.md) covers the public release.
+The [initial Fly.io delivery record](docs/crm/deployment/README.md) documents the first public deployment.
+The latest [architecture and validation repair](docs/crm/repair/README.md) records
+the feature layout, inline form behavior, three reviews and verified Fly release.
 
 ---
 

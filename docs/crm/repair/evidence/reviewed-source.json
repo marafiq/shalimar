@@ -253,5 +253,6 @@
     "tests/Shalimar.SourceGenerator.Tests/WireCompilerCancellationTests.cs": "af64091475a29777973ee21e2af7f793331cdb1991dc1eb08ba882de88efa335",
     "tests/Shalimar.Vite.Tests/Shalimar.Vite.Tests.csproj": "1695231d627e92a25d00020fd055ed3de8c8a0ece103160639a6e4fb25543681",
     "tests/Shalimar.Vite.Tests/ViteProxyDecisionTests.cs": "9b9afc7d2bdea654eb8076cdbca78329bc60e472b8e09d8e54ccff60132e08d0"
-  }
+  },
+  "reviewedSourceCommit": "cb2caf273f15f5ab24e092004eba2d93669c7ea7"
 }

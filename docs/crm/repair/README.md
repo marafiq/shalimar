@@ -65,4 +65,30 @@ devices, cross-browser performance or multi-user persistence.
 
 ## Public release
 
-Deployment and public verification are pending completion of the local gates.
+Live: **https://shalimar-crm-marafiq.fly.dev/**.
+
+The image was built from a clean archive of reviewed application commit
+`cb2caf273f15f5ab24e092004eba2d93669c7ea7`, pushed and deployed by immutable digest
+`sha256:914836130cf461ef1db02f1ee4460a158320df0acc9ca4777aea2b1773209515`.
+Subsequent changes in this PR record delivery evidence and update documentation.
+The final image runs as UID 1654 with `dotnet Shalimar.Crm.dll`; an executed image
+check confirmed no Node or Bun executable. One Fly machine remains in `iad` with
+the existing automatic stop/start behavior.
+
+All **13 public field-validation cases passed**, including the original blank
+New Deal field, empty typed date, correction, focus, draft preservation and all
+four editors. Separately, HTTPS checks passed seven HTML routes, seven page-data
+routes, health, 404 recovery and five hashed assets. All five asset hashes match
+the verified production preview. This is a public replay of the validation suite;
+the complete 55-case suite ran against the local production publish.
+
+[Release identity](evidence/release-identity.json), [image check](evidence/image-runtime-check.log),
+[build](evidence/docker-build.log), [rollout](evidence/fly-deploy.log),
+[public browser results](evidence/public-field-validation.log) and
+[public route/asset checks](evidence/public-delivery.json) record the delivered artifact.
+Public inline-error captures: [desktop](screenshots/public-desktop-inline-deal.png)
+and [mobile](screenshots/public-mobile-inline-deal.png).
+
+The build used the same temporary CA-secret mounts documented in the prior
+deployment record. TLS verification remained enabled; the CA bundle was not
+embedded in the runtime image.
