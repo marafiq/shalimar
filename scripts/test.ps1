@@ -39,7 +39,8 @@ if ($runUnit) {
         "$RepoRoot/tests/Shalimar.SourceGenerator.Tests/Shalimar.SourceGenerator.Tests.csproj",
         "$RepoRoot/tests/Shalimar.RoslynAnalyzer.Tests/Shalimar.RoslynAnalyzer.Tests.csproj",
         "$RepoRoot/tests/Shalimar.MSBuildTasks.Tests/Shalimar.MSBuildTasks.Tests.csproj",
-        "$RepoRoot/tests/Shalimar.Vite.Tests/Shalimar.Vite.Tests.csproj"
+        "$RepoRoot/tests/Shalimar.Vite.Tests/Shalimar.Vite.Tests.csproj",
+        "$RepoRoot/tests/Shalimar.Crm.Tests/Shalimar.Crm.Tests.csproj"
     )
 
     foreach ($project in $unitProjects) {

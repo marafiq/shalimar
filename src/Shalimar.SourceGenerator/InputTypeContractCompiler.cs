@@ -101,9 +101,9 @@ internal sealed partial class TypeContractCompiler
             var converter = Attribute(member, "JsonConverterAttribute");
             WireType wire;
             if (converter == null) wire = Resolve(inputType, member.Locations.FirstOrDefault() ?? location);
-            else if (IsStringEnumConverter(converter, actualType) && actualType is INamedTypeSymbol enumeration)
+            else if ((IsStringEnumConverter(converter, actualType) || IsStrictEnumConverter(converter, actualType)) && actualType is INamedTypeSymbol enumeration)
             {
-                wire = StringEnumValues(enumeration, location);
+                wire = EnumConverterValues(enumeration, converter, location);
                 if (!SymbolEqualityComparer.Default.Equals(actualType, inputType)) wire = wire.Nullable();
             }
             else wire = Fail(inputType, location, "custom input property converters require an explicit contract");

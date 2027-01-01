@@ -77,6 +77,23 @@ Numeric enums include unnamed numeric values. String enum converters include
 integer fallback; flags may serialize combinations and therefore require a broader
 string type. Dictionaries have string JSON keys regardless of CLR key type.
 
+For a finite domain, use the framework-owned strict converter:
+
+```csharp
+[JsonConverter(typeof(ShalimarEnumConverter<DealStage>))]
+public enum DealStage { Lead, Qualified, Proposal, Negotiation, Won, Lost }
+```
+
+It accepts and emits only exact declared CLR names. Both generated input and output
+types are finite literal unions, with no `string` or `number` fallback. Unknown
+names, numeric tokens, case variants, whitespace, and comma combinations are rejected.
+Flags, aliases, empty enums, and `JsonStringEnumMemberName` attributes fail compilation;
+the converter also rejects these definitions when used outside generated contracts.
+Undefined enum values cannot be serialized. Nullable members, collections, property
+attributes, and dictionary keys use the same strict conversion. Dictionary index
+signatures remain string keyed; runtime key validation enforces the declared names.
+This converter is an explicit verified contract, not arbitrary converter inference.
+
 `long`, `ulong`, and `decimal` use JSON numbers by default. JavaScript `number`
 cannot preserve every CLR value. Use a string-valued wire DTO or supported
 `JsonNumberHandling.WriteAsString` for exact identifiers and monetary values.

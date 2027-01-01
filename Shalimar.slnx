@@ -8,6 +8,7 @@
     <Project Path="src/Shalimar.Templates/Shalimar.Templates.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Shalimar.Crm.Tests/Shalimar.Crm.Tests.csproj" />
     <Project Path="tests/Shalimar.Runtime.Tests/Shalimar.Runtime.Tests.csproj" />
     <Project Path="tests/Shalimar.SourceGenerator.Tests/Shalimar.SourceGenerator.Tests.csproj" />
     <Project Path="tests/Shalimar.RoslynAnalyzer.Tests/Shalimar.RoslynAnalyzer.Tests.csproj" />
