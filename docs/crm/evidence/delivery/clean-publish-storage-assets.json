@@ -1,0 +1,14 @@
+[
+  {
+    "path": "/dist/assets/main-CHeDlH1A.js",
+    "status": 200,
+    "sha256": "6df45f435cb5ded153e67ffa95b22c51d21e4ca9c9476357b2765c9e901e110a",
+    "bytes": 402959
+  },
+  {
+    "path": "/dist/assets/main-C2KSIkuT.css",
+    "status": 200,
+    "sha256": "abadcdbc6b05dde95923b7c8dea4cd17f863f404eebac977209534448402edb5",
+    "bytes": 39602
+  }
+]

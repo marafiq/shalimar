@@ -8,6 +8,12 @@
 
 Shalimar is a .NET 10 + React framework that derives client contracts from C# endpoint declarations and JSON DTOs. Its Roslyn compiler generates TypeScript wire types, URL helpers, and route metadata. You write the React components; .NET serves initial HTML, fresh navigation data, and typed mutations through standard ASP.NET endpoints. Shared client validation and deferred data loading remain roadmap goals.
 
+Explore the [CRM showcase](samples/Shalimar.Crm/README.md): seven Tailwind pages,
+typed C# domains, generated mutation contracts, and FluentValidation rules, with
+fictional data and browser-local edits. Build it with `bash scripts/build-crm.sh`.
+The [verification record](docs/crm/verification.md) includes screenshots, independent
+reviews, test results, and deployment status.
+
 ---
 
 ## Getting Started

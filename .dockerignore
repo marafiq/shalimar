@@ -1,0 +1,10 @@
+.git
+**/node_modules
+**/bin
+**/obj
+**/artifacts
+**/wwwroot/dist
+**/test-results
+**/playwright-report
+**/.env
+**/.env.*

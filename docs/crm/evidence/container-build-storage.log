@@ -1,0 +1,428 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from crm-session.Dockerfile
+#1 transferring dockerfile: 1.11kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#2 ...
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#3 DONE 0.6s
+
+#4 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.101
+#4 DONE 0.7s
+
+#5 [internal] load metadata for docker.io/oven/bun:1.5.0
+#5 DONE 1.7s
+
+#2 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#2 DONE 1.7s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 159B 0.0s done
+#6 DONE 0.1s
+
+#7 [bun 1/1] FROM docker.io/oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8
+#7 resolve docker.io/oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8
+#7 resolve docker.io/oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 0.2s done
+#7 sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 1.61kB / 1.61kB done
+#7 sha256:b9ddcfaecb2230a0fcb78fa6b28cc2d9edf54514e56a86a49821778564130669 4.21kB / 4.21kB done
+#7 sha256:fd2baacd337bbbb2be8ae279a1bf2e8117ac99ab8dbe1e75c2bf24c01e427f78 1.62kB / 1.62kB done
+#7 ...
+
+#8 [runtime 1/4] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:482bca7e7729e4a3231f67968b91a9ae167943e8d9f1c9b3e8f4ec0216c3afeb
+#8 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:482bca7e7729e4a3231f67968b91a9ae167943e8d9f1c9b3e8f4ec0216c3afeb 0.2s done
+#8 sha256:482bca7e7729e4a3231f67968b91a9ae167943e8d9f1c9b3e8f4ec0216c3afeb 1.08kB / 1.08kB done
+#8 sha256:3ffdf0657148df352d2154424a051dc1db6be4ace53f55399a683ca78d44d2d6 1.58kB / 1.58kB done
+#8 sha256:4f4324cffadddf77d9fddfcf088e73b2a180edc9854256da13d59f9ff463edce 3.13kB / 3.13kB done
+#8 DONE 0.5s
+
+#9 [internal] load build context
+#9 transferring context: 4.52MB 0.5s done
+#9 DONE 0.6s
+
+#10 [client 1/7] FROM docker.io/library/node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+#10 resolve docker.io/library/node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e 0.2s done
+#10 sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e 5.22kB / 5.22kB done
+#10 sha256:3f85f6ebae3420802287ac84c5d8f12390b5b594d1348c23940151ea59a2e3e6 1.93kB / 1.93kB done
+#10 sha256:baccf1d445c2dd8833d26b0ae08d33f408594838fbb2d84c9383063bef3b5405 6.77kB / 6.77kB done
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 0B / 28.25MB 0.4s
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 0B / 50.00MB 0.4s
+#10 sha256:a76610da949385a14f92836dcb9219d93795bf95be19e838f824337ce93202fd 0B / 3.31kB 0.4s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 2.10MB / 28.25MB 0.6s
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 3.15MB / 50.00MB 0.6s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 4.19MB / 28.25MB 0.9s
+#10 sha256:a76610da949385a14f92836dcb9219d93795bf95be19e838f824337ce93202fd 3.31kB / 3.31kB 0.7s done
+#10 sha256:9fb583cfce918342f95eb37ced36585d1e619d57753d5866acdebc7b86930e02 0B / 1.71MB 0.9s
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 7.34MB / 50.00MB 1.0s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 7.34MB / 28.25MB 1.2s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 10.49MB / 28.25MB 1.5s
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 11.53MB / 50.00MB 1.5s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 12.58MB / 28.25MB 2.1s
+#10 sha256:9fb583cfce918342f95eb37ced36585d1e619d57753d5866acdebc7b86930e02 1.05MB / 1.71MB 2.2s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 14.68MB / 28.25MB 2.4s
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 14.68MB / 50.00MB 2.4s
+#10 sha256:9fb583cfce918342f95eb37ced36585d1e619d57753d5866acdebc7b86930e02 1.71MB / 1.71MB 2.5s done
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 16.78MB / 28.25MB 2.8s
+#10 sha256:08f88a020ab2aa499fe1285c8239510cdb62974eefd970cd5acad5a07137210e 0B / 448B 2.7s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 18.87MB / 28.25MB 2.9s
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 18.87MB / 50.00MB 2.9s
+#10 sha256:08f88a020ab2aa499fe1285c8239510cdb62974eefd970cd5acad5a07137210e 448B / 448B 2.9s done
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 20.97MB / 28.25MB 3.1s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 23.07MB / 28.25MB 3.3s
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 23.07MB / 50.00MB 3.3s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 25.17MB / 28.25MB 3.6s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 27.26MB / 28.25MB 3.8s
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 26.21MB / 50.00MB 3.8s
+#10 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 28.25MB / 28.25MB 4.1s done
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 29.36MB / 50.00MB 4.3s
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 32.51MB / 50.00MB 5.2s
+#10 extracting sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 35.65MB / 50.00MB 5.5s
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 38.80MB / 50.00MB 5.7s
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 41.94MB / 50.00MB 5.9s
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 45.09MB / 50.00MB 6.1s
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 48.23MB / 50.00MB 6.3s
+#10 sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 50.00MB / 50.00MB 6.5s done
+#10 ...
+
+#11 [server 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0
+#11 resolve mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0 0.2s done
+#11 sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0 1.08kB / 1.08kB done
+#11 sha256:ab41a603bcdce28563e4cca6b9f010c3a8663eea9a0020d7591a180c8f6a81ca 2.42kB / 2.42kB done
+#11 sha256:25d55b2b48a64d9b91ae6504f78ed8d11d6e397982302335510885f3fa87675a 6.02kB / 6.02kB done
+#11 sha256:a3629ac5b9f4680dc2032439ff2354e73b06aecc2e68f0035a2d7c001c8b4114 29.73MB / 29.73MB 8.0s done
+#11 sha256:a0e678b69a502bed8bb789593ac9bff3d5ae8cbe1a2ca76954687ad00bf09cd4 16.82MB / 16.82MB 8.3s done
+#11 sha256:adcf1a536818154d75d15cd6eb1b620b5c1ab9b17a43323ef887e4dd59d1952b 3.53kB / 3.53kB 7.0s done
+#11 sha256:1c5fa9a8c920fa3fbb456ca3b94a20d5a0e0350e5c1087e1140c1e21d29d4374 9.44MB / 36.63MB 9.7s
+#11 sha256:3d8a424e13bf4cb40ee73044f8bd2f44189d9280d61d6a8fe605a0fd7f7108ef 153B / 153B 8.5s done
+#11 sha256:69e94b0d5b520c08669042eeb07e786dc897c20a3e058e45d41f870a4803400c 2.10MB / 12.76MB 9.7s
+#11 sha256:be870c7c825933c2d5258b83b05c42a46fcbd7f66436214fbde9a8acc696b4ea 3.15MB / 23.60MB 9.7s
+#11 extracting sha256:a3629ac5b9f4680dc2032439ff2354e73b06aecc2e68f0035a2d7c001c8b4114 0.9s
+#11 ...
+
+#10 [client 1/7] FROM docker.io/library/node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+#10 ...
+
+#12 [runtime 2/4] WORKDIR /app
+#12 ...
+
+#10 [client 1/7] FROM docker.io/library/node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+#10 extracting sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 5.1s
+#10 extracting sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 10.3s
+#10 ...
+
+#11 [server 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0
+#11 sha256:1c5fa9a8c920fa3fbb456ca3b94a20d5a0e0350e5c1087e1140c1e21d29d4374 23.07MB / 36.63MB 16.2s
+#11 sha256:69e94b0d5b520c08669042eeb07e786dc897c20a3e058e45d41f870a4803400c 10.49MB / 12.76MB 16.2s
+#11 sha256:be870c7c825933c2d5258b83b05c42a46fcbd7f66436214fbde9a8acc696b4ea 23.60MB / 23.60MB 13.8s done
+#11 extracting sha256:a3629ac5b9f4680dc2032439ff2354e73b06aecc2e68f0035a2d7c001c8b4114 7.1s
+#11 sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 6.29MB / 188.41MB 16.2s
+#11 sha256:69e94b0d5b520c08669042eeb07e786dc897c20a3e058e45d41f870a4803400c 11.53MB / 12.76MB 17.4s
+#11 sha256:1c5fa9a8c920fa3fbb456ca3b94a20d5a0e0350e5c1087e1140c1e21d29d4374 25.17MB / 36.63MB 17.6s
+#11 sha256:1c5fa9a8c920fa3fbb456ca3b94a20d5a0e0350e5c1087e1140c1e21d29d4374 27.26MB / 36.63MB 18.4s
+#11 sha256:69e94b0d5b520c08669042eeb07e786dc897c20a3e058e45d41f870a4803400c 12.76MB / 12.76MB 18.4s
+#11 sha256:69e94b0d5b520c08669042eeb07e786dc897c20a3e058e45d41f870a4803400c 12.76MB / 12.76MB 18.5s done
+#11 sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 15.73MB / 188.41MB 19.3s
+#11 sha256:d6bf5febb07d49bfcb9fa4f0e9ccaf803a47fe7abe12b9694148f84fba5ea42f 0B / 492B 19.3s
+#11 sha256:d6bf5febb07d49bfcb9fa4f0e9ccaf803a47fe7abe12b9694148f84fba5ea42f 492B / 492B 19.7s
+#11 sha256:d6bf5febb07d49bfcb9fa4f0e9ccaf803a47fe7abe12b9694148f84fba5ea42f 492B / 492B 19.9s done
+#11 sha256:1c5fa9a8c920fa3fbb456ca3b94a20d5a0e0350e5c1087e1140c1e21d29d4374 29.36MB / 36.63MB 20.1s
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 0B / 17.60MB 20.1s
+#11 sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 25.17MB / 188.41MB 20.7s
+#11 extracting sha256:a3629ac5b9f4680dc2032439ff2354e73b06aecc2e68f0035a2d7c001c8b4114 12.4s
+#11 sha256:1c5fa9a8c920fa3fbb456ca3b94a20d5a0e0350e5c1087e1140c1e21d29d4374 31.46MB / 36.63MB 21.4s
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 1.05MB / 17.60MB 21.4s
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 2.10MB / 17.60MB 21.7s
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 3.15MB / 17.60MB 21.9s
+#11 sha256:1c5fa9a8c920fa3fbb456ca3b94a20d5a0e0350e5c1087e1140c1e21d29d4374 33.55MB / 36.63MB 22.4s
+#11 sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 34.60MB / 188.41MB 22.4s
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 4.19MB / 17.60MB 22.4s
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 5.24MB / 17.60MB 22.6s
+#11 sha256:1c5fa9a8c920fa3fbb456ca3b94a20d5a0e0350e5c1087e1140c1e21d29d4374 35.65MB / 36.63MB 23.4s
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 6.29MB / 17.60MB 23.4s
+#11 sha256:1c5fa9a8c920fa3fbb456ca3b94a20d5a0e0350e5c1087e1140c1e21d29d4374 36.63MB / 36.63MB 23.6s done
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 8.39MB / 17.60MB 23.8s
+#11 sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 44.04MB / 188.41MB 23.9s
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 9.44MB / 17.60MB 23.9s
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 10.49MB / 17.60MB 24.0s
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 12.58MB / 17.60MB 24.2s
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 13.63MB / 17.60MB 24.4s
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 14.68MB / 17.60MB 24.6s
+#11 sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 54.53MB / 188.41MB 24.8s
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 16.78MB / 17.60MB 24.8s
+#11 sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 17.60MB / 17.60MB 24.9s done
+#11 sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 63.96MB / 188.41MB 26.1s
+#11 extracting sha256:a3629ac5b9f4680dc2032439ff2354e73b06aecc2e68f0035a2d7c001c8b4114 17.5s
+#11 ...
+
+#10 [client 1/7] FROM docker.io/library/node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+#10 extracting sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 21.1s
+#10 ...
+
+#7 [bun 1/1] FROM docker.io/oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8
+#7 sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 14.68MB / 49.41MB 26.3s
+#7 sha256:092667d37775034662cbd35bee682778c2c2a8877378b0a94bb96bd2454bdd2b 1.05MB / 5.95MB 26.3s
+#7 sha256:092667d37775034662cbd35bee682778c2c2a8877378b0a94bb96bd2454bdd2b 3.15MB / 5.95MB 26.5s
+#7 sha256:092667d37775034662cbd35bee682778c2c2a8877378b0a94bb96bd2454bdd2b 4.19MB / 5.95MB 26.7s
+#7 sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 18.87MB / 49.41MB 27.3s
+#7 sha256:092667d37775034662cbd35bee682778c2c2a8877378b0a94bb96bd2454bdd2b 5.95MB / 5.95MB 27.3s
+#7 sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 22.02MB / 49.41MB 27.7s
+#7 sha256:092667d37775034662cbd35bee682778c2c2a8877378b0a94bb96bd2454bdd2b 5.95MB / 5.95MB 27.3s done
+#7 sha256:2521d7517d7e48aad4768daf7edc23a957c53fb8b5da02e63322df7069cfe978 0B / 294B 27.8s
+#7 sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 26.21MB / 49.41MB 28.0s
+#7 sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 29.36MB / 49.41MB 28.2s
+#7 sha256:2521d7517d7e48aad4768daf7edc23a957c53fb8b5da02e63322df7069cfe978 294B / 294B 28.3s
+#7 sha256:2521d7517d7e48aad4768daf7edc23a957c53fb8b5da02e63322df7069cfe978 294B / 294B 28.4s done
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 0B / 81.72MB 28.5s
+#7 sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 32.51MB / 49.41MB 28.5s
+#7 sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 35.65MB / 49.41MB 28.9s
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 5.24MB / 81.72MB 29.8s
+#7 sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 38.80MB / 49.41MB 29.9s
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 9.44MB / 81.72MB 30.3s
+#7 sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 41.94MB / 49.41MB 31.6s
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 14.68MB / 81.72MB 31.6s
+#7 sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 45.09MB / 49.41MB 32.3s
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 18.87MB / 81.72MB 32.4s
+#7 sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 48.23MB / 49.41MB 33.0s
+#7 sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 49.41MB / 49.41MB 33.1s done
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 23.07MB / 81.72MB 33.1s
+#7 sha256:2b41a7d92aaab99db452acdd015a75b22af91fb2d01a635b371602da5a1f7c19 0B / 183B 33.1s
+#7 sha256:2b41a7d92aaab99db452acdd015a75b22af91fb2d01a635b371602da5a1f7c19 183B / 183B 33.6s done
+#7 sha256:715c85c89392e9e64c64e1ef1675e51139620fbe0278814d103c9ce76938e9db 0B / 3.40kB 33.7s
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 27.26MB / 81.72MB 34.0s
+#7 sha256:715c85c89392e9e64c64e1ef1675e51139620fbe0278814d103c9ce76938e9db 3.40kB / 3.40kB 34.1s done
+#7 extracting sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448
+#7 sha256:f103ef7fedc75eb479337b71b46f37a08c45165f9bf444e7e05cd9cc044836a0 0B / 137B 34.3s
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 32.51MB / 81.72MB 34.6s
+#7 sha256:f103ef7fedc75eb479337b71b46f37a08c45165f9bf444e7e05cd9cc044836a0 137B / 137B 34.5s done
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 37.75MB / 81.72MB 35.2s
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 42.99MB / 81.72MB 35.6s
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 48.23MB / 81.72MB 36.1s
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 52.43MB / 81.72MB 36.6s
+#7 ...
+
+#11 [server 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0
+#11 extracting sha256:a3629ac5b9f4680dc2032439ff2354e73b06aecc2e68f0035a2d7c001c8b4114 23.3s
+#11 sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 103.81MB / 188.41MB 36.6s
+#11 ...
+
+#7 [bun 1/1] FROM docker.io/oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 56.62MB / 81.72MB 37.1s
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 60.82MB / 81.72MB 37.5s
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 65.01MB / 81.72MB 37.8s
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 69.21MB / 81.72MB 38.2s
+#7 ...
+
+#10 [client 1/7] FROM docker.io/library/node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+#10 extracting sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 29.4s
+#10 ...
+
+#7 [bun 1/1] FROM docker.io/oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 74.45MB / 81.72MB 38.7s
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 78.64MB / 81.72MB 39.0s
+#7 sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 81.72MB / 81.72MB 39.4s done
+#7 extracting sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 5.3s
+#7 ...
+
+#12 [runtime 2/4] WORKDIR /app
+#12 DONE 42.7s
+
+#11 [server 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0
+#11 extracting sha256:a3629ac5b9f4680dc2032439ff2354e73b06aecc2e68f0035a2d7c001c8b4114 34.1s
+#11 sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 188.41MB / 188.41MB 42.5s done
+#11 extracting sha256:a3629ac5b9f4680dc2032439ff2354e73b06aecc2e68f0035a2d7c001c8b4114 34.5s done
+#11 ...
+
+#7 [bun 1/1] FROM docker.io/oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8
+#7 extracting sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 10.4s
+#7 ...
+
+#10 [client 1/7] FROM docker.io/library/node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+#10 extracting sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 37.4s done
+#10 extracting sha256:a76610da949385a14f92836dcb9219d93795bf95be19e838f824337ce93202fd done
+#10 extracting sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 1.5s
+#10 ...
+
+#11 [server 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0
+#11 extracting sha256:a0e678b69a502bed8bb789593ac9bff3d5ae8cbe1a2ca76954687ad00bf09cd4 3.5s
+#11 extracting sha256:a0e678b69a502bed8bb789593ac9bff3d5ae8cbe1a2ca76954687ad00bf09cd4 3.9s done
+#11 extracting sha256:adcf1a536818154d75d15cd6eb1b620b5c1ab9b17a43323ef887e4dd59d1952b done
+#11 ...
+
+#10 [client 1/7] FROM docker.io/library/node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+#10 extracting sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 6.6s
+#10 extracting sha256:3a21b1da1e879122821b091554e5218090a8978a64b42721cc9612e65ef243e4 9.6s done
+#10 extracting sha256:9fb583cfce918342f95eb37ced36585d1e619d57753d5866acdebc7b86930e02
+#10 ...
+
+#11 [server 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0
+#11 extracting sha256:1c5fa9a8c920fa3fbb456ca3b94a20d5a0e0350e5c1087e1140c1e21d29d4374
+#11 ...
+
+#7 [bun 1/1] FROM docker.io/oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8
+#7 extracting sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 16.7s done
+#7 extracting sha256:092667d37775034662cbd35bee682778c2c2a8877378b0a94bb96bd2454bdd2b 7.5s done
+#7 extracting sha256:2521d7517d7e48aad4768daf7edc23a957c53fb8b5da02e63322df7069cfe978 done
+#7 ...
+
+#11 [server 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0
+#11 extracting sha256:1c5fa9a8c920fa3fbb456ca3b94a20d5a0e0350e5c1087e1140c1e21d29d4374 5.1s
+#11 extracting sha256:1c5fa9a8c920fa3fbb456ca3b94a20d5a0e0350e5c1087e1140c1e21d29d4374 5.8s done
+#11 ...
+
+#10 [client 1/7] FROM docker.io/library/node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+#10 extracting sha256:9fb583cfce918342f95eb37ced36585d1e619d57753d5866acdebc7b86930e02 9.5s
+#10 extracting sha256:9fb583cfce918342f95eb37ced36585d1e619d57753d5866acdebc7b86930e02 9.8s done
+#10 extracting sha256:08f88a020ab2aa499fe1285c8239510cdb62974eefd970cd5acad5a07137210e
+#10 extracting sha256:08f88a020ab2aa499fe1285c8239510cdb62974eefd970cd5acad5a07137210e done
+#10 DONE 73.3s
+
+#7 [bun 1/1] FROM docker.io/oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8
+#7 extracting sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 4.0s
+#7 extracting sha256:f8f9a011f129951d25d5980bca4dc1347bfc11364774ba148c814207277f9ad5 6.3s done
+#7 extracting sha256:2b41a7d92aaab99db452acdd015a75b22af91fb2d01a635b371602da5a1f7c19 done
+#7 ...
+
+#11 [server 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0
+#11 extracting sha256:3d8a424e13bf4cb40ee73044f8bd2f44189d9280d61d6a8fe605a0fd7f7108ef done
+#11 extracting sha256:69e94b0d5b520c08669042eeb07e786dc897c20a3e058e45d41f870a4803400c 4.5s done
+#11 extracting sha256:be870c7c825933c2d5258b83b05c42a46fcbd7f66436214fbde9a8acc696b4ea
+#11 ...
+
+#7 [bun 1/1] FROM docker.io/oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8
+#7 extracting sha256:715c85c89392e9e64c64e1ef1675e51139620fbe0278814d103c9ce76938e9db done
+#7 extracting sha256:f103ef7fedc75eb479337b71b46f37a08c45165f9bf444e7e05cd9cc044836a0 done
+#7 ...
+
+#11 [server 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0
+#11 extracting sha256:be870c7c825933c2d5258b83b05c42a46fcbd7f66436214fbde9a8acc696b4ea 5.9s done
+#11 ...
+
+#7 [bun 1/1] FROM docker.io/oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8
+#7 DONE 90.1s
+
+#11 [server 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0
+#11 extracting sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf
+#11 extracting sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 5.1s
+#11 extracting sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 10.2s
+#11 ...
+
+#13 [client 2/7] COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+#13 DONE 9.6s
+
+#11 [server 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0
+#11 ...
+
+#14 [client 3/7] WORKDIR /src
+#14 ...
+
+#11 [server 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0
+#11 extracting sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 16.5s
+#11 ...
+
+#14 [client 3/7] WORKDIR /src
+#14 DONE 6.6s
+
+#15 [client 4/7] COPY . .
+#15 DONE 4.4s
+
+#11 [server 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.101@sha256:5504edd1267dd4deab3443f960cfab219249c8bd935fbcc358f1c24aeae23fe0
+#11 extracting sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 22.5s
+#11 extracting sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 27.6s
+#11 extracting sha256:51fa33947a6c0193150100952cdeb2689c1bbf62bddb8b4afa6a2efc861309bf 29.5s done
+#11 extracting sha256:d6bf5febb07d49bfcb9fa4f0e9ccaf803a47fe7abe12b9694148f84fba5ea42f
+#11 extracting sha256:d6bf5febb07d49bfcb9fa4f0e9ccaf803a47fe7abe12b9694148f84fba5ea42f done
+#11 extracting sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593
+#11 extracting sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 12.0s
+#11 extracting sha256:56a8ef05a4aba64c83935b39369aab95c1a7b25cab8d5287fc46aa0d107f1593 14.8s done
+#11 DONE 149.1s
+
+#16 [server 2/4] WORKDIR /src
+#16 DONE 9.0s
+
+#17 [server 3/4] COPY . .
+#17 DONE 7.9s
+
+#18 [server 4/4] RUN --mount=type=secret,id=proxy_ca,required=true SSL_CERT_FILE=/run/secrets/proxy_ca dotnet publish samples/Shalimar.Crm/Shalimar.Crm.csproj -c Release -o /app
+#18 9.922   Determining projects to restore...
+#18 14.63   Restored /src/src/Shalimar.Runtime/Shalimar.Runtime.csproj (in 617 ms).
+#18 14.66   Restored /src/src/Shalimar.Vite/Shalimar.Vite.csproj (in 665 ms).
+#18 23.28   Restored /src/samples/Shalimar.Crm/Shalimar.Crm.csproj (in 9.37 sec).
+#18 23.48   Restored /src/src/Shalimar.MSBuildTasks/Shalimar.MSBuildTasks.csproj (in 9.58 sec).
+#18 23.96   Restored /src/src/Shalimar.SourceGenerator/Shalimar.SourceGenerator.csproj (in 10.04 sec).
+#18 23.97   Restored /src/src/Shalimar.RoslynAnalyzer/Shalimar.RoslynAnalyzer.csproj (in 9.33 sec).
+#18 39.55   Shalimar.Runtime -> /src/src/Shalimar.Runtime/bin/Release/net10.0/Shalimar.Runtime.dll
+#18 40.71   Shalimar.Vite -> /src/src/Shalimar.Vite/bin/Release/net10.0/Shalimar.Vite.dll
+#18 42.71   Shalimar.RoslynAnalyzer -> /src/src/Shalimar.RoslynAnalyzer/bin/Release/netstandard2.0/Shalimar.RoslynAnalyzer.dll
+#18 43.02   Shalimar.SourceGenerator -> /src/src/Shalimar.SourceGenerator/bin/Release/netstandard2.0/Shalimar.SourceGenerator.dll
+#18 43.81   Shalimar.MSBuildTasks -> /src/src/Shalimar.MSBuildTasks/bin/Release/netstandard2.0/Shalimar.MSBuildTasks.dll
+#18 47.57   Shalimar.Crm -> /src/samples/Shalimar.Crm/bin/Release/net10.0/Shalimar.Crm.dll
+#18 47.68   Shalimar.Crm -> /app/
+#18 DONE 47.9s
+
+#19 [runtime 3/4] COPY --from=server /app .
+#19 DONE 5.0s
+
+#20 [client 5/7] COPY --from=server /src/samples/Shalimar.Crm/Generated ./samples/Shalimar.Crm/Generated
+#20 DONE 5.1s
+
+#21 [client 6/7] RUN --mount=type=secret,id=proxy_ca,required=true NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca bun install --frozen-lockfile
+#21 2.633 bun install v1.5.0 (9749a871a)
+#21 3.640 
+#21 3.640 + @tanstack/react-router@1.172.1
+#21 3.640 + @tanstack/virtual-file-routes@1.162.1
+#21 3.640 + typescript@5.9.3
+#21 3.640 
+#21 3.640 17 packages installed [1005.00ms]
+#21 DONE 3.7s
+
+#22 [client 7/7] RUN --mount=type=secret,id=proxy_ca,required=true cd samples/Shalimar.Crm && NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca bun install --frozen-lockfile && bun run build
+#22 1.438 bun install v1.5.0 (9749a871a)
+#22 3.899 
+#22 3.899 + @tailwindcss/vite@4.1.18
+#22 3.899 + @tanstack/router-plugin@1.170.3
+#22 3.899 + @tanstack/virtual-file-routes@1.162.1
+#22 3.899 + @types/node@22.10.5
+#22 3.899 + @types/react@19.2.7
+#22 3.899 + @types/react-dom@19.2.3
+#22 3.899 + @vitejs/plugin-react@4.7.0
+#22 3.899 + tailwindcss@4.1.18
+#22 3.899 + typescript@5.9.3
+#22 3.899 + vite@6.4.1
+#22 3.899 + @fontsource-variable/inter@5.2.8
+#22 3.899 + @tanstack/react-router@1.172.1
+#22 3.899 + lucide-react@0.468.0
+#22 3.899 + react@19.2.3
+#22 3.899 + react-dom@19.2.3
+#22 3.899 
+#22 3.899 110 packages installed [2.46s]
+#22 3.926 $ vite build && tsc --noEmit
+#22 5.733 vite v6.4.1 building for production...
+#22 5.891 transforming...
+#22 11.85 ✓ 1708 modules transformed.
+#22 12.55 rendering chunks...
+#22 12.58 computing gzip size...
+#22 12.61 wwwroot/dist/.vite/manifest.json                                     2.36 kB │ gzip:   0.41 kB
+#22 12.61 wwwroot/dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2     10.25 kB
+#22 12.61 wwwroot/dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2      11.23 kB
+#22 12.61 wwwroot/dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2       18.75 kB
+#22 12.62 wwwroot/dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2          19.00 kB
+#22 12.62 wwwroot/dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2   25.96 kB
+#22 12.62 wwwroot/dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2          48.26 kB
+#22 12.62 wwwroot/dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2      85.07 kB
+#22 12.62 wwwroot/dist/assets/main-C2KSIkuT.css                               39.60 kB │ gzip:   9.12 kB
+#22 12.62 wwwroot/dist/assets/main-CHeDlH1A.js                               402.96 kB │ gzip: 121.53 kB
+#22 12.62 ✓ built in 6.77s
+#22 DONE 22.5s
+
+#23 [runtime 4/4] COPY --from=client /src/samples/Shalimar.Crm/wwwroot/dist ./wwwroot/dist
+#23 DONE 3.3s
+
+#24 exporting to image
+#24 exporting layers
+#24 exporting layers 1.7s done
+#24 writing image sha256:add2cb5bd59a4ebe58c352e54f4ca4e0d6ee4a3926480aa74c88c5bec431fc7f done
+#24 naming to docker.io/library/shalimar-crm:storage-fix done
+#24 DONE 1.7s

@@ -4,7 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Shalimar is a .NET 10 + React framework. ASP.NET serves the HTML shell, production assets, and navigation data through the same component endpoints; React renders the UI in the browser. The contract compiler derives TypeScript JSON types, application context, URL helpers, and route metadata from C# declarations. It does not generate React components, hooks, Zod schemas, forms, mutations, or subscriptions yet.
+Shalimar is a .NET 10 + React framework. ASP.NET serves the HTML shell, production assets, and navigation data through the same component endpoints; React renders the UI in the browser. The contract compiler derives TypeScript JSON types, application context, URL helpers, and route metadata from C# declarations. It also compiles typed mutation inputs, results, paths, and runtime validation schemas. It does not generate React components, hooks, Zod schemas, forms, or subscriptions.
+
+Application domains must use meaningful C# types: enums for closed choices,
+Guid for identifiers, DateOnly for dates, and Uri for URLs. Use the strict
+ShalimarEnumConverter when generated contracts must remain finite in both directions.
+Business validation uses FluentValidation RuleFor/RuleForEach expressions; do not
+replace property references with handwritten field-name strings or recreate a
+string-based validation DSL. Client domain types come from generated contracts.
 
 Read [the support profile](docs/contracts.md) and [compiler architecture](docs/compiler-architecture.md) before extending contract behavior. Unsupported contracts must fail explicitly and suppress every artifact.
 

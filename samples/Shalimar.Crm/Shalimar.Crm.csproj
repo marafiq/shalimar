@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    <ShalimarTasksAssembly>$(MSBuildThisFileDirectory)../../src/Shalimar.MSBuildTasks/bin/$(Configuration)/netstandard2.0/Shalimar.MSBuildTasks.dll</ShalimarTasksAssembly>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <ProjectReference Include="../../src/Shalimar.Runtime/Shalimar.Runtime.csproj" />
+    <ProjectReference Include="../../src/Shalimar.Vite/Shalimar.Vite.csproj" />
+    <ProjectReference Include="../../src/Shalimar.SourceGenerator/Shalimar.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/Shalimar.RoslynAnalyzer/Shalimar.RoslynAnalyzer.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/Shalimar.MSBuildTasks/Shalimar.MSBuildTasks.csproj" ReferenceOutputAssembly="false" />
+    <Content Remove="node_modules/**;tests/**" />
+    <None Remove="node_modules/**" />
+    <!-- The SDK excludes dot-directories from its default content glob. -->
+    <Content Include="wwwroot/dist/.vite/manifest.json" Condition="Exists('wwwroot/dist/.vite/manifest.json')" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Import Project="../../src/Shalimar.MSBuildTasks/build/Shalimar.MSBuildTasks.targets" />
+</Project>

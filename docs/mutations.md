@@ -75,6 +75,12 @@ including case-insensitive names and comma combinations. Their input type is
 `string | number` when integer values are allowed; STJ validates the value.
 Output contracts retain their canonical enum literals.
 
+Use `[JsonConverter(typeof(ShalimarEnumConverter<TEnum>))]` for a closed domain.
+The compiler emits exact declared-name unions in both directions and uses the same
+literals in the generated runtime input schema. The strict converter rejects numeric
+fallback, case folding, whitespace, and comma combinations. Flags, aliases, empty
+enums, and custom JSON member names are unsupported and suppress all artifacts.
+
 **Omission and null are different.** A non-required setter may be omitted and retain
 its constructor/initializer default, including null. Use C# `required`,
 `JsonRequired`, or a required constructor parameter when a field must be supplied.

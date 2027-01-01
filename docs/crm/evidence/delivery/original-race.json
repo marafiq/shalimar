@@ -1,0 +1,28 @@
+{
+  "name": "Meridian accessibility audit",
+  "stage": "Lead",
+  "afterSecond": {
+    "id": "00000004-0000-0000-0000-000000000014",
+    "name": "Meridian accessibility audit REVIEW LATEST",
+    "companyId": "00000002-0000-0000-0000-000000000003",
+    "contactId": "00000003-0000-0000-0000-000000000013",
+    "stage": "Negotiation",
+    "ownerId": "00000001-0000-0000-0000-000000000003",
+    "closeDate": "2026-06-25",
+    "notes": "Purchase order expected this week.",
+    "value": 16500,
+    "probability": 90
+  },
+  "afterFirst": {
+    "id": "00000004-0000-0000-0000-000000000014",
+    "name": "Meridian accessibility audit",
+    "companyId": "00000002-0000-0000-0000-000000000003",
+    "contactId": "00000003-0000-0000-0000-000000000013",
+    "stage": "Lead",
+    "ownerId": "00000001-0000-0000-0000-000000000003",
+    "closeDate": "2026-06-25",
+    "notes": "Purchase order expected this week.",
+    "value": 16500,
+    "probability": 20
+  }
+}

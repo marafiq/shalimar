@@ -1,0 +1,28 @@
+PASS ulong extremes, Unicode, keyword, nullable property converter, dictionary round trip
+PASS property converter rejects numeric token
+PASS unsigned undefined enum output rejects
+PASS property nullable converter null round trip
+PASS generated enum schema accepts actual strict serializer output
+PASS generated schema rejects numbers for strict enum values
+PASS required constructor field cannot be omitted: name
+PASS required constructor field cannot be omitted: role
+PASS required constructor field cannot be omitted: notes
+PASS required constructor field cannot be omitted: tags
+PASS required constructor field cannot be omitted: ownerId
+PASS required constructor field cannot be omitted: companyId
+PASS required constructor field cannot be omitted: status
+PASS non-null field rejects null: name
+PASS non-null field rejects null: role
+PASS non-null field rejects null: notes
+PASS non-null field rejects null: tags
+PASS non-null field rejects null: ownerId
+PASS non-null field rejects null: status
+PASS non-null collection elements reject [null]
+PASS non-null collection elements reject ["ok",null]
+PASS nullable relationship permits explicit null
+PASS nested child and collection FluentValidation paths match JSON names
+PASS FluentValidation codes and failures preserved
+PASS async library rules are awaited
+PASS async cancellation propagates
+BOUNDARY OverridePropertyName unsupported: Validation property 'customName' is absent from 'Simple'.
+Completed 26 independent assertions.

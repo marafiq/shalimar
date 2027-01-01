@@ -1,0 +1,171 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - link "Skip to content" [ref=e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - complementary [ref=e5]:
+      - link "Shalimar CRM overview" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - img [ref=e8]
+        - generic [ref=e11]:
+          - text: shalimar
+          - generic [ref=e12]: CRM
+      - button "Workspace details" [ref=e13] [cursor=pointer]:
+        - generic [ref=e14]: P
+        - generic [ref=e15]:
+          - generic [ref=e16]: Persisted cross-tab workspace
+          - generic [ref=e17]: Demo workspace
+        - img [ref=e18]
+      - navigation "Main navigation" [ref=e20]:
+        - paragraph [ref=e21]: Workspace
+        - link "Overview" [ref=e22] [cursor=pointer]:
+          - /url: /
+          - img [ref=e23]
+          - generic [ref=e28]: Overview
+        - link "Contacts" [ref=e29] [cursor=pointer]:
+          - /url: /contacts
+          - img [ref=e30]
+          - generic [ref=e35]: Contacts
+        - link "Companies" [ref=e36] [cursor=pointer]:
+          - /url: /companies
+          - img [ref=e37]
+          - generic [ref=e41]: Companies
+        - link "Pipeline" [ref=e42] [cursor=pointer]:
+          - /url: /pipeline
+          - img [ref=e43]
+          - generic [ref=e47]: Pipeline
+        - link "Tasks 4" [ref=e48] [cursor=pointer]:
+          - /url: /tasks
+          - img [ref=e49]
+          - generic [ref=e52]: Tasks
+          - generic [ref=e53]: "4"
+        - paragraph [ref=e54]: Insights
+        - link "Reports" [ref=e55] [cursor=pointer]:
+          - /url: /reports
+          - img [ref=e56]
+          - generic [ref=e58]: Reports
+        - link "Settings" [ref=e59] [cursor=pointer]:
+          - /url: /settings
+          - img [ref=e60]
+          - generic [ref=e63]: Settings
+      - generic [ref=e64]:
+        - generic [ref=e65]:
+          - generic [ref=e66]: Live demo
+          - paragraph [ref=e68]: Make it your own.
+          - paragraph [ref=e69]: Explore freely. Changes stay in this browser.
+          - button "About this demo" [ref=e70] [cursor=pointer]:
+            - text: About this demo
+            - img [ref=e71]
+        - button "A little help" [ref=e74] [cursor=pointer]:
+          - img [ref=e75]
+          - generic [ref=e78]: A little help
+    - generic [ref=e79]:
+      - banner [ref=e80]:
+        - generic [ref=e82]:
+          - generic [ref=e83]: Workspace
+          - img [ref=e84]
+          - generic [ref=e86]: Settings
+        - generic [ref=e87]:
+          - button "Search workspace" [ref=e88] [cursor=pointer]:
+            - img [ref=e89]
+            - generic [ref=e92]: Search anything…
+            - generic [ref=e93]:
+              - img [ref=e94]
+              - text: K
+          - button "Notifications, 4 due tasks" [ref=e97] [cursor=pointer]:
+            - img [ref=e98]
+          - link "Open profile settings" [ref=e102] [cursor=pointer]:
+            - /url: /settings
+            - generic [ref=e103]: AM
+            - generic [ref=e104]: Alex Morgan
+      - main [ref=e105]:
+        - generic [ref=e106]:
+          - generic [ref=e108]:
+            - paragraph [ref=e109]: WORKSPACE
+            - heading "Make yourself at home" [level=1] [ref=e110]
+            - paragraph [ref=e111]: A few personal touches for the way you work.
+          - generic [ref=e112]:
+            - img [ref=e113]
+            - generic [ref=e115]:
+              - heading "Your browser. Your workspace." [level=2] [ref=e116]
+              - paragraph [ref=e117]: These are browser-local demo preferences. They don't change a shared workspace or create an account. The people and companies in this showcase are fictional.
+          - generic [ref=e118]:
+            - generic [ref=e119]:
+              - generic [ref=e121]:
+                - heading "Workspace & profile" [level=2] [ref=e122]
+                - paragraph [ref=e123]: Choose the names shown in your sidebar and profile menu
+              - generic [ref=e124]:
+                - generic [ref=e125]:
+                  - generic [ref=e126]: AM
+                  - generic [ref=e127]:
+                    - paragraph [ref=e128]: Alex Morgan
+                    - paragraph [ref=e129]: Demo workspace member
+                - generic [ref=e130]:
+                  - generic [ref=e131]:
+                    - text: Workspace name
+                    - textbox "Workspace name" [active] [ref=e132]: Persisted cross-tab workspace
+                  - generic [ref=e133]:
+                    - text: Display name
+                    - textbox "Display name" [ref=e134]: Alex Morgan
+                  - generic [ref=e135]:
+                    - text: Profile email
+                    - textbox "Profile email A local profile label. This demo does not send email." [ref=e136]: alex@acme.example
+                    - generic [ref=e137]: A local profile label. This demo does not send email.
+            - generic [ref=e138]:
+              - generic [ref=e140]:
+                - heading "Your working rhythm" [level=2] [ref=e141]
+                - paragraph [ref=e142]: Keep the view comfortable and the week familiar
+              - generic [ref=e143]:
+                - generic [ref=e144] [cursor=pointer]:
+                  - generic [ref=e145]:
+                    - generic [ref=e146]: Compact contact rows
+                    - generic [ref=e147]: Show more contacts with tighter spacing in the directory.
+                  - checkbox "Compact contact rows Show more contacts with tighter spacing in the directory." [ref=e148]
+                - generic [ref=e149]:
+                  - generic [ref=e150]:
+                    - generic [ref=e151]: Start the week on
+                    - generic [ref=e152]: Used by the “This week” filter on your task list.
+                  - combobox "Start the week on Used by the “This week” filter on your task list." [ref=e153] [cursor=pointer]:
+                    - option "Monday" [selected]
+                    - option "Sunday"
+            - generic [ref=e154]:
+              - status [ref=e155]: Preferences are stored on this device.
+              - generic [ref=e156]:
+                - button "Discard changes" [disabled] [ref=e157]
+                - button "Save preferences" [disabled] [ref=e158]:
+                  - img [ref=e159]
+                  - text: Save preferences
+          - generic [ref=e163]:
+            - generic [ref=e165]:
+              - heading "About this workspace" [level=2] [ref=e166]
+              - paragraph [ref=e167]: A real framework showcase, with a safe place to explore
+            - generic [ref=e168]:
+              - generic [ref=e169]:
+                - img [ref=e170]
+                - paragraph [ref=e174]: 21 contacts · 8 companies
+                - paragraph [ref=e175]: Your changes persist locally between visits.
+              - generic [ref=e176]:
+                - img [ref=e177]
+                - paragraph [ref=e180]: Fictional sample data
+                - paragraph [ref=e181]: "Demo reference date: Jun 18, 2026."
+              - generic [ref=e182]:
+                - img [ref=e183]
+                - paragraph [ref=e186]: Private to this browser
+                - paragraph [ref=e187]: No shared database writes, login, or email sending.
+          - generic [ref=e189]:
+            - generic [ref=e190]:
+              - heading "A fresh start" [level=2] [ref=e191]
+              - paragraph [ref=e192]: Restore the original contacts, companies, deals, tasks, and activity. This removes your local CRM edits. Your display preferences stay as they are.
+            - button "Reset demo data" [ref=e193] [cursor=pointer]:
+              - img [ref=e194]
+              - text: Reset demo data
+      - contentinfo [ref=e197]:
+        - paragraph [ref=e198]: Thoughtful relationships. Meaningful progress.
+        - link "Built with Shalimar" [ref=e199] [cursor=pointer]:
+          - /url: https://github.com/marafiq/shalimar
+          - text: Built with Shalimar
+          - img [ref=e200]
+  - status
+```

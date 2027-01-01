@@ -1,0 +1,6 @@
+Generated/
+wwwroot/dist/
+test-results/
+playwright-report/
+
+.tanstack/

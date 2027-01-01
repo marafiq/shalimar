@@ -1,0 +1,25 @@
+{
+  "name": "shalimar-crm",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build && tsc --noEmit" },
+  "dependencies": {
+    "@tanstack/react-router": "1.172.1",
+    "@fontsource-variable/inter": "5.2.8",
+    "lucide-react": "0.468.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.18",
+    "@tanstack/router-plugin": "1.170.3",
+    "@tanstack/virtual-file-routes": "1.162.1",
+    "@types/node": "22.10.5",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "4.7.0",
+    "tailwindcss": "4.1.18",
+    "typescript": "5.9.3",
+    "vite": "6.4.1"
+  }
+}

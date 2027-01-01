@@ -84,7 +84,7 @@ internal sealed partial class TypeContractCompiler
         if (type.TypeKind is TypeKind.Dynamic or TypeKind.Error or TypeKind.TypeParameter or TypeKind.Pointer or TypeKind.FunctionPointer)
             return Fail(type, location, "the type must be a closed, statically known JSON contract");
         var converter = Attribute(type, "JsonConverterAttribute");
-        if (converter != null && !IsStringEnumConverter(converter, type))
+        if (converter != null && !IsStringEnumConverter(converter, type) && !IsStrictEnumConverter(converter, type))
             return Fail(type, location, "custom JSON converters require an explicit wire contract and are not inferred");
         switch (type.SpecialType)
         {
@@ -113,7 +113,7 @@ internal sealed partial class TypeContractCompiler
         if (named.IsUnboundGenericType || named.IsRefLikeType || named.IsTupleType || named.IsAnonymousType)
             return Fail(type, location, "use a named, closed DTO instead of an open generic, ref struct, tuple, or anonymous type");
         if (named.TypeKind == TypeKind.Delegate) return Fail(type, location, "delegates cannot be serialized");
-        if (named.TypeKind == TypeKind.Enum) return Enum(named, converter != null, location);
+        if (named.TypeKind == TypeKind.Enum) return Enum(named, converter, location);
         if (Attribute(type, "JsonNumberHandlingAttribute") != null)
             return Fail(type, location, "type-level JsonNumberHandling changes nested wire values; apply supported handling to individual numeric properties");
         if (_input && (Attribute(named, "JsonObjectCreationHandlingAttribute") != null || Attribute(named, "JsonUnmappedMemberHandlingAttribute") != null))
@@ -128,7 +128,7 @@ internal sealed partial class TypeContractCompiler
         if (dictionary != null)
         {
             if (_input && !InputCollectionSupported(named, dictionary: true)) return Fail(type, location, "dictionary type is not constructible by the fixed input serializer");
-            if (!DictionaryKeySupported(dictionary.TypeArguments[0])) return Fail(type, location, "dictionary keys need a built-in JSON property-name converter");
+            if (!DictionaryKeySupported(dictionary.TypeArguments[0], location)) return Fail(type, location, "dictionary keys need a built-in JSON property-name converter");
             return new WireMap(Resolve(dictionary.TypeArguments[1], location));
         }
         var enumerable = FindGeneric(named, "System.Collections.Generic.IEnumerable<T>");
@@ -196,7 +196,7 @@ internal sealed partial class TypeContractCompiler
         var dictionary = FindGeneric(type, "System.Collections.Generic.IDictionary<TKey, TValue>") ?? FindGeneric(type, "System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>");
         if (dictionary != null)
         {
-            if (!DictionaryKeySupported(dictionary.TypeArguments[0])) return Fail(type, location, "dictionary keys need a built-in JSON property-name converter");
+            if (!DictionaryKeySupported(dictionary.TypeArguments[0], location)) return Fail(type, location, "dictionary keys need a built-in JSON property-name converter");
             var value = Resolve(dictionary.TypeArguments[1], location);
             if (_input && !InputCollectionSupported(type, dictionary: true)) Fail(type, location, "polymorphic dictionary type is not constructible");
             if (_input && tag != null)
@@ -282,9 +282,9 @@ internal sealed partial class TypeContractCompiler
             WireType tsType;
             if (converter != null)
             {
-                if (IsStringEnumConverter(converter, actualType) && actualType is INamedTypeSymbol enumType)
+                if ((IsStringEnumConverter(converter, actualType) || IsStrictEnumConverter(converter, actualType)) && actualType is INamedTypeSymbol enumType)
                 {
-                    tsType = StringEnumValues(enumType, member.Locations.FirstOrDefault() ?? location);
+                    tsType = EnumConverterValues(enumType, converter, member.Locations.FirstOrDefault() ?? location);
                     if (!SymbolEqualityComparer.Default.Equals(actualType, memberType)) tsType = tsType.Nullable();
                 }
                 else tsType = Fail(memberType, member.Locations.FirstOrDefault() ?? location, "custom property converters require an explicit wire contract");
@@ -304,14 +304,14 @@ internal sealed partial class TypeContractCompiler
         return new WireObject(members);
     }
 
-    private WireType Enum(INamedTypeSymbol type, bool strings, Location location)
+    private WireType Enum(INamedTypeSymbol type, AttributeData? converter, Location location)
     {
         if (_names.TryGetValue(type, out var name)) return new WireReference(name);
         name = Name(type);
         if (!RegisterName(type, name, location)) return WireType.Never;
         _names.Add(type, name);
-        // Numeric enums accept unnamed values; string converters allow integer fallback by default.
-        _declarations[name] = new WireDeclaration(name, strings ? StringEnumValues(type, location) : WireType.Number);
+        // Unattributed enums use numeric wire values; each verified converter owns its contract.
+        _declarations[name] = new WireDeclaration(name, converter == null ? WireType.Number : EnumConverterValues(type, converter, location));
         return new WireReference(name);
     }
 
@@ -374,7 +374,10 @@ internal sealed partial class TypeContractCompiler
     }
     private IEnumerable<INamedTypeSymbol> Hierarchy(INamedTypeSymbol type)
     { for (var current = type; current != null && current.SpecialType != SpecialType.System_Object; current = current.BaseType) { _cancellationToken.ThrowIfCancellationRequested(); yield return current; } }
-    private bool DictionaryKeySupported(ITypeSymbol key) => Attribute(key, "JsonConverterAttribute") == null && (key.TypeKind == TypeKind.Enum || key.SpecialType is SpecialType.System_String or SpecialType.System_Char or SpecialType.System_Boolean or SpecialType.System_Byte or SpecialType.System_SByte or SpecialType.System_Int16 or SpecialType.System_UInt16 or SpecialType.System_Int32 or SpecialType.System_UInt32 or SpecialType.System_Int64 or SpecialType.System_UInt64 or SpecialType.System_Single or SpecialType.System_Double or SpecialType.System_Decimal || key.ToDisplayString() is "System.Guid" or "System.DateTime" or "System.DateTimeOffset" or "System.TimeSpan" or "System.Version");
+    private bool DictionaryKeySupported(ITypeSymbol key, Location location) =>
+        Attribute(key, "JsonConverterAttribute") is AttributeData converter && IsStrictEnumConverter(converter, key) && key is INamedTypeSymbol enumeration
+            ? !ReferenceEquals(StrictEnumValues(enumeration, location), WireType.Never)
+            : Attribute(key, "JsonConverterAttribute") == null && (key.TypeKind == TypeKind.Enum || key.SpecialType is SpecialType.System_String or SpecialType.System_Char or SpecialType.System_Boolean or SpecialType.System_Byte or SpecialType.System_SByte or SpecialType.System_Int16 or SpecialType.System_UInt16 or SpecialType.System_Int32 or SpecialType.System_UInt32 or SpecialType.System_Int64 or SpecialType.System_UInt64 or SpecialType.System_Single or SpecialType.System_Double or SpecialType.System_Decimal || key.ToDisplayString() is "System.Guid" or "System.DateTime" or "System.DateTimeOffset" or "System.TimeSpan" or "System.Version");
     private string WireName(ISymbol member) => Attribute(member, "JsonPropertyNameAttribute")?.ConstructorArguments.FirstOrDefault().Value as string ?? CamelCase(member.Name);
     private bool HasWireProperty(INamedTypeSymbol type, string name) => Hierarchy(type).SelectMany(t => t.GetMembers()).OfType<IPropertySymbol>().Any(p => WireName(p) == name);
     private WireType Fail(ITypeSymbol type, Location location, string message)

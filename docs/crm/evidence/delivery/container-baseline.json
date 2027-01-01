@@ -1,0 +1,127 @@
+{
+  "scope": "baseline image before final focus-fix rebuild",
+  "imageId": "sha256:4e728e4e6b3f11596324590ed2b76490bc754541ccd838a82546cb4474b7f586",
+  "containerUser": "1654",
+  "runtimeId": "uid=1654(app) gid=1654(app) groups=1654(app)",
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 27,
+      "sha256": "e14c86515b8b9ec61479ab815431d93c554f83181bbf21431582e41ab20ca14c"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27493,
+      "sha256": "95b202d24bba3cef0675b95672f447ee8b3b83cce74575008e68e43c47b07292"
+    },
+    {
+      "path": "/contacts",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27500,
+      "sha256": "74dbafd6dae8b04ac270dd59df2fcbc8c9f296be4fd9701ff4110edc4c8ea452"
+    },
+    {
+      "path": "/companies",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27504,
+      "sha256": "1e5a0152fd21a6f72e0e29f6f668909631c91fee45f4f07f124d1b54ffdbd815"
+    },
+    {
+      "path": "/pipeline",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27500,
+      "sha256": "44636199825d0fcf21f5858e3309c54fdc14ebec40013036a4fc55604179db29"
+    },
+    {
+      "path": "/tasks",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27488,
+      "sha256": "9544b768f8869216dd83b3a3ff27833d4c5b2bd4e64ba11f912df69429415508"
+    },
+    {
+      "path": "/reports",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27496,
+      "sha256": "7abcfea845f2f9b7d241b18d78062d1457a0f805d6a8930529aedf40acf422a2"
+    },
+    {
+      "path": "/settings",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27500,
+      "sha256": "3a4c617242cd1e2ea09cb34b74623029d368d4a051ab3f0574458faced3bc426"
+    },
+    {
+      "path": "/dist/assets/main-Dsf1N_GL.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 402842,
+      "sha256": "cf32883a571202bec76e005ebf07b1299cea2e410196fb590ccf5b4abe8e059d"
+    },
+    {
+      "path": "/dist/assets/main-D-42YU_8.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 39613,
+      "sha256": "79ba193cd3b66c0969db0c4db76edd635ab9372b3ac477ccc8aad70eee062182"
+    },
+    {
+      "path": "/dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 25960,
+      "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd"
+    },
+    {
+      "path": "/dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 18748,
+      "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075"
+    },
+    {
+      "path": "/dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 11232,
+      "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190"
+    },
+    {
+      "path": "/dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 18996,
+      "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6"
+    },
+    {
+      "path": "/dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 10252,
+      "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2"
+    },
+    {
+      "path": "/dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 85068,
+      "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+    },
+    {
+      "path": "/dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    }
+  ]
+}

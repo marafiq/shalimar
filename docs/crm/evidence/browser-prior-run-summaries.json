@@ -1,0 +1,45 @@
+{
+  "evidenceKind": "Execution summary transcribed from observed tool output; not a raw log",
+  "broadRun": {
+    "command": "bun run test",
+    "bundle": "main-DrEi3EJJ.js",
+    "passed": 28,
+    "failed": 3,
+    "duration": "6.4 minutes",
+    "failures": [
+      {
+        "test": "held stage save excludes concurrent edits, rejects stale retry, and preserves the stage after reopening",
+        "cause": "Test-only Stage selector; corrected and verified in concurrency rerun"
+      },
+      {
+        "test": "contact editor keeps keyboard focus out of background controls, closes with Escape and restores opener",
+        "cause": "Product opener restoration defect; fixed and verified in final focused run"
+      },
+      {
+        "test": "mobile drawer is keyboard dismissible and closes after navigation",
+        "cause": "Product opener restoration defect; fixed and verified in final focused run"
+      }
+    ]
+  },
+  "concurrencyRecheck": {
+    "command": "bun run test concurrency.spec.ts --reporter=list --output=/workspace/scratch/crm-review/concurrency-recheck",
+    "bundle": "main-DrEi3EJJ.js",
+    "passed": 3,
+    "failed": 0,
+    "duration": "17.7 seconds",
+    "cases": [
+      {
+        "behavior": "Held stage busy exclusion, stale retry rejection and reopen/reload preservation",
+        "seconds": 7.7
+      },
+      {
+        "behavior": "Network failure releases existing-record save guard",
+        "seconds": 4.0
+      },
+      {
+        "behavior": "Validation failure releases existing-record save guard",
+        "seconds": 3.0
+      }
+    ]
+  }
+}
