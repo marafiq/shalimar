@@ -1,0 +1,29 @@
+$ playwright test navigation.spec.ts crud.spec.ts workbench.spec.ts --grep-invert "produce review artifacts" "--reporter=list" "--output=/workspace/shalimar-deployment-evidence/browser-results"
+
+Running 19 tests using 1 worker
+
+(node:6134) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6134) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 crud.spec.ts:2:1 › contact create, details, edit, reload, isolation and deletion (12.8s)
+  ✓   2 crud.spec.ts:79:1 › company, contact, deal and task relationships support a full lifecycle (22.7s)
+  ✓   3 navigation.spec.ts:3:3 › direct navigation renders Contacts (1.8s)
+  ✓   4 navigation.spec.ts:3:3 › direct navigation renders Companies (2.0s)
+  ✓   5 navigation.spec.ts:3:3 › direct navigation renders Sales pipeline (1.6s)
+  ✓   6 navigation.spec.ts:3:3 › direct navigation renders Tasks & follow-ups (1.3s)
+  ✓   7 navigation.spec.ts:3:3 › direct navigation renders Reports & insights (2.1s)
+  ✓   8 navigation.spec.ts:3:3 › direct navigation renders Make yourself at home (1.7s)
+  ✓   9 navigation.spec.ts:10:1 › workspace navigation participates in browser history (3.8s)
+  ✓  10 navigation.spec.ts:38:1 › unknown route offers recovery (568ms)
+  ✓  11 workbench.spec.ts:58:1 › contact grid multi-sort and keyboard column visibility change the displayed data (3.7s)
+  ✓  12 workbench.spec.ts:117:1 › contact selection spans pages, exports exact selected records, and clears on filtering (7.9s)
+  ✓  13 workbench.spec.ts:204:1 › pointer dragging a deal changes its stage through a real mutation and persists after reload (4.7s)
+  ✓  14 workbench.spec.ts:261:1 › keyboard drag saves a stage, restores the handle focus, and Escape cancels a second move (4.2s)
+  ✓  15 workbench.spec.ts:311:1 › a failed drag save keeps the original stage and permits an explicit retry (6.1s)
+  ✓  16 workbench.spec.ts:358:1 › an edit in another tab survives a stale or cancelled active drag (4.8s)
+  ✓  17 workbench.spec.ts:533:1 › report tabs expose exact seeded period and owner totals through accessible tables and CSV (6.3s)
+  ✓  18 workbench.spec.ts:658:1 › reports recompute after a real stage edit and distinguish no closed deals from zero win rate (3.7s)
+  ✓  19 workbench.spec.ts:711:1 › standalone contacts remain searchable and exportable by their displayed Independent company (3.1s)
+
+  19 passed (1.7m)

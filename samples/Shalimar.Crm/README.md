@@ -90,6 +90,10 @@ under `docs/crm/workbench`.
 
 ## Fly.io
 
+Public demo: **https://shalimar-crm-marafiq.fly.dev/**. The deployed workbench uses
+fictional seed data and browser-local edits. [Deployment verification](../../docs/crm/deployment/README.md)
+records the image identity and public checks.
+
 Run from the repository root. The Dockerfile builds both the .NET application and
 its Vite assets, runs as the runtime image's non-root user, and exposes port 8080.
 The public service forces HTTPS and checks `/health`. No volumes or database are

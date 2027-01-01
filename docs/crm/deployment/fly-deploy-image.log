@@ -1,0 +1,32 @@
+==> Verifying app config
+Validating samples/Shalimar.Crm/fly.toml
+[32m✓[0m Configuration is valid
+--> Verified app config
+==> Building image
+Searching for image 'registry.fly.io/shalimar-crm-marafiq@sha256:66287abb9e4d57934350027befbb849366dc9ae9a1cb72308a1c8772c52ea122' remotely...
+image found: img_nr0lpjy53dq6p5q9
+
+Watch your deployment at https://fly.io/apps/shalimar-crm-marafiq/monitoring
+
+Provisioning ips for shalimar-crm-marafiq
+  Dedicated ipv6: 2a09:8280:1::27f:2013:0
+  Shared ipv4: 66.241.124.62
+  Add a dedicated ipv4 with: fly ips allocate-v4
+
+This deployment will:
+ * create 1 "app" machine
+
+> Launching new machine
+No machines in group app, launching a new machine
+> Machine 80e615eb19e5e8 [app] was created
+✔ Machine 80e615eb19e5e8 [app] update finished: success
+Finished launching new machines
+
+
+NOTE: The machines for [app] have services with 'auto_stop_machines = "stop"' that will be stopped when idling
+
+Checking DNS configuration for shalimar-crm-marafiq.fly.dev
+Skipping DNS verification because the public resolver could not be reached directly.
+
+Visit your newly deployed app at https://shalimar-crm-marafiq.fly.dev/
+
