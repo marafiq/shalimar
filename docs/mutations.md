@@ -36,6 +36,13 @@ groups, parameters, and constraints use the existing route compiler. Mutations d
 not become page routes. Keep endpoint conventions in the registration chain; vary
 access through authorization policies.
 
+Named ASP.NET endpoint filters, filter factories, and cache conventions are supported,
+including route groups; mutation output caching remains disabled. Registration results
+may not escape through arbitrary decorators, casts, returned builders, assignments,
+or retained aliases. These forms could change routing after analysis, so they produce
+diagnostics instead of guessed contracts. Ordinary parenthesized registration chains
+remain supported. The runtime independently enforces POST before invoking filters.
+
 The compiler emits `MutationContracts`, executable `mutationPaths`, and a C#
 assembly catalog containing immutable input schemas. The runtime uses the catalog
 from the host's `ApplicationName` assembly and verifies operation, route, and CLR

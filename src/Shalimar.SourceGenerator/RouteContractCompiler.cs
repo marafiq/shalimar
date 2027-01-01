@@ -219,10 +219,11 @@ internal static partial class RouteContractCompiler
                                 var mutationRegistration = convention?.Name == "MapMutation" && convention.ContainingType.ToDisplayString() == "Shalimar.MutationExtensions";
                                 if (convention == null || !IsMutationConvention(convention) && !mutationRegistration || convention.Name is "WithMetadata" or "WithOrder")
                                     throw new ContractException("Detached mutation group filters and cache conventions cannot chain arbitrary metadata or unknown extensions.");
-                                if (conventionCall.Parent is not MemberAccessExpressionSyntax nextAccess || nextAccess.Parent is not InvocationExpressionSyntax nextCall) break;
+                                var conventionResult = OutwardParentheses(conventionCall);
+                                if (conventionResult.Parent is not MemberAccessExpressionSyntax nextAccess || nextAccess.Expression != conventionResult || nextAccess.Parent is not InvocationExpressionSyntax nextCall) break;
                                 conventionCall = nextCall;
                             }
-                            if (conventionCall.Parent is not ExpressionStatementSyntax)
+                            if (OutwardParentheses(conventionCall).Parent is not ExpressionStatementSyntax)
                                 throw new ContractException("Detached mutation group conventions must not return or alias the retained builder.");
                             continue;
                         }

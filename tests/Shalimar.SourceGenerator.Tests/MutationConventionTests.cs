@@ -73,4 +73,34 @@ public sealed class MutationConventionTests
         GeneratorTestHarness.Run(Source(source)).AssertRejected();
     }
 
+    [Theory]
+    [InlineData("(REGISTRATION).WithMetadata(new Microsoft.AspNetCore.Routing.HttpMethodMetadata(new[]{\"GET\"}));")]
+    [InlineData("(REGISTRATION.AddEndpointFilter((context,next)=>next(context))).WithMetadata(new Microsoft.AspNetCore.Routing.HttpMethodMetadata(new[]{\"GET\"}));")]
+    [InlineData("var alias=(REGISTRATION.AddEndpointFilter((context,next)=>next(context))); alias.WithMetadata(new Microsoft.AspNetCore.Routing.HttpMethodMetadata(new[]{\"GET\"}));")]
+    [InlineData("var alias=(Microsoft.AspNetCore.Builder.RouteHandlerBuilder)REGISTRATION; alias.WithMetadata(new Microsoft.AspNetCore.Routing.HttpMethodMetadata(new[]{\"GET\"}));")]
+    [InlineData("Microsoft.AspNetCore.Builder.RouteHandlerBuilder Build() => REGISTRATION;")]
+    [InlineData("Microsoft.AspNetCore.Builder.RouteHandlerBuilder alias=null!; alias=REGISTRATION;")]
+    [InlineData("Consume(REGISTRATION); void Consume(Microsoft.AspNetCore.Builder.RouteHandlerBuilder builder) => builder.WithMetadata(new Microsoft.AspNetCore.Routing.HttpMethodMetadata(new[]{\"GET\"}));")]
+    public void MutationBuilderResultsCannotEscapeConventionValidation(string statement)
+    {
+        GeneratorTestHarness.Run(Source(statement.Replace("REGISTRATION",Registration))).AssertRejected();
+    }
+
+    [Theory]
+    [InlineData("(group.AddEndpointFilter((context,next)=>next(context))).WithMetadata(new Microsoft.AspNetCore.Routing.HttpMethodMetadata(new[]{\"GET\"}));")]
+    [InlineData("var alias=(group.AddEndpointFilter((context,next)=>next(context))); alias.WithMetadata(new Microsoft.AspNetCore.Routing.HttpMethodMetadata(new[]{\"GET\"}));")]
+    [InlineData("var alias=(Microsoft.AspNetCore.Routing.RouteGroupBuilder)group.CacheOutput(); alias.WithMetadata(new Microsoft.AspNetCore.Routing.HttpMethodMetadata(new[]{\"GET\"}));")]
+    public void GroupConventionResultsCannotEscapeThroughWrappers(string statement)
+    {
+        GeneratorTestHarness.Run(Source("var group=app.MapGroup(\"/api\");" + statement + Registration.Replace("app.MapMutation","group.MapMutation") + ";")).AssertRejected();
+    }
+
+    [Fact]
+    public void ParenthesizedSupportedChainsAndDiscardedVoidBodiesRemainValid()
+    {
+        GeneratorTestHarness.Run(Source("(" + Registration + ").AddEndpointFilter((context,next)=>next(context));")).AssertSuccess();
+        var source=Source("", "public static class OtherRegistration { public static void Map(WebApplication app) => " + Registration + "; }");
+        GeneratorTestHarness.Run(source).AssertSuccess();
+    }
+
 }

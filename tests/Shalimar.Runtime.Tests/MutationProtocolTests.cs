@@ -38,6 +38,26 @@ public class MutationProtocolTests
 {
     private const string Valid = "{\"name\":\"Ada\",\"tags\":[\"one\"]}";
 
+    [Fact]
+    public async Task ChangedEndpointMethodMetadataCannotTurnMutationIntoGet()
+    {
+        var calls = 0;
+        await using var server = await Start(app => app.MapMutation<WriteRequest, WriteSuccess, WriteError>("write", "/write", (input, http, ct) =>
+        {
+            Interlocked.Increment(ref calls);
+            return ValueTask.FromResult(MutationResult<WriteSuccess, WriteError>.Success(new(input.Name)));
+        }).AddEndpointFilter(async (context, next) => { Interlocked.Increment(ref calls); return await next(context); })
+            .WithMetadata(new Microsoft.AspNetCore.Routing.HttpMethodMetadata(["GET"])));
+        using var request = Request(await Token(server.Client));
+        request.Method = HttpMethod.Get;
+        using var response = await server.Client.SendAsync(request);
+        Assert.Equal(HttpStatusCode.MethodNotAllowed, response.StatusCode);
+        Assert.Contains("POST", response.Content.Headers.Allow);
+        Assert.Equal("unsupported_method", (await PageProtocolTests.Json(response)).GetProperty("code").GetString());
+        Assert.Equal(0, calls);
+        PageProtocolTests.Private(response);
+    }
+
     [Theory]
     [InlineData("bad-accept", 406, "invalid", "unsupported_protocol")]
     [InlineData("missing-version", 400, "invalid", "missing_version")]

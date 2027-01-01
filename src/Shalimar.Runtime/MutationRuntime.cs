@@ -41,6 +41,11 @@ internal sealed class MutationRuntime
         token.ThrowIfCancellationRequested();
         var version = http.RequestServices.GetRequiredService<ShalimarAssets>().Snapshot.Version;
         PreparedMutation<TRequest> Invalid(int status, string code) => new(default, version, ShalimarMutationProtocol.Invalid(name, version, status, code));
+        if (!HttpMethods.IsPost(http.Request.Method))
+        {
+            http.Response.Headers.Allow = "POST";
+            return Invalid(405, "unsupported_method");
+        }
         if (!ShalimarMutationProtocol.Accepts(http.Request)) return Invalid(406, "unsupported_protocol");
         if (!http.Request.Headers.TryGetValue(ShalimarProtocol.VersionHeader, out var supplied) || supplied.Count != 1 || string.IsNullOrEmpty(supplied[0]))
             return Invalid(400, "missing_version");

@@ -18,6 +18,20 @@ internal sealed class MutationContractModel(string name, ComponentContract route
 
 internal static partial class RouteContractCompiler
 {
+    internal static ExpressionSyntax OutwardParentheses(ExpressionSyntax expression)
+    {
+        while (expression.Parent is ParenthesizedExpressionSyntax parent) expression = parent;
+        return expression;
+    }
+
+    private static bool IsDiscardedVoidBody(ExpressionSyntax expression, SemanticModel model, CancellationToken token) =>
+        expression.Parent is ArrowExpressionClauseSyntax arrow && (arrow.Parent switch
+        {
+            MethodDeclarationSyntax method => model.GetDeclaredSymbol(method, token) is IMethodSymbol { ReturnsVoid: true },
+            LocalFunctionStatementSyntax method => model.GetDeclaredSymbol(method, token) is IMethodSymbol { ReturnsVoid: true },
+            _ => false
+        });
+
     private static bool CatalogTypeAccessible(ITypeSymbol type, Compilation compilation, HashSet<ITypeSymbol> visited, CancellationToken token)
     {
         token.ThrowIfCancellationRequested();
@@ -47,14 +61,14 @@ internal static partial class RouteContractCompiler
             if (!path.StartsWith("/", StringComparison.Ordinal)) throw new ContractException("Mutation route patterns must start with '/'.");
             path = Join(resolver.MutationPrefix(access.Expression), path);
             resolver.RejectMutationMetadata(access.Expression);
-            InvocationExpressionSyntax outer = invocation;
-            while (outer.Parent is MemberAccessExpressionSyntax chained && chained.Parent is InvocationExpressionSyntax next)
+            ExpressionSyntax outer = OutwardParentheses(invocation);
+            while (outer.Parent is MemberAccessExpressionSyntax chained && chained.Expression == outer && chained.Parent is InvocationExpressionSyntax next)
             {
                 var convention = model.GetSymbolInfo(next, token).Symbol as IMethodSymbol;
                 if (convention == null || !Resolver.IsMutationConvention(convention)) throw new ContractException("Mutation endpoint conventions must be supported ASP.NET metadata in the registration chain.");
                 if (convention.Name == "WithMetadata") throw new ContractException("Arbitrary WithMetadata can change mutation HTTP methods or binding policy; use supported named ASP.NET conventions.");
                 if (convention.Name == "WithOrder") throw new ContractException("Explicit WithOrder is not supported on mutation endpoints.");
-                outer = next;
+                outer = OutwardParentheses(next);
             }
             if (outer.Parent is EqualsValueClauseSyntax { Parent: VariableDeclaratorSyntax declaration } && model.GetDeclaredSymbol(declaration, token) is ILocalSymbol local)
             {
@@ -62,6 +76,8 @@ internal static partial class RouteContractCompiler
                 if (model.SyntaxTree.GetRoot(token).DescendantNodes().OfType<IdentifierNameSyntax>().Any(n => n.Identifier.ValueText == local.Name && SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(n, token).Symbol, local)))
                     throw new ContractException("Keep mutation endpoint conventions in its MapMutation chain; retained endpoint builders cannot escape.");
             }
+            else if (outer.Parent is not ExpressionStatementSyntax && !IsDiscardedVoidBody(outer, model, token))
+                throw new ContractException("Mutation registration results cannot escape through casts, arguments, returns, fields, properties, or assignments. Keep supported conventions in a standalone registration chain.");
             foreach (var type in method.TypeArguments)
             {
                 if (type.TypeKind == TypeKind.TypeParameter || type is INamedTypeSymbol { IsUnboundGenericType: true }) throw new ContractException("Mutation types must be closed concrete contracts.");
