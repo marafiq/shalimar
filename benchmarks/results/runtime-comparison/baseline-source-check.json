@@ -1,0 +1,34 @@
+[
+  {
+    "path": "src/Shalimar.Runtime/RouteBuilderExtensions.cs",
+    "matches": true
+  },
+  {
+    "path": "src/Shalimar.Runtime/ShalimarAssets.cs",
+    "matches": true
+  },
+  {
+    "path": "src/Shalimar.Runtime/ShalimarExtensions.cs",
+    "matches": true
+  },
+  {
+    "path": "src/Shalimar.Runtime/ShalimarOptions.cs",
+    "matches": true
+  },
+  {
+    "path": "src/Shalimar.Runtime/ShalimarOutputCachePolicy.cs",
+    "matches": true
+  },
+  {
+    "path": "src/Shalimar.Runtime/ShalimarPageResult.cs",
+    "matches": true
+  },
+  {
+    "path": "src/Shalimar.Runtime/ShalimarProtocol.cs",
+    "matches": true
+  },
+  {
+    "path": "src/Shalimar.Runtime/ShellRenderer.cs",
+    "matches": true
+  }
+]

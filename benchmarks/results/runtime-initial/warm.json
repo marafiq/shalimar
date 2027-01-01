@@ -1,0 +1,1443 @@
+{
+  "mode": "warm",
+  "samples": 15,
+  "operations": 100,
+  "utc": "2027-01-01T06:41:45.7259212+00:00",
+  "environment": {
+    "framework": ".NET 10.0.1",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "architecture": "X64",
+    "processors": 4,
+    "serverGc": false,
+    "stopwatchFrequency": 1000000000,
+    "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor",
+    "cpuQuota": "400000 100000",
+    "memoryLimit": "17179869184",
+    "runtimeAssemblySha256": "7B946EC78B3322F0683B7D51766825B5CBA47390A1DAE9E022206B2188E90224",
+    "benchmarkAssemblySha256": "8C5862FD0FC86E93BD609A2E7B812F4DEAADECE66943CFE08E030FCB4A906D49",
+    "tieredCompilation": null,
+    "tieredPgo": null
+  },
+  "validations": [
+    {
+      "propsBytes": 1024,
+      "jsonBytes": 1284,
+      "htmlBytes": 1786,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a",
+      "manifestRemoved": true
+    },
+    {
+      "propsBytes": 32768,
+      "jsonBytes": 33028,
+      "htmlBytes": 33530,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a",
+      "manifestRemoved": true
+    },
+    {
+      "propsBytes": 262144,
+      "jsonBytes": 262404,
+      "htmlBytes": 262906,
+      "assetVersion": "c2a9edaacdc336637d3375072e24a9a6fe9bfc068c41c44c12c08396a2e8df9a",
+      "manifestRemoved": true
+    }
+  ],
+  "summary": [
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 27.149,
+        "min": 13.522,
+        "max": 68.608
+      },
+      "allocatedBytesPerOperation": {
+        "median": 5968,
+        "min": 5968,
+        "max": 5980.96
+      },
+      "outputBytesPerOperation": {
+        "median": 1284,
+        "min": 1284,
+        "max": 1284
+      }
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 33.823,
+        "min": 14.197000000000001,
+        "max": 96.5
+      },
+      "allocatedBytesPerOperation": {
+        "median": 13360,
+        "min": 13360,
+        "max": 13373.68
+      },
+      "outputBytesPerOperation": {
+        "median": 1786,
+        "min": 1786,
+        "max": 1786
+      }
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 4.553,
+        "min": 3.0980000000000003,
+        "max": 12.118
+      },
+      "allocatedBytesPerOperation": {
+        "median": 1880,
+        "min": 1880,
+        "max": 1880
+      },
+      "outputBytesPerOperation": {
+        "median": 1284,
+        "min": 1284,
+        "max": 1284
+      }
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 98.24,
+        "min": 78.383,
+        "max": 177.46300000000002
+      },
+      "allocatedBytesPerOperation": {
+        "median": 135448,
+        "min": 135448,
+        "max": 135448.32
+      },
+      "outputBytesPerOperation": {
+        "median": 33028,
+        "min": 33028,
+        "max": 33028
+      }
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 184.515,
+        "min": 138.861,
+        "max": 315.722
+      },
+      "allocatedBytesPerOperation": {
+        "median": 364520,
+        "min": 364520,
+        "max": 364520
+      },
+      "outputBytesPerOperation": {
+        "median": 33530,
+        "min": 33530,
+        "max": 33530
+      }
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 66.376,
+        "min": 52.626999999999995,
+        "max": 133.711
+      },
+      "allocatedBytesPerOperation": {
+        "median": 99616,
+        "min": 99616,
+        "max": 99616.24
+      },
+      "outputBytesPerOperation": {
+        "median": 33028,
+        "min": 33028,
+        "max": 33028
+      }
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 630.251,
+        "min": 284.335,
+        "max": 1637.214
+      },
+      "allocatedBytesPerOperation": {
+        "median": 1053426.24,
+        "min": 1053052.24,
+        "max": 1053784.16
+      },
+      "outputBytesPerOperation": {
+        "median": 262404,
+        "min": 262404,
+        "max": 262404
+      }
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 1765.7730000000001,
+        "min": 932.7389999999999,
+        "max": 4724.818
+      },
+      "allocatedBytesPerOperation": {
+        "median": 2896234.64,
+        "min": 2895487.68,
+        "max": 2896725.44
+      },
+      "outputBytesPerOperation": {
+        "median": 262906,
+        "min": 262906,
+        "max": 262906
+      }
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "samples": 15,
+      "microsecondsPerOperation": {
+        "median": 426.952,
+        "min": 238.55200000000002,
+        "max": 1164.598
+      },
+      "allocatedBytesPerOperation": {
+        "median": 788140.8,
+        "min": 787872.72,
+        "max": 788569.2
+      },
+      "outputBytesPerOperation": {
+        "median": 262404,
+        "min": 262404,
+        "max": 262404
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 5.6957,
+      "allocatedBytes": 596800,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 9.65,
+      "allocatedBytes": 1336000,
+      "outputBytes": 178600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 0.7761,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 3.7974,
+      "allocatedBytes": 1336000,
+      "outputBytes": 178600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 0.4856,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 1.7538,
+      "allocatedBytes": 596800,
+      "outputBytes": 128400
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 1.2118,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 6.8608,
+      "allocatedBytes": 596800,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 3.24,
+      "allocatedBytes": 1336000,
+      "outputBytes": 178600
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 2.7689,
+      "allocatedBytes": 596800,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 3.5782,
+      "allocatedBytes": 1336000,
+      "outputBytes": 178600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 0.7068,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 3.8685,
+      "allocatedBytes": 1336000,
+      "outputBytes": 178600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 0.9668,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 2.5233,
+      "allocatedBytes": 596800,
+      "outputBytes": 128400
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 0.7749,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 2.295,
+      "allocatedBytes": 596800,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 3.5967,
+      "allocatedBytes": 1336000,
+      "outputBytes": 178600
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 2.7354,
+      "allocatedBytes": 596800,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 8.2337,
+      "allocatedBytes": 1337368,
+      "outputBytes": 178600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 0.4328,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 2.385,
+      "allocatedBytes": 1336000,
+      "outputBytes": 178600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 0.4365,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 1.3522,
+      "allocatedBytes": 596800,
+      "outputBytes": 128400
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 0.3925,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 3.2913,
+      "allocatedBytes": 596800,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 3.3823,
+      "allocatedBytes": 1336000,
+      "outputBytes": 178600
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 2.6929,
+      "allocatedBytes": 596800,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 2.1289,
+      "allocatedBytes": 1336000,
+      "outputBytes": 178600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 0.6554,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 1.5644,
+      "allocatedBytes": 1336000,
+      "outputBytes": 178600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 0.3382,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 2.7149,
+      "allocatedBytes": 596800,
+      "outputBytes": 128400
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 0.3269,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 4.5917,
+      "allocatedBytes": 596800,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 1.4197,
+      "allocatedBytes": 1336000,
+      "outputBytes": 178600
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 2.5112,
+      "allocatedBytes": 596800,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 3.2074,
+      "allocatedBytes": 1336000,
+      "outputBytes": 178600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 0.3098,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 2.9548,
+      "allocatedBytes": 1336000,
+      "outputBytes": 178600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 0.4,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 1.5684,
+      "allocatedBytes": 596800,
+      "outputBytes": 128400
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 1024,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 0.4553,
+      "allocatedBytes": 188000,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 1024,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 5.2504,
+      "allocatedBytes": 598096,
+      "outputBytes": 128400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 1024,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 3.8515,
+      "allocatedBytes": 1336000,
+      "outputBytes": 178600
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 9.7887,
+      "allocatedBytes": 13544800,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 15.8278,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 5.7493,
+      "allocatedBytes": 9961600,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 15.2545,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 6.8418,
+      "allocatedBytes": 9961600,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 11.5642,
+      "allocatedBytes": 13544800,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 7.6903,
+      "allocatedBytes": 9961600,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 9.2434,
+      "allocatedBytes": 13544800,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 25.9088,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 16.4503,
+      "allocatedBytes": 13544800,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 17.0365,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 5.2627,
+      "allocatedBytes": 9961600,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 18.025,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 7.1488,
+      "allocatedBytes": 9961600,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 8.0915,
+      "allocatedBytes": 13544800,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 6.6376,
+      "allocatedBytes": 9961600,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 9.7376,
+      "allocatedBytes": 13544800,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 13.8861,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 7.8383,
+      "allocatedBytes": 13544800,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 18.9251,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 6.2416,
+      "allocatedBytes": 9961600,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 21.7593,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 8.7983,
+      "allocatedBytes": 9961600,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 11.3301,
+      "allocatedBytes": 13544800,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 5.8038,
+      "allocatedBytes": 9961600,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 9.824,
+      "allocatedBytes": 13544800,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 16.4651,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 8.4575,
+      "allocatedBytes": 13544800,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 16.7658,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 6.6215,
+      "allocatedBytes": 9961600,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 25.2206,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 8.5429,
+      "allocatedBytes": 9961600,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 11.4608,
+      "allocatedBytes": 13544800,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 8.6894,
+      "allocatedBytes": 9961600,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 12.2054,
+      "allocatedBytes": 13544800,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 31.5722,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 17.7463,
+      "allocatedBytes": 13544832,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 21.4364,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 6.0593,
+      "allocatedBytes": 9961600,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 20.0019,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 5.9858,
+      "allocatedBytes": 9961600,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 9.116,
+      "allocatedBytes": 13544800,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 32768,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 13.3711,
+      "allocatedBytes": 9961624,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 32768,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 16.0925,
+      "allocatedBytes": 13544800,
+      "outputBytes": 3302800
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 32768,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 18.4515,
+      "allocatedBytes": 36452000,
+      "outputBytes": 3353000
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 106.899,
+      "allocatedBytes": 105339720,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 423.684,
+      "allocatedBytes": 289577584,
+      "outputBytes": 26290600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 0,
+      "operations": 100,
+      "milliseconds": 116.4598,
+      "allocatedBytes": 78796640,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 216.587,
+      "allocatedBytes": 289616072,
+      "outputBytes": 26290600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 96.714,
+      "allocatedBytes": 78790088,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 1,
+      "operations": 100,
+      "milliseconds": 157.4465,
+      "allocatedBytes": 105305224,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 109.7833,
+      "allocatedBytes": 78787272,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 108.4865,
+      "allocatedBytes": 105307664,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 2,
+      "operations": 100,
+      "milliseconds": 472.4818,
+      "allocatedBytes": 289623464,
+      "outputBytes": 26290600
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 163.7214,
+      "allocatedBytes": 105322208,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 324.9833,
+      "allocatedBytes": 289548768,
+      "outputBytes": 26290600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 3,
+      "operations": 100,
+      "milliseconds": 59.7831,
+      "allocatedBytes": 78789480,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 194.2911,
+      "allocatedBytes": 289657168,
+      "outputBytes": 26290600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 34.8142,
+      "allocatedBytes": 78799168,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 4,
+      "operations": 100,
+      "milliseconds": 104.0717,
+      "allocatedBytes": 105306256,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 40.3148,
+      "allocatedBytes": 78828152,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 28.4335,
+      "allocatedBytes": 105378416,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 5,
+      "operations": 100,
+      "milliseconds": 176.5773,
+      "allocatedBytes": 289652136,
+      "outputBytes": 26290600
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 62.9157,
+      "allocatedBytes": 105343544,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 260.6116,
+      "allocatedBytes": 289596032,
+      "outputBytes": 26290600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 6,
+      "operations": 100,
+      "milliseconds": 38.5321,
+      "allocatedBytes": 78822256,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 154.4621,
+      "allocatedBytes": 289667864,
+      "outputBytes": 26290600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 65.3521,
+      "allocatedBytes": 78806264,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 7,
+      "operations": 100,
+      "milliseconds": 99.1656,
+      "allocatedBytes": 105342624,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 92.6284,
+      "allocatedBytes": 78812864,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 132.913,
+      "allocatedBytes": 105353744,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 8,
+      "operations": 100,
+      "milliseconds": 131.3299,
+      "allocatedBytes": 289645128,
+      "outputBytes": 26290600
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 43.9247,
+      "allocatedBytes": 105352056,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 128.1812,
+      "allocatedBytes": 289647968,
+      "outputBytes": 26290600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 9,
+      "operations": 100,
+      "milliseconds": 48.9629,
+      "allocatedBytes": 78814080,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 107.114,
+      "allocatedBytes": 289655288,
+      "outputBytes": 26290600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 23.8552,
+      "allocatedBytes": 78856920,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 10,
+      "operations": 100,
+      "milliseconds": 31.1579,
+      "allocatedBytes": 105352632,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 31.7657,
+      "allocatedBytes": 78843624,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 49.1202,
+      "allocatedBytes": 105330152,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 11,
+      "operations": 100,
+      "milliseconds": 93.2739,
+      "allocatedBytes": 289672544,
+      "outputBytes": 26290600
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 31.2532,
+      "allocatedBytes": 105360256,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 142.8673,
+      "allocatedBytes": 289618344,
+      "outputBytes": 26290600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 12,
+      "operations": 100,
+      "milliseconds": 33.984,
+      "allocatedBytes": 78842648,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 180.99,
+      "allocatedBytes": 289622696,
+      "outputBytes": 26290600
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 42.6952,
+      "allocatedBytes": 78835168,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 13,
+      "operations": 100,
+      "milliseconds": 53.9303,
+      "allocatedBytes": 105346744,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "direct_stj_envelope_to_stream",
+      "propsBytes": 262144,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 33.3775,
+      "allocatedBytes": 78820576,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_json_server_only",
+      "propsBytes": 262144,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 63.0251,
+      "allocatedBytes": 105317512,
+      "outputBytes": 26240400
+    },
+    {
+      "name": "page_html_server_only",
+      "propsBytes": 262144,
+      "sample": 14,
+      "operations": 100,
+      "milliseconds": 168.9275,
+      "allocatedBytes": 289601048,
+      "outputBytes": 26290600
+    }
+  ]
+}

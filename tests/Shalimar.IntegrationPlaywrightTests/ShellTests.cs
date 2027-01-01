@@ -14,7 +14,8 @@ public class ShellTests(IntegrationAppFixture fixture)
         {
             await page.GotoAsync(fixture.BaseUrl);
             var html = await fixture.GetHtmlAsync();
-            Assert.Contains("__SHALIMAR_CONTEXT__", html);
+            Assert.Contains("__SHALIMAR_PAGE__", html);
+            Assert.Contains("\"context\"", html);
         }
         catch (Exception ex)
         {
@@ -36,7 +37,7 @@ public class ShellTests(IntegrationAppFixture fixture)
         {
             await page.GotoAsync(fixture.BaseUrl);
             var html = await fixture.GetHtmlAsync();
-            Assert.Contains("__SHALIMAR_VERSION__", html);
+            Assert.Contains("\"assetVersion\"", html);
         }
         catch (Exception ex)
         {

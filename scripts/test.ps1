@@ -25,6 +25,14 @@ $runUnit = $Unit -or (-not $Unit -and -not $Integration)
 $runIntegration = $Integration -or (-not $Unit -and -not $Integration)
 
 if ($runUnit) {
+    Push-Location $RepoRoot
+    try {
+        bun run typecheck
+        if ($LASTEXITCODE -ne 0) { throw "Runtime TypeScript typecheck failed" }
+        bun run test:runtime
+        if ($LASTEXITCODE -ne 0) { throw "Runtime TypeScript tests failed" }
+    } finally { Pop-Location }
+
     Write-Host "Running unit tests..." -ForegroundColor Cyan
     $unitProjects = @(
         "$RepoRoot/tests/Shalimar.Runtime.Tests/Shalimar.Runtime.Tests.csproj",

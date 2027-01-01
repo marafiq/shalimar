@@ -1,0 +1,4 @@
+{"mode":"reload","abortedAtBeforeLoad":true,"abortedAfterSettling":true,"documents":[],"final":"/next","props":{"url":"/next"},"status":"success"}
+{"mode":"redirect","abortedAtBeforeLoad":true,"abortedAfterSettling":true,"documents":[],"final":"/next","props":{"url":"/next"},"status":"success"}
+{"mode":"success","abortedAtBeforeLoad":true,"abortedAfterSettling":true,"documents":[],"final":"/next","props":{"url":"/next"},"status":"success"}
+{"mode":"error","abortedAtBeforeLoad":true,"abortedAfterSettling":true,"documents":[],"final":"/next","props":{"url":"/next"},"status":"success"}

@@ -62,13 +62,16 @@ public sealed class ShalimarGenerator : IIncrementalGenerator
         }
         var session = new RouteCompilationSession(compilation, token);
         var contracts = new List<ComponentContract>();
+        var contexts = new ContextContractCompiler(session.GetSemanticModel, Report, token);
         foreach (var tree in compilation.SyntaxTrees)
         foreach (var node in tree.GetRoot(token).DescendantNodes())
         {
             token.ThrowIfCancellationRequested();
-            if (ContractInput.IsMarker(node) &&
-                session.TryCompile((InvocationExpressionSyntax)node, Report, out var contract) && contract != null)
+            if (!ContractInput.IsMarker(node)) continue;
+            var invocation = (InvocationExpressionSyntax)node;
+            if (session.TryCompile(invocation, Report, out var contract) && contract != null)
                 contracts.Add(contract);
+            contexts.Observe(invocation);
         }
         contracts = contracts.OrderBy(c => c.Path, StringComparer.Ordinal)
             .ThenBy(c => c.PropsType.ToDisplayString(), StringComparer.Ordinal).ToList();
@@ -95,6 +98,7 @@ public sealed class ShalimarGenerator : IIncrementalGenerator
                 .Append(": ").Append(typeName).AppendLine(";");
         }
         propsMap.AppendLine("}");
+        var contextAlias = contexts.EmitAlias(types);
         // Never publish a partially valid contract. A diagnostic blocks every artifact.
         if (failed) return new ContractCompilation(diagnostics.ToImmutableArray(), ImmutableArray<KeyValuePair<string, string>>.Empty);
         var files = ImmutableArray.CreateBuilder<KeyValuePair<string, string>>();
@@ -121,7 +125,7 @@ public sealed class ShalimarGenerator : IIncrementalGenerator
         definitions.AppendLine("} as const;");
         routes.AppendLine("])");
         files.Add(new KeyValuePair<string, string>("Routes.g.cs", csharp.ToString()));
-        AddTypeScript(files, "ShalimarTypes", "shalimar-types.g.ts", types.EmitTypeScript() + "\n" + propsMap);
+        AddTypeScript(files, "ShalimarTypes", "shalimar-types.g.ts", types.EmitTypeScript() + "\n" + propsMap + "\n" + contextAlias);
         AddTypeScript(files, "ShalimarPaths", "shalimar-paths.g.ts", helpers.ToString());
         AddTypeScript(files, "ShalimarRouteDefs", "shalimar-route-defs.g.ts", definitions.ToString());
         AddTypeScript(files, "ShalimarRoutes", "shalimar-routes.g.ts", routes.ToString());

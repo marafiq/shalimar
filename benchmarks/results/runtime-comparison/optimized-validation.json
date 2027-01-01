@@ -1,0 +1,46 @@
+{
+  "mode": "validate",
+  "samples": 15,
+  "operations": 100,
+  "utc": "2027-01-01T06:53:29.5871579+00:00",
+  "environment": {
+    "framework": ".NET 10.0.1",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "architecture": "X64",
+    "processors": 4,
+    "serverGc": false,
+    "stopwatchFrequency": 1000000000,
+    "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor",
+    "cpuQuota": "400000 100000",
+    "memoryLimit": "17179869184",
+    "runtimeAssemblySha256": "309E877396F63450BC971A551C45F91A093E4274F61C50CDBA5EDF133786C36E",
+    "benchmarkAssemblySha256": "8D0FB6328CCAEA4455BB0E978544A5C5A4F5206206853C2AC55C850EF3EB6985",
+    "tieredCompilation": null,
+    "tieredPgo": null
+  },
+  "validations": [
+    {
+      "propsBytes": 1024,
+      "jsonBytes": 1284,
+      "htmlBytes": 1786,
+      "assetVersion": "802388b43dd2d46bd399808ba413bbf18f28fe7e06f1213f3ba0c15f72eb3a7d",
+      "manifestRemoved": true
+    },
+    {
+      "propsBytes": 32768,
+      "jsonBytes": 33028,
+      "htmlBytes": 33530,
+      "assetVersion": "802388b43dd2d46bd399808ba413bbf18f28fe7e06f1213f3ba0c15f72eb3a7d",
+      "manifestRemoved": true
+    },
+    {
+      "propsBytes": 262144,
+      "jsonBytes": 262404,
+      "htmlBytes": 262906,
+      "assetVersion": "802388b43dd2d46bd399808ba413bbf18f28fe7e06f1213f3ba0c15f72eb3a7d",
+      "manifestRemoved": true
+    }
+  ],
+  "summary": [],
+  "measurements": []
+}

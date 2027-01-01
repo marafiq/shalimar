@@ -1,5 +1,8 @@
 # Compiler performance measurements
 
+For page rendering, see the [runtime harness](Shalimar.Runtime.Benchmarks/README.md)
+and [controlled allocation/timing comparison](Shalimar.Runtime.Benchmarks/COMPARISON.md).
+
 Build once, then measure serially without concurrent tests or builds:
 
 ```sh

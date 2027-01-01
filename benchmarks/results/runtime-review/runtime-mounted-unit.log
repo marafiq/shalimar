@@ -1,0 +1,53 @@
+$ bun test src/Shalimar.Runtime/ts/tests
+bun test v1.5.0 (9749a871a)
+
+src/Shalimar.Runtime/ts/tests/router.test.ts:
+(pass) real router preserves initial raw query ?q=1.0 and reuses bootstrap [22.36ms]
+(pass) real router preserves initial raw query ?q=%61 and reuses bootstrap [3.48ms]
+(pass) real router preserves initial raw query ?q=a%20b&q=2 and reuses bootstrap [1.01ms]
+(pass) real router preserves initial raw query ?q=true and reuses bootstrap [6.29ms]
+(pass) real router preserves initial raw query ?__proto__=value and reuses bootstrap [1.14ms]
+(pass) real router preserves initial raw query ?q=9007199254740993 and reuses bootstrap [2.79ms]
+
+src/Shalimar.Runtime/ts/tests/router-races.test.ts:
+(pass) obsolete reload cannot publish while newer navigation waits in beforeLoad [11.17ms]
+(pass) obsolete redirect cannot publish while newer navigation waits in beforeLoad [12.75ms]
+(pass) obsolete success cannot publish while newer navigation waits in beforeLoad [10.55ms]
+(pass) obsolete error cannot publish while newer navigation waits in beforeLoad [16.39ms]
+
+src/Shalimar.Runtime/ts/tests/basepath.test.ts:
+(pass) mounted router uses public URL for bootstrap/navigation/status200 [11.15ms]
+(pass) mounted router uses public URL for bootstrap/navigation/status302 [6.30ms]
+(pass) mounted router uses public URL for bootstrap/navigation/status409 [2.98ms]
+
+src/Shalimar.Runtime/ts/tests/page-transport.test.ts:
+(pass) bootstrap consumed once; subsequent query and history requests fetch [0.34ms]
+(pass) superseded response cannot trigger reload [0.25ms]
+(pass) ownership is checked after JSON body [0.16ms]
+(pass) redirect directives cannot outlive request ownership [0.18ms]
+(pass) abort wins over response [2.12ms]
+(pass) invalid response rejected [0.36ms]
+(pass) invalid response rejected [0.05ms]
+(pass) invalid response rejected [0.74ms]
+(pass) invalid response rejected [0.07ms]
+(pass) invalid response rejected [0.10ms]
+(pass) invalid response rejected [0.03ms]
+(pass) version mismatch reloads; malformed409 does not [0.93ms]
+(pass) unreserved encodings normalize; encoded slash stays distinct [0.53ms]
+(pass) late network rejection is converted into cancellation after newer request [0.25ms]
+(pass) fetch and document handoff retain requested query spelling [0.54ms]
+
+src/Shalimar.Runtime/ts/tests/search.test.ts:
+(pass) clones and unrelated updates preserve raw query order ?q=1&Q=2&q=3 [0.38ms]
+(pass) clones and unrelated updates preserve raw query order ?q=%61&x=a%20b&q=2 [1.00ms]
+(pass) clones and unrelated updates preserve raw query order ?__shalimar_query__=user&q=1.0 [0.38ms]
+(pass) updated keys replace original positions without regrouping unrelated keys [0.73ms]
+(pass) non-scalar query values rejected [0.10ms]
+(pass) non-scalar query values rejected
+(pass) non-scalar query values rejected
+(pass) TanStack search:true/updater retains current order across structural sharing [12.31ms]
+
+ 36 pass
+ 0 fail
+ 118 expect() calls
+Ran 36 tests across 5 files. [242.00ms]

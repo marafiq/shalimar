@@ -1,0 +1,4 @@
+# Keep captured evidence verbatim; raw diff context lines and tool logs contain spaces.
+benchmarks/results/**/*.diff -whitespace linguist-generated=true
+benchmarks/results/**/*.log -whitespace linguist-generated=true
+benchmarks/results/**/*.json linguist-generated=true

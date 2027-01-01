@@ -1,0 +1,2 @@
+{"raw":"?q=%61&x=a%20b&q=2","clone":"?q=%61&x=a%20b&q=2","routerClone":"/probe?q=%61&x=a%20b&q=2","routerMerge":"/probe?q=%61&x=a%20b&q=2&added=yes","routerPreserve":"/probe?q=%61&x=a%20b&q=2"}
+{"raw":"?q=1&Q=2&q=3","clone":"?q=1&Q=2&q=3","routerClone":"/probe?q=1&Q=2&q=3","routerMerge":"/probe?q=1&Q=2&q=3&added=yes","routerPreserve":"/probe?q=1&Q=2&q=3"}

@@ -36,7 +36,7 @@ public class ShalimarExtensionsTests
         var descriptor = services.FirstOrDefault(d => d.ServiceType == typeof(ShellRenderer));
 
         Assert.NotNull(descriptor);
-        Assert.Equal(ServiceLifetime.Scoped, descriptor.Lifetime);
+        Assert.Equal(ServiceLifetime.Singleton, descriptor.Lifetime);
     }
 
     [Fact]

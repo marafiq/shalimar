@@ -1,0 +1,344 @@
+[
+  {
+    "name": "page_json_server_only",
+    "propsBytes": 1024,
+    "baseline": {
+      "medianUs": 18.533,
+      "minUs": 9.31,
+      "maxUs": 68.41199999999999,
+      "medianAllocatedBytes": 5968.0,
+      "processMedianUs": [
+        29.599,
+        18.016000000000002,
+        14.116
+      ],
+      "outputBytes": [
+        1284.0
+      ]
+    },
+    "optimized": {
+      "medianUs": 20.604,
+      "minUs": 10.019,
+      "maxUs": 78.693,
+      "medianAllocatedBytes": 5136.0,
+      "processMedianUs": [
+        18.366,
+        33.443000000000005,
+        16.207
+      ],
+      "outputBytes": [
+        1284.0
+      ]
+    },
+    "allocationReductionPercent": 13.94101876675603,
+    "pairedMedianTimeReductionPercent": [
+      37.95060643940674,
+      -85.62944049733572,
+      -14.812978180787773
+    ]
+  },
+  {
+    "name": "page_json_server_only",
+    "propsBytes": 32768,
+    "baseline": {
+      "medianUs": 99.542,
+      "minUs": 46.082,
+      "maxUs": 2553.112,
+      "medianAllocatedBytes": 135448.0,
+      "processMedianUs": [
+        77.163,
+        75.024,
+        129.961
+      ],
+      "outputBytes": [
+        33028.0
+      ]
+    },
+    "optimized": {
+      "medianUs": 60.453,
+      "minUs": 28.721999999999998,
+      "maxUs": 1917.3410000000001,
+      "medianAllocatedBytes": 37256.0,
+      "processMedianUs": [
+        46.593999999999994,
+        114.626,
+        51.771
+      ],
+      "outputBytes": [
+        33028.0
+      ]
+    },
+    "allocationReductionPercent": 72.49424133246707,
+    "pairedMedianTimeReductionPercent": [
+      39.61613726786154,
+      -52.78577521859673,
+      60.16420310708597
+    ]
+  },
+  {
+    "name": "page_json_server_only",
+    "propsBytes": 262144,
+    "baseline": {
+      "medianUs": 631.352,
+      "minUs": 291.526,
+      "maxUs": 2803.585,
+      "medianAllocatedBytes": 1053491.28,
+      "processMedianUs": [
+        544.6289999999999,
+        978.462,
+        535.6329999999999
+      ],
+      "outputBytes": [
+        262404.0
+      ]
+    },
+    "optimized": {
+      "medianUs": 413.805,
+      "minUs": 208.35299999999998,
+      "maxUs": 2138.904,
+      "medianAllocatedBytes": 266769.12,
+      "processMedianUs": [
+        660.0369999999999,
+        358.04299999999995,
+        361.64200000000005
+      ],
+      "outputBytes": [
+        262404.0
+      ]
+    },
+    "allocationReductionPercent": 74.67761479715334,
+    "pairedMedianTimeReductionPercent": [
+      -21.190204708159133,
+      63.40757229202565,
+      32.483248791616624
+    ]
+  },
+  {
+    "name": "page_html_server_only",
+    "propsBytes": 1024,
+    "baseline": {
+      "medianUs": 24.217,
+      "minUs": 11.865,
+      "maxUs": 180.053,
+      "medianAllocatedBytes": 13360.0,
+      "processMedianUs": [
+        58.36299999999999,
+        36.150999999999996,
+        17.332
+      ],
+      "outputBytes": [
+        1786.0
+      ]
+    },
+    "optimized": {
+      "medianUs": 28.274,
+      "minUs": 12.597000000000001,
+      "maxUs": 62.428999999999995,
+      "medianAllocatedBytes": 11152.0,
+      "processMedianUs": [
+        24.471,
+        41.785,
+        18.796999999999997
+      ],
+      "outputBytes": [
+        1786.0
+      ]
+    },
+    "allocationReductionPercent": 16.526946107784436,
+    "pairedMedianTimeReductionPercent": [
+      58.07103815773691,
+      -15.584631130535808,
+      -8.45257327486728
+    ]
+  },
+  {
+    "name": "page_html_server_only",
+    "propsBytes": 32768,
+    "baseline": {
+      "medianUs": 193.21899999999997,
+      "minUs": 92.66,
+      "maxUs": 422.54699999999997,
+      "medianAllocatedBytes": 364520.0,
+      "processMedianUs": [
+        157.05700000000002,
+        176.058,
+        293.336
+      ],
+      "outputBytes": [
+        33530.0
+      ]
+    },
+    "optimized": {
+      "medianUs": 77.607,
+      "minUs": 43.979,
+      "maxUs": 996.4990000000001,
+      "medianAllocatedBytes": 107312.0,
+      "processMedianUs": [
+        69.695,
+        161.67000000000002,
+        70.974
+      ],
+      "outputBytes": [
+        33530.0
+      ]
+    },
+    "allocationReductionPercent": 70.56073740809832,
+    "pairedMedianTimeReductionPercent": [
+      55.624391144616304,
+      8.172306853423294,
+      75.80453814056236
+    ]
+  },
+  {
+    "name": "page_html_server_only",
+    "propsBytes": 262144,
+    "baseline": {
+      "medianUs": 2155.797,
+      "minUs": 1334.092,
+      "maxUs": 6610.041,
+      "medianAllocatedBytes": 2896236.16,
+      "processMedianUs": [
+        2316.849,
+        3027.095,
+        1996.058
+      ],
+      "outputBytes": [
+        262906.0
+      ]
+    },
+    "optimized": {
+      "medianUs": 1052.547,
+      "minUs": 405.101,
+      "maxUs": 3194.1609999999996,
+      "medianAllocatedBytes": 795735.52,
+      "processMedianUs": [
+        1231.96,
+        964.687,
+        951.5980000000001
+      ],
+      "outputBytes": [
+        262906.0
+      ]
+    },
+    "allocationReductionPercent": 72.52518523903797,
+    "pairedMedianTimeReductionPercent": [
+      46.82605556080694,
+      68.13159150935138,
+      52.326134811713885
+    ]
+  },
+  {
+    "name": "direct_stj_envelope_to_stream",
+    "propsBytes": 1024,
+    "baseline": {
+      "medianUs": 3.907,
+      "minUs": 2.89,
+      "maxUs": 52.298,
+      "medianAllocatedBytes": 1880.0,
+      "processMedianUs": [
+        8.805,
+        4.186,
+        3.625
+      ],
+      "outputBytes": [
+        1284.0
+      ]
+    },
+    "optimized": {
+      "medianUs": 3.9179999999999997,
+      "minUs": 2.909,
+      "maxUs": 27.169,
+      "medianAllocatedBytes": 1880.0,
+      "processMedianUs": [
+        3.9179999999999997,
+        4.024,
+        3.5920000000000005
+      ],
+      "outputBytes": [
+        1284.0
+      ]
+    },
+    "allocationReductionPercent": 0.0,
+    "pairedMedianTimeReductionPercent": [
+      55.50255536626917,
+      3.8700430004777853,
+      0.9103448275861958
+    ]
+  },
+  {
+    "name": "direct_stj_envelope_to_stream",
+    "propsBytes": 32768,
+    "baseline": {
+      "medianUs": 56.777,
+      "minUs": 23.837000000000003,
+      "maxUs": 252.22299999999998,
+      "medianAllocatedBytes": 99616.0,
+      "processMedianUs": [
+        65.117,
+        46.093999999999994,
+        73.689
+      ],
+      "outputBytes": [
+        33028.0
+      ]
+    },
+    "optimized": {
+      "medianUs": 52.461999999999996,
+      "minUs": 25.127000000000002,
+      "maxUs": 2970.3140000000003,
+      "medianAllocatedBytes": 99616.0,
+      "processMedianUs": [
+        46.895,
+        92.64,
+        46.635
+      ],
+      "outputBytes": [
+        33028.0
+      ]
+    },
+    "allocationReductionPercent": 0.0,
+    "pairedMedianTimeReductionPercent": [
+      27.983475897231138,
+      -100.98060485095677,
+      36.71375646297276
+    ]
+  },
+  {
+    "name": "direct_stj_envelope_to_stream",
+    "propsBytes": 262144,
+    "baseline": {
+      "medianUs": 516.452,
+      "minUs": 164.82399999999998,
+      "maxUs": 2665.581,
+      "medianAllocatedBytes": 788166.24,
+      "processMedianUs": [
+        462.345,
+        699.337,
+        394.323
+      ],
+      "outputBytes": [
+        262404.0
+      ]
+    },
+    "optimized": {
+      "medianUs": 812.568,
+      "minUs": 336.50699999999995,
+      "maxUs": 4932.303,
+      "medianAllocatedBytes": 787986.16,
+      "processMedianUs": [
+        812.568,
+        855.9680000000001,
+        739.962
+      ],
+      "outputBytes": [
+        262404.0
+      ]
+    },
+    "allocationReductionPercent": 0.022847971767980813,
+    "pairedMedianTimeReductionPercent": [
+      -75.74927813645654,
+      -22.39707036807721,
+      -87.653776218988
+    ]
+  }
+]

@@ -8,7 +8,7 @@ This is a contract compiler, not a general interpreter of C# serializer or endpo
 
 `ContractInput` derives a comparable source shape before semantic contract analysis.
 It retains declaration tokens, attributes, initializers, constants, imports, and complete
-registration scopes containing an `AsComponent` invocation. Unrelated method, accessor,
+registration scopes containing an `AsComponent` or `AddShalimar` invocation. Unrelated method, accessor,
 and expression-body implementations are omitted from the shape. Local functions inside
 retained registration scopes remain intact: they may capture or mutate route receivers.
 
@@ -34,6 +34,9 @@ with an otherwise irrelevant edit must never leave its location attached to old 
 ## Semantic analysis sessions
 
 `RouteCompilationSession` owns semantic models and resolvers for one compilation.
+Application-context registration analysis reuses these semantic models and compiles
+its root with the same `TypeContractCompiler` used for props. It introduces no separate
+serialization model or process-global cache.
 Each resolver indexes identifier occurrences once per syntax tree, then lazily binds
 uses by spelling and symbol. Successful and failed local receiver analyses are cached
 separately for groups and endpoints. Repeated uses of a shared `MapGroup` do not rescan

@@ -1,11 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { pages } from '../../Client/pages'
 import Home from './index'
 
 export const Route = createFileRoute('/')({
+    ...pages.route('homeProps'),
     component: HomeRoute,
 })
 
 function HomeRoute() {
-    const props = window.__SHALIMAR_PROPS__ ?? { message: 'Welcome to Shalimar' }
-    return <Home message={props.message} />
+    const { props } = Route.useLoaderData()
+    const context = pages.useContext()
+    return <><Home message={props.message} /><p data-testid="context-path">{context.requestPath}</p></>
 }

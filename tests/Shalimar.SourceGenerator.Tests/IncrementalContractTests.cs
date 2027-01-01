@@ -13,6 +13,33 @@ public class IncrementalContractTests
     private static string Source(string declarations = Dto) => GeneratorTestHarness.Source(declarations);
 
     [Theory]
+    [InlineData("services.AddShalimar<First>();", "services.AddShalimar<Second>();")]
+    [InlineData("services.AddShalimar<First>();", "services.AddShalimar<First>(); services.AddShalimar<Second>();")]
+    public void ContextRegistrationChangesInSeparateMethodInvalidate(string before, string after)
+    {
+        var source = "using Microsoft.Extensions.DependencyInjection; using Shalimar; " +
+            "public record First(string Name); public record Second(int Id); " +
+            "public static class Registration { public static void Configure(IServiceCollection services) { " + before + " } }";
+        var compilation = Create(Source(), source);
+        var initial = Run(compilation);
+        var retained = Differential(initial, Replace(compilation, 1, source.Replace(before, after)));
+        AssertRecompiled(retained);
+        Assert.NotEqual(initial.Files, retained.Files);
+    }
+
+    [Fact]
+    public void ContextDtoChangesInvalidate()
+    {
+        const string registration = "using Microsoft.Extensions.DependencyInjection; using Shalimar; " +
+            "public static class Registration { public static void Configure(IServiceCollection services) { services.AddShalimar<PageContext>(); } }";
+        var compilation = Create(Source(), registration, "public record PageContext(string Name);");
+        var initial = Run(compilation);
+        var retained = Differential(initial, Replace(compilation, 2, "public record PageContext(int Name);"));
+        AssertRecompiled(retained);
+        Assert.NotEqual(initial.Files, retained.Files);
+    }
+
+    [Theory]
     [InlineData("int Unrelated() => 1;", "int Unrelated() => 2;")]
     [InlineData("int Unrelated() => 1;", "int Unrelated() => 123456789;")]
     [InlineData("int Unrelated { get { return 1; } }", "int Unrelated { get { return 123456789; } }")]

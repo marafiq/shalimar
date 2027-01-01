@@ -8,7 +8,6 @@
   },
   "dependencies": {
     "@tanstack/react-router": "1.172.1",
-    "@tanstack/store": "^0.7.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

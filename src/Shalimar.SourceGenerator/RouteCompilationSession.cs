@@ -13,15 +13,22 @@ internal sealed class RouteCompilationSession
     internal RouteCompilationSession(Compilation compilation, CancellationToken cancellationToken = default)
     { _compilation = compilation; _token = cancellationToken; }
 
-    internal bool TryCompile(InvocationExpressionSyntax invocation, Action<Diagnostic> report, out ComponentContract? contract)
+    internal SemanticModel GetSemanticModel(SyntaxTree tree)
     {
         _token.ThrowIfCancellationRequested();
-        if (!_resolvers.TryGetValue(invocation.SyntaxTree, out var entry))
+        if (!_resolvers.TryGetValue(tree, out var entry))
         {
-            var model = _compilation.GetSemanticModel(invocation.SyntaxTree);
+            var model = _compilation.GetSemanticModel(tree);
             entry = (model, new RouteContractCompiler.Resolver(model, _token));
-            _resolvers.Add(invocation.SyntaxTree, entry);
+            _resolvers.Add(tree, entry);
         }
+        return entry.Model;
+    }
+
+    internal bool TryCompile(InvocationExpressionSyntax invocation, Action<Diagnostic> report, out ComponentContract? contract)
+    {
+        GetSemanticModel(invocation.SyntaxTree);
+        var entry = _resolvers[invocation.SyntaxTree];
         return RouteContractCompiler.TryCompile(entry.Model, invocation, entry.Resolver, report, out contract, _token);
     }
 }
