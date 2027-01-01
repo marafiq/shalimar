@@ -11,7 +11,7 @@ The build fails rather than substituting `/`, inventing a type name, or emitting
    `AsComponent` are ignored).
 2. Resolve the endpoint receiver and constant ASP.NET route/group declarations.
 3. Construct component contracts and check client-route/name conflicts.
-4. Walk the complete reachable props graph using Roslyn symbols and JSON metadata.
+4. Walk the complete reachable props and configured application-context graphs using Roslyn symbols and JSON metadata.
 5. Emit deterministic artifacts only when every contract is valid.
 6. Bind extraction to a successful compilation fingerprint, then publish the complete
    artifact set from this generator's output directory.
@@ -37,6 +37,14 @@ type HomeProps = ComponentProps['homeProps']
 Map keys match the generated URL helper keys (the props name with its first character
 lowercased). The starter template consumes this map instead of duplicating its props
 shape in TypeScript.
+
+`AddShalimar<TContext>()` also generates a stable `ApplicationContext` alias through
+the same wire compiler, including nested, generic, nullable, and attributed members.
+Only the actual Shalimar registration symbol participates. Conflicting context types
+produce `SHALIMAR104` and suppress every artifact. With no registration in the current
+compilation, the alias is `never`; a library cannot invent the consuming application's
+context. Register the context in the application compilation that emits client contracts.
+The runtime permits one registration per service collection.
 
 ## Serialization profile
 
