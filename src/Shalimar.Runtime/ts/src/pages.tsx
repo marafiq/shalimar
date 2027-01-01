@@ -45,9 +45,10 @@ export function createPageClient<Props, Context>() {
                 loaderDeps: ({ search }: { search: Record<string, unknown> }) => search,
                 loader: {
                     staleReloadMode: 'blocking' as const,
-                    handler: async ({ location, abortController }: { location: { href: string }; abortController: AbortController }) => {
+                    handler: async ({ location, abortController }: { location: { publicHref: string }; abortController: AbortController }) => {
                         try {
-                            const page = await getTransport().load<Props[Key], Context>(key, location.href, abortController.signal)
+                            // publicHref retains the deployment basepath; href is the internal route URL.
+                            const page = await getTransport().load<Props[Key], Context>(key, location.publicHref, abortController.signal)
                             abortController.signal.throwIfAborted()
                             getTransport().assertCurrent(page)
                             loadedPages.add(page)
