@@ -5,6 +5,29 @@ Explore overview analytics, contacts, companies, deal boards, tasks, reports, an
 local preferences. Create/edit records, follow relationships, change deal stages,
 complete tasks, filter/sort tables, search globally, export CSV, and reset the demo.
 
+The sales workbench adds multi-column sorting, configurable contact columns,
+selection across pages and scoped CSV exports; pointer/keyboard Kanban moves with
+validated persistence; and interactive revenue, pipeline and team analytics.
+
+| Library | Purpose |
+| --- | --- |
+| TanStack Table | Controlled contact sorting, visibility, selection and pagination |
+| Radix UI | Accessible column menus and keyboard-navigable report tabs |
+| dnd-kit | Pointer and keyboard deal movement, drop targets and announcements |
+| Recharts | Revenue outlook, industry mix, stage values and team comparisons |
+
+Versions are pinned in package.json and bun.lock. Contacts, Pipeline and Reports
+load their component libraries on demand; Overview does not download these feature
+chunks. Contact filter changes clear selection; selected exports include selected
+matching records across pages, with an explicit off-page count. The stage dropdown
+remains available alongside dragging. Failed or stale moves never commit locally.
+
+Reports share one typed projection of the generated snapshot. Period/owner filters
+apply to metrics, charts, tables and report export. The ledger's stage filter is
+an independent drilldown. Charts include readable data alternatives; weighted open
+value uses recorded probabilities and is not guaranteed revenue or historical
+conversion data.
+
 C# is the source of truth. The sample uses Guid IDs, DateOnly dates, Uri websites,
 strict enums, generated page/mutation contracts, and real FluentValidation rules.
 The browser consumes generated types and C# option metadata. Arbitrary enum names
@@ -52,6 +75,7 @@ host remains the browser entry point.
 
 ```sh
 dotnet test tests/Shalimar.Crm.Tests
+bun test samples/Shalimar.Crm/tests/report-model.test.ts
 cd samples/Shalimar.Crm/tests
 bun install --frozen-lockfile
 bun x playwright install chromium
@@ -61,6 +85,8 @@ CRM_BASE_URL=http://127.0.0.1:3000 bun run test
 Browser tests use fresh contexts and real production mutation requests. The full
 framework verifier remains `bash scripts/verify.sh`. Review records are under
 `docs/crm/reviews` at the repository root.
+The component-library expansion has its own reviews and measured bundle evidence
+under `docs/crm/workbench`.
 
 ## Fly.io
 

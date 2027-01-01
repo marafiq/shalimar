@@ -1,12 +1,16 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import * as Tabs from '@radix-ui/react-tabs'
 import {
+    ArrowUpRight,
     CircleDollarSign,
     Download,
     Gauge,
     Target,
     TrendingUp,
+    SlidersHorizontal,
 } from 'lucide-react'
-import { useCrm } from '../store'
+import { useCrm, type Deal, type TeamMember } from '../store'
+import { useEditor } from '../forms'
 import {
     Avatar,
     Badge,
@@ -18,141 +22,46 @@ import {
     formatMoney,
 } from '../ui'
 import {
-    dateKey,
+    ChoiceFilter,
     MetricCard,
     SectionHeading,
     SelectInput,
+    statusTone,
     surfaceClass,
 } from './view-utils'
+import { buildReport, reportPeriods, type ReportPeriod } from './report-model'
+import {
+    ChartData,
+    IndustryChart,
+    RevenueChart,
+    StageChart,
+    TeamChart,
+    ReportTable,
+    reportCell as cell,
+    reportPalette,
+} from './report-ui'
 
 export default function Reports() {
     const { data, notify } = useCrm()
-    const [period, setPeriod] = useState('quarter')
-    const today = new Date(`${dateKey(data.today)}T00:00:00Z`)
-    const year = today.getUTCFullYear()
-    const quarter = Math.floor(today.getUTCMonth() / 3)
-    const start =
-        period === 'quarter'
-            ? new Date(Date.UTC(year, quarter * 3, 1))
-                  .toISOString()
-                  .slice(0, 10)
-            : `${year}-01-01`
-    const end =
-        period === 'quarter'
-            ? new Date(Date.UTC(year, quarter * 3 + 3, 0))
-                  .toISOString()
-                  .slice(0, 10)
-            : `${year}-12-31`
-    const deals = data.deals.filter(
-        (deal) =>
-            period === 'all' ||
-            (dateKey(deal.closeDate) >= start &&
-                dateKey(deal.closeDate) <= end),
+    const { editDeal } = useEditor()
+    const [period, setPeriod] = useState<ReportPeriod>('quarter')
+    const [owner, setOwner] = useState<TeamMember['id'] | null>(null)
+    const [ledgerStage, setLedgerStage] = useState<Deal['stage'] | null>(null)
+    const report = useMemo(
+        () => buildReport(data, period, owner),
+        [data, period, owner],
     )
-    const won = deals.filter((deal) =>
-        data.options.dealStages.some(
-            (stage) => stage.value === deal.stage && stage.isWon,
-        ),
-    )
-    const lost = deals.filter((deal) =>
-        data.options.dealStages.some(
-            (stage) =>
-                stage.value === deal.stage && stage.isClosed && !stage.isWon,
-        ),
-    )
-    const open = deals.filter((deal) =>
-        data.options.dealStages.some(
-            (stage) => stage.value === deal.stage && !stage.isClosed,
-        ),
-    )
-    const revenue = won.reduce((sum, deal) => sum + deal.value, 0)
-    const weighted = open.reduce(
-        (sum, deal) => sum + (deal.value * deal.probability) / 100,
-        0,
-    )
-    const winRate =
-        won.length + lost.length
-            ? Math.round((won.length / (won.length + lost.length)) * 100)
-            : null
-    const stageRows = data.options.dealStages.map((stage) => ({
-        stage: stage.value,
-        label: stage.label,
-        isClosed: stage.isClosed,
-        isWon: stage.isWon,
-        count: deals.filter((deal) => deal.stage === stage.value).length,
-        value: deals
-            .filter((deal) => deal.stage === stage.value)
-            .reduce((sum, deal) => sum + deal.value, 0),
-    }))
-    const maximumCount = Math.max(...stageRows.map((row) => row.count), 1)
-    const ownerIds = [
-        ...new Set([
-            ...data.members.map((member) => member.id),
-            ...deals.map((deal) => deal.ownerId),
-        ]),
-    ]
-    const owners = ownerIds
-        .map((id) => {
-            const own = deals.filter((deal) => deal.ownerId === id)
-            const ownWon = own.filter((deal) =>
-                data.options.dealStages.some(
-                    (stage) => stage.value === deal.stage && stage.isWon,
-                ),
-            )
-            const closed = own.filter((deal) =>
-                data.options.dealStages.some(
-                    (stage) => stage.value === deal.stage && stage.isClosed,
-                ),
-            )
-            return {
-                id,
-                name:
-                    data.members.find((member) => member.id === id)?.name ??
-                    'Unassigned',
-                count: own.length,
-                openValue: own
-                    .filter((deal) =>
-                        data.options.dealStages.some(
-                            (stage) =>
-                                stage.value === deal.stage && !stage.isClosed,
-                        ),
-                    )
-                    .reduce((sum, deal) => sum + deal.value, 0),
-                revenue: ownWon.reduce((sum, deal) => sum + deal.value, 0),
-                wins: ownWon.length,
-                winRate: closed.length
-                    ? Math.round((ownWon.length / closed.length) * 100)
-                    : null,
-            }
-        })
-        .sort(
+    const ledger = report.deals
+        .filter((deal) => ledgerStage === null || deal.stage === ledgerStage)
+        .toSorted(
             (a, b) =>
-                b.revenue - a.revenue ||
-                b.openValue - a.openValue ||
+                a.closeDate.localeCompare(b.closeDate) ||
                 a.name.localeCompare(b.name),
         )
-    const industries = [
-        ...new Set(
-            won.map(
-                (deal) =>
-                    data.companies.find(
-                        (company) => company.id === deal.companyId,
-                    )?.industry ?? 'Independent',
-            ),
-        ),
-    ]
-        .map((industry) => ({
-            industry,
-            revenue: won
-                .filter(
-                    (deal) =>
-                        (data.companies.find(
-                            (company) => company.id === deal.companyId,
-                        )?.industry ?? 'Independent') === industry,
-                )
-                .reduce((sum, deal) => sum + deal.value, 0),
-        }))
-        .sort((a, b) => b.revenue - a.revenue)
+    const windowLabel =
+        period === 'all'
+            ? 'All recorded dates'
+            : `${formatDate(report.start)} – ${formatDate(report.end)}, ${report.start.slice(0, 4)}`
     function download() {
         exportCsv(
             'shalimar-performance-report.csv',
@@ -164,257 +73,430 @@ export default function Reports() {
                 'Won revenue',
                 'Won deals',
                 'Win rate (%)',
+                'Weighted open pipeline',
             ],
-            owners.map((owner) => [
-                period === 'all' ? 'All dates' : `${start} to ${end}`,
-                owner.name,
-                owner.count,
-                owner.openValue,
-                owner.revenue,
-                owner.wins,
-                owner.winRate ?? 'No closed deals',
+            report.owners.map((item) => [
+                windowLabel,
+                item.name,
+                item.count,
+                item.openValue,
+                item.revenue,
+                item.wins,
+                item.winRate ?? 'No closed deals',
+                item.weighted,
             ]),
         )
         notify('Performance report exported')
     }
     return (
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
             <PageHeading
-                eyebrow="INSIGHTS"
+                eyebrow="REVENUE INTELLIGENCE"
                 title="Reports & insights"
-                description="A useful perspective on your pipeline, people, and progress."
+                description="Explore the numbers. Find the next move. Build a more predictable pipeline."
                 actions={
-                    <>
-                        <SelectInput
-                            label="Report close-date window"
-                            value={period}
-                            onChange={setPeriod}
-                        >
-                            <option value="quarter">This quarter</option>
-                            <option value="year">This year</option>
-                            <option value="all">All dates</option>
-                        </SelectInput>
-                        <Button variant="primary" onClick={download}>
-                            <Download size={16} aria-hidden="true" /> Export
-                            report
-                        </Button>
-                    </>
+                    <Button variant="primary" onClick={download}>
+                        <Download size={16} aria-hidden="true" />
+                        Export report
+                    </Button>
                 }
             />
-            <p className="text-xs text-slate-500">
-                Close-date window:{' '}
-                <span className="font-medium text-slate-700">
-                    {period === 'all'
-                        ? 'All recorded dates'
-                        : `${formatDate(start)} – ${formatDate(end)}, ${year}`}
-                </span>{' '}
-                · {deals.length} deals · Demo reference:{' '}
-                {formatDate(data.today)}, {year}
-            </p>
+            <div
+                className={`${surfaceClass} flex flex-wrap items-center gap-3 p-4`}
+            >
+                <span className="mr-1 flex items-center gap-2 text-xs font-semibold text-slate-500">
+                    <SlidersHorizontal size={16} />
+                    Report filters
+                </span>
+                <SelectInput
+                    label="Report close-date window"
+                    value={period}
+                    onChange={(value) => {
+                        const choice = reportPeriods.find(
+                            (item) => item.value === value,
+                        )
+                        if (choice) setPeriod(choice.value)
+                    }}
+                >
+                    {reportPeriods.map((item) => (
+                        <option key={item.value} value={item.value}>
+                            {item.label}
+                        </option>
+                    ))}
+                </SelectInput>
+                <ChoiceFilter
+                    label="Report owner"
+                    value={owner}
+                    onChange={setOwner}
+                    options={data.members.map((member) => ({
+                        value: member.id,
+                        label: member.name,
+                    }))}
+                    allLabel="All owners"
+                />
+                <p className="min-w-0 text-xs text-slate-500 sm:ml-auto">
+                    {report.deals.length} deals · {windowLabel}
+                </p>
+            </div>
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 <MetricCard
                     label="Won revenue"
-                    value={formatMoney(revenue, true)}
-                    detail={`${won.length} won deals in this window`}
+                    value={formatMoney(report.revenue, true)}
+                    detail={`${report.won.length} won deals in this window`}
                     icon={<CircleDollarSign size={19} />}
                     accent
                 />
                 <MetricCard
                     label="Win rate"
-                    value={winRate === null ? '—' : `${winRate}%`}
-                    detail={`${won.length} won out of ${won.length + lost.length} closed deals`}
+                    value={
+                        report.winRate === null
+                            ? '—'
+                            : `${Math.round(report.winRate)}%`
+                    }
+                    detail={`${report.won.length} won out of ${report.closedCount} closed deals`}
                     icon={<Target size={19} />}
                 />
                 <MetricCard
                     label="Average won deal"
                     value={
-                        won.length
-                            ? formatMoney(revenue / won.length, true)
-                            : '—'
+                        report.averageWon === null
+                            ? '—'
+                            : formatMoney(report.averageWon, true)
                     }
                     detail="Won revenue divided by won deals"
                     icon={<TrendingUp size={19} />}
                 />
                 <MetricCard
                     label="Weighted open pipeline"
-                    value={formatMoney(weighted, true)}
-                    detail={`${open.length} open deals, adjusted by probability`}
+                    value={formatMoney(report.weighted, true)}
+                    detail={`${report.open.length} open deals, adjusted by probability`}
                     icon={<Gauge size={19} />}
                 />
             </div>
-            <div className="grid gap-6 xl:grid-cols-[1.35fr_1fr]">
-                <section className={surfaceClass}>
-                    <SectionHeading
-                        title="Opportunity funnel"
-                        detail="A snapshot of deals by their current stage"
-                    />
-                    <div className="space-y-5 p-5">
-                        {stageRows.map((row) => (
-                            <div key={row.stage}>
-                                <div className="mb-2 flex justify-between gap-3 text-sm">
-                                    <span className="font-medium text-slate-600">
-                                        {row.label}
-                                    </span>
-                                    <span className="text-xs text-slate-500">
-                                        {row.count}{' '}
-                                        {row.count === 1 ? 'deal' : 'deals'}{' '}
-                                        <span className="ml-3 font-semibold text-slate-700">
-                                            {formatMoney(row.value, true)}
-                                        </span>
-                                    </span>
-                                </div>
-                                <div className="h-6 overflow-hidden rounded-md bg-slate-50">
-                                    <div
-                                        className={`flex h-full items-center rounded-md px-2 text-[10px] font-medium ${row.isWon ? 'bg-emerald-700 text-white' : row.isClosed ? 'bg-rose-200 text-rose-900' : 'bg-emerald-200 text-emerald-900'}`}
-                                        style={{
-                                            width: `${(row.count / maximumCount) * 100}%`,
-                                            minWidth: row.count ? 26 : 0,
-                                        }}
-                                    >
-                                        {row.count > 0 &&
-                                            `${deals.length ? Math.round((row.count / deals.length) * 100) : 0}%`}
-                                    </div>
-                                </div>
+            <Tabs.Root defaultValue="revenue" className="min-w-0">
+                <Tabs.List
+                    aria-label="Report views"
+                    className="mb-5 flex max-w-full flex-wrap gap-1 rounded-xl border border-slate-200 bg-white p-1.5 sm:w-fit"
+                >
+                    {(
+                        [
+                            { value: 'revenue', label: 'Revenue' },
+                            { value: 'pipeline', label: 'Pipeline mix' },
+                            { value: 'team', label: 'Team performance' },
+                        ] as const
+                    ).map((tab) => (
+                        <Tabs.Trigger
+                            key={tab.value}
+                            value={tab.value}
+                            className="min-h-10 rounded-lg px-4 text-sm font-medium text-slate-500 outline-none transition hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-emerald-600 data-[state=active]:bg-emerald-800 data-[state=active]:text-white"
+                        >
+                            {tab.label}
+                        </Tabs.Trigger>
+                    ))}
+                </Tabs.List>
+                <Tabs.Content
+                    value="revenue"
+                    className="min-w-0 space-y-5 outline-none"
+                >
+                    <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+                        <section className={`${surfaceClass} min-w-0`}>
+                            <SectionHeading
+                                title="Revenue & opportunity outlook"
+                                detail="Won revenue and open deal value, grouped by close month"
+                            />
+                            <div className="min-w-0 p-3 sm:p-5">
+                                {report.trend.length ? (
+                                    <RevenueChart rows={report.trend} />
+                                ) : (
+                                    <EmptyState
+                                        title="No deals in this window"
+                                        description="Try another owner or a wider reporting period."
+                                    />
+                                )}
+                                <p className="mt-3 text-xs leading-5 text-slate-500">
+                                    Weighted open value = deal value × recorded
+                                    probability. This is a snapshot of current
+                                    deals, not a historical forecast or
+                                    guaranteed revenue.
+                                </p>
                             </div>
-                        ))}
-                        <p className="pt-1 text-xs leading-5 text-slate-400">
-                            Stage counts describe the selected snapshot. Win
-                            rate uses only deals marked Won or Lost.
-                        </p>
-                    </div>
-                </section>
-                <section className={surfaceClass}>
-                    <SectionHeading
-                        title="Where revenue comes from"
-                        detail="Won revenue by company industry"
-                    />
-                    {industries.length ? (
-                        <div className="space-y-6 p-5">
-                            {industries.map((row, index) => (
-                                <div key={row.industry}>
-                                    <div className="mb-2 flex items-center justify-between gap-3">
-                                        <span className="flex items-center gap-2 text-sm text-slate-600">
-                                            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-100 text-[11px] text-slate-400">
-                                                {index + 1}
-                                            </span>
-                                            {row.industry}
-                                        </span>
-                                        <span className="text-sm font-semibold text-slate-800">
-                                            {formatMoney(row.revenue, true)}
-                                        </span>
-                                    </div>
-                                    <div className="ml-8 h-1.5 rounded-full bg-slate-100">
-                                        <div
-                                            className="h-full rounded-full bg-emerald-600"
-                                            style={{
-                                                width: `${revenue ? (row.revenue / revenue) * 100 : 0}%`,
-                                            }}
-                                        />
-                                    </div>
-                                    <p className="mt-1.5 text-right text-[11px] text-slate-400">
-                                        {revenue
-                                            ? Math.round(
-                                                  (row.revenue / revenue) * 100,
-                                              )
-                                            : 0}
-                                        % of won revenue
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-                    ) : (
-                        <EmptyState
-                            title="No won deals in this window"
-                            description="Try a wider close-date window to see your revenue mix."
-                        />
-                    )}
-                </section>
-            </div>
-            <section className={`${surfaceClass} overflow-hidden`}>
-                <SectionHeading
-                    title="Team performance"
-                    detail="Every owner's contribution, from the same deal records"
-                    actions={
-                        <Badge tone="emerald">
-                            {owners.length} team members
-                        </Badge>
-                    }
-                />
-                <div className="overflow-x-auto">
-                    <table className="w-full min-w-[740px] text-left text-sm">
-                        <caption className="sr-only">
-                            Team performance for the selected close-date window
-                        </caption>
-                        <thead className="border-b border-slate-100 bg-slate-50 text-xs text-slate-500">
-                            <tr>
-                                {[
-                                    'Team member',
-                                    'Deals',
-                                    'Open pipeline',
-                                    'Won revenue',
-                                    'Won deals',
-                                    'Win rate',
-                                ].map((label) => (
-                                    <th
-                                        key={label}
-                                        scope="col"
-                                        className="px-5 py-3 font-medium"
+                            <ChartData>
+                                <ReportTable
+                                    label="Revenue trend data"
+                                    headings={[
+                                        'Month',
+                                        'Won revenue',
+                                        'Open pipeline',
+                                        'Weighted open',
+                                        'Deals',
+                                    ]}
+                                >
+                                    {report.trend.map((row) => (
+                                        <tr key={row.key}>
+                                            <th scope="row" className={cell}>
+                                                {row.label}
+                                            </th>
+                                            <td className={cell}>
+                                                {formatMoney(row.revenue)}
+                                            </td>
+                                            <td className={cell}>
+                                                {formatMoney(row.open)}
+                                            </td>
+                                            <td className={cell}>
+                                                {formatMoney(row.weighted)}
+                                            </td>
+                                            <td className={cell}>
+                                                {row.count}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </ReportTable>
+                            </ChartData>
+                        </section>
+                        <section className={`${surfaceClass} min-w-0`}>
+                            <SectionHeading
+                                title="Revenue by industry"
+                                detail="Where the selected won deals came from"
+                            />
+                            {report.industries.length ? (
+                                <div className="p-5">
+                                    <IndustryChart
+                                        rows={report.industries}
+                                        revenue={report.revenue}
+                                    />
+                                    <ul
+                                        aria-label="Revenue by industry"
+                                        className="space-y-3"
                                     >
-                                        {label}
-                                    </th>
-                                ))}
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-100">
-                            {owners.map((owner) => (
-                                <tr key={owner.id}>
-                                    <th
-                                        scope="row"
-                                        className="px-5 py-4 font-medium"
-                                    >
-                                        <span className="flex items-center gap-3">
-                                            <Avatar
-                                                name={owner.name}
-                                                size="sm"
-                                            />
-                                            {owner.name}
-                                        </span>
-                                    </th>
-                                    <td className="px-5 py-4 text-slate-500">
-                                        {owner.count}
-                                    </td>
-                                    <td className="px-5 py-4 text-slate-600">
-                                        {formatMoney(owner.openValue, true)}
-                                    </td>
-                                    <td className="px-5 py-4 font-semibold text-emerald-800">
-                                        {formatMoney(owner.revenue, true)}
-                                    </td>
-                                    <td className="px-5 py-4 text-slate-600">
-                                        {owner.wins}
-                                    </td>
-                                    <td className="px-5 py-4">
-                                        {owner.winRate === null ? (
-                                            <span className="text-xs text-slate-400">
-                                                No closed deals
-                                            </span>
-                                        ) : (
-                                            <Badge
-                                                tone={
-                                                    owner.winRate >= 50
-                                                        ? 'emerald'
-                                                        : 'slate'
-                                                }
-                                            >
-                                                {owner.winRate}%
-                                            </Badge>
+                                        {report.industries.map(
+                                            (item, index) => (
+                                                <li
+                                                    key={item.name}
+                                                    className="flex items-center justify-between gap-3 text-xs"
+                                                >
+                                                    <span className="flex min-w-0 items-center gap-2 text-slate-600">
+                                                        <span
+                                                            className="h-2 w-2 shrink-0 rounded-full"
+                                                            style={{
+                                                                background:
+                                                                    reportPalette[
+                                                                        index %
+                                                                            reportPalette.length
+                                                                    ],
+                                                            }}
+                                                        />
+                                                        {item.name}
+                                                    </span>
+                                                    <span className="shrink-0 font-semibold tabular-nums">
+                                                        {formatMoney(
+                                                            item.value,
+                                                        )}
+                                                    </span>
+                                                </li>
+                                            ),
                                         )}
+                                    </ul>
+                                </div>
+                            ) : (
+                                <EmptyState
+                                    title="No won revenue yet"
+                                    description="Won deals will appear here for this report window."
+                                />
+                            )}
+                        </section>
+                    </div>
+                </Tabs.Content>
+                <Tabs.Content
+                    value="pipeline"
+                    className="min-w-0 space-y-5 outline-none"
+                >
+                    <section className={`${surfaceClass} min-w-0`}>
+                        <SectionHeading
+                            title="Pipeline composition"
+                            detail="Current stage distribution by face value; this is not a conversion funnel"
+                        />
+                        <div className="min-w-0 p-3 sm:p-5">
+                            <StageChart rows={report.stageRows} />
+                        </div>
+                        <ChartData>
+                            <ReportTable
+                                label="Pipeline stage data"
+                                headings={[
+                                    'Stage',
+                                    'Deals',
+                                    'Face value',
+                                    'Weighted open value',
+                                ]}
+                            >
+                                {report.stageRows.map((row) => (
+                                    <tr key={row.label}>
+                                        <th scope="row" className={cell}>
+                                            {row.label}
+                                        </th>
+                                        <td className={cell}>{row.count}</td>
+                                        <td className={cell}>
+                                            {formatMoney(row.value)}
+                                        </td>
+                                        <td className={cell}>
+                                            {formatMoney(row.weighted)}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </ReportTable>
+                        </ChartData>
+                    </section>
+                    <div className="grid gap-4 sm:grid-cols-3">
+                        <MetricCard
+                            label="Past close date"
+                            value={report.overdue.length}
+                            detail="Open deals due before the demo reference date"
+                            icon={<Target size={18} />}
+                        />
+                        <MetricCard
+                            label="Low-confidence opportunities"
+                            value={report.lowConfidence.length}
+                            detail="Open deals with a recorded probability below 40%"
+                            icon={<Gauge size={18} />}
+                        />
+                        <MetricCard
+                            label="Missing a contact"
+                            value={report.missingContact.length}
+                            detail="Open deals without a linked contact"
+                            icon={<SlidersHorizontal size={18} />}
+                        />
+                    </div>
+                </Tabs.Content>
+                <Tabs.Content
+                    value="team"
+                    className="min-w-0 space-y-5 outline-none"
+                >
+                    <section className={`${surfaceClass} min-w-0`}>
+                        <SectionHeading
+                            title="Team performance"
+                            detail="Compare won revenue with probability-weighted open value"
+                        />
+                        <div className="min-w-0 p-3 sm:p-5">
+                            <TeamChart rows={report.owners} />
+                        </div>
+                        <ReportTable
+                            label="Team performance data"
+                            headings={[
+                                'Team member',
+                                'Deals',
+                                'Open pipeline',
+                                'Won revenue',
+                                'Won deals',
+                                'Win rate',
+                            ]}
+                        >
+                            {report.owners.map((item) => (
+                                <tr key={item.id}>
+                                    <th scope="row" className={cell}>
+                                        <button
+                                            className="flex items-center gap-2 font-medium text-emerald-800 hover:underline"
+                                            aria-label={`Inspect ${item.name}`}
+                                            onClick={() => setOwner(item.id)}
+                                        >
+                                            <Avatar
+                                                name={item.name}
+                                                size="sm"
+                                                color={item.color}
+                                            />
+                                            {item.name}
+                                        </button>
+                                    </th>
+                                    <td className={cell}>{item.count}</td>
+                                    <td className={cell}>
+                                        {formatMoney(item.openValue)}
+                                    </td>
+                                    <td
+                                        className={`${cell} font-semibold text-emerald-800`}
+                                    >
+                                        {formatMoney(item.revenue)}
+                                    </td>
+                                    <td className={cell}>{item.wins}</td>
+                                    <td className={cell}>
+                                        {item.winRate === null
+                                            ? 'No closed deals'
+                                            : `${Math.round(item.winRate)}%`}
                                     </td>
                                 </tr>
                             ))}
-                        </tbody>
-                    </table>
-                </div>
+                        </ReportTable>
+                    </section>
+                </Tabs.Content>
+            </Tabs.Root>
+            <section className={`${surfaceClass} min-w-0`}>
+                <SectionHeading
+                    title="Opportunity ledger"
+                    detail={`${ledger.length} matching deals. Stage selection below only filters this drilldown.`}
+                    actions={
+                        <ChoiceFilter
+                            label="Ledger stage"
+                            value={ledgerStage}
+                            onChange={setLedgerStage}
+                            options={data.options.dealStages}
+                            allLabel="All stages"
+                        />
+                    }
+                />
+                {ledger.length ? (
+                    <ReportTable
+                        label="Opportunity ledger"
+                        headings={[
+                            'Opportunity',
+                            'Stage',
+                            'Value',
+                            'Probability',
+                            'Close date',
+                        ]}
+                    >
+                        {ledger.map((deal) => (
+                            <tr key={deal.id}>
+                                <th scope="row" className={cell}>
+                                    <button
+                                        onClick={() => editDeal(deal)}
+                                        className="flex items-center gap-2 text-left font-medium text-slate-900 hover:text-emerald-800"
+                                    >
+                                        {deal.name}
+                                        <ArrowUpRight
+                                            className="shrink-0 text-slate-400"
+                                            size={14}
+                                        />
+                                    </button>
+                                </th>
+                                <td className={cell}>
+                                    <Badge tone={statusTone(deal.stage)}>
+                                        {
+                                            data.options.dealStages.find(
+                                                (stage) =>
+                                                    stage.value === deal.stage,
+                                            )?.label
+                                        }
+                                    </Badge>
+                                </td>
+                                <td className={cell}>
+                                    {formatMoney(deal.value)}
+                                </td>
+                                <td className={cell}>{deal.probability}%</td>
+                                <td className={cell}>
+                                    {formatDate(deal.closeDate)}
+                                </td>
+                            </tr>
+                        ))}
+                    </ReportTable>
+                ) : (
+                    <EmptyState
+                        title="No matching opportunities"
+                        description="Choose another stage or adjust the report filters."
+                    />
+                )}
             </section>
+            <p className="text-xs leading-5 text-slate-500">
+                USD · Based on current browser-local records · Demo reference:{' '}
+                {data.today}. Changes made in the CRM immediately update these
+                reports.
+            </p>
         </div>
     )
 }
