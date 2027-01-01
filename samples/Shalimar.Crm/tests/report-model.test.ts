@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { buildReport } from '../Client/views/report-model'
+import { buildReport } from '../Features/Reports/report-model'
 import type { ComponentProps } from '../Generated/shalimar-types.g'
 
 type Snapshot = ComponentProps['reportsProps']['data']

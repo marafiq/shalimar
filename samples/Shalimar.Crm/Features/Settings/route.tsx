@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { pages } from '../../Client/pages'
-import { CrmPage } from '../../Client/CrmPage'
-import Settings from '../../Client/views/Settings'
+import { pages } from '../../Shared/pages'
+import { CrmPage } from '../../Shared/CrmPage'
+import Settings from './Settings'
 
 export const Route = createFileRoute('/settings')({
     ...pages.route('settingsProps'),

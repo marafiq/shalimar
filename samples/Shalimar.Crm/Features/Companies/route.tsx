@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { pages } from '../../Client/pages'
-import { CrmPage } from '../../Client/CrmPage'
-import Companies from '../../Client/views/Companies'
+import { pages } from '../../Shared/pages'
+import { CrmPage } from '../../Shared/CrmPage'
+import Companies from './Companies'
 
 export const Route = createFileRoute('/companies')({
     ...pages.route('companiesProps'),

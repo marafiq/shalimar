@@ -23,7 +23,6 @@
     ]
   },
   "include": [
-    "Client",
     "Features",
     "Generated",
     "Shared"

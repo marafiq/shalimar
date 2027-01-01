@@ -1,0 +1,29 @@
+bun test v1.5.0 (9749a871a)
+
+samples/Shalimar.Crm/tests/report-model.test.ts:
+(pass) calendar windows > quarter containing 2024-02-29 includes both endpoints [18.88ms]
+(pass) calendar windows > quarter containing 2024-06-30 includes both endpoints [5.56ms]
+(pass) calendar windows > quarter containing 2024-07-01 includes both endpoints [0.82ms]
+(pass) calendar windows > quarter containing 2024-12-31 includes both endpoints [1.75ms]
+(pass) calendar windows > annual buckets include leap day and year endpoints, excluding adjacent years [25.79ms]
+(pass) calendar windows > all dates sorts sparse months across years [0.97ms]
+(pass) calendar windows > DateOnly year in 0001-02-01 is not remapped to the twentieth century [3.74ms]
+(pass) calendar windows > DateOnly year in 0004-02-29 is not remapped to the twentieth century [6.39ms]
+(pass) calendar windows > DateOnly year in 0099-02-01 is not remapped to the twentieth century [0.32ms]
+(pass) calendar windows > maximum DateOnly year has correct fourth-quarter and annual endpoints [4.55ms]
+(pass) financial definitions and shared filter scope > wins use closed-deal denominator; probabilities apply only to open value [8.37ms]
+(pass) financial definitions and shared filter scope > owner null scopes every aggregate [12.72ms]
+(pass) financial definitions and shared filter scope > owner 00000000-0000-0000-0000-000000000001 scopes every aggregate [0.66ms]
+(pass) financial definitions and shared filter scope > owner 00000000-0000-0000-0000-000000000002 scopes every aggregate [0.38ms]
+(pass) financial definitions and shared filter scope > server metadata defines won semantics, not English stage names [0.41ms]
+(pass) financial definitions and shared filter scope > risk lists use strict thresholds and exclude closed or other-owner deals [0.20ms]
+(pass) financial definitions and shared filter scope > does not mutate input records, arrays, or metadata [0.62ms]
+(pass) empty and zero denominators > empty quarter has null rates, zero values and complete month buckets [1.23ms]
+(pass) empty and zero denominators > open-only data has no win rate despite having deals [0.13ms]
+(pass) empty and zero denominators > zero-dollar win is a real win; loss-only data has a zero rate [0.20ms]
+(pass) empty and zero denominators > owner with no deals has empty scoped results and null rate [0.07ms]
+
+ 21 pass
+ 0 fail
+ 102 expect() calls
+Ran 21 tests across 1 file. [148.00ms]

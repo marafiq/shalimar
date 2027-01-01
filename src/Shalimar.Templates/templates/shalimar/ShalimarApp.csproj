@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <PackageReference Include="Shalimar.Runtime" Version="1.0.0-local" />
+    <PackageReference Include="Shalimar.FluentValidation" Version="1.0.0-local" />
     <PackageReference Include="Shalimar.Vite" Version="1.0.0-local" />
     <PackageReference Include="Shalimar.SourceGenerator" Version="1.0.0-local" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <PackageReference Include="Shalimar.RoslynAnalyzer" Version="1.0.0-local" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />

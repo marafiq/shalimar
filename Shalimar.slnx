@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Shalimar.Runtime/Shalimar.Runtime.csproj" />
+    <Project Path="src/Shalimar.FluentValidation/Shalimar.FluentValidation.csproj" />
     <Project Path="src/Shalimar.SourceGenerator/Shalimar.SourceGenerator.csproj" />
     <Project Path="src/Shalimar.MSBuildTasks/Shalimar.MSBuildTasks.csproj" />
     <Project Path="src/Shalimar.RoslynAnalyzer/Shalimar.RoslynAnalyzer.csproj" />
@@ -9,6 +10,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Shalimar.Crm.Tests/Shalimar.Crm.Tests.csproj" />
+    <Project Path="tests/Shalimar.FluentValidation.Tests/Shalimar.FluentValidation.Tests.csproj" />
     <Project Path="tests/Shalimar.Runtime.Tests/Shalimar.Runtime.Tests.csproj" />
     <Project Path="tests/Shalimar.SourceGenerator.Tests/Shalimar.SourceGenerator.Tests.csproj" />
     <Project Path="tests/Shalimar.RoslynAnalyzer.Tests/Shalimar.RoslynAnalyzer.Tests.csproj" />

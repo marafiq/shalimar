@@ -142,7 +142,7 @@ public class PageProtocolTests
         using var response = await SendPage(fixture.Client, path);
         Assert.Equal(expected, (await Json(response)).GetProperty("url").GetString());
         var html = await fixture.Client.GetStringAsync(path);
-        Assert.Contains("src=\"/mounted/Client/main.tsx\"", html);
+        Assert.Contains("src=\"/mounted/Shared/main.tsx\"", html);
         Assert.Equal(expected, ShellRendererTests.Bootstrap(html).GetProperty("url").GetString());
     }
 

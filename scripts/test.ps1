@@ -36,6 +36,7 @@ if ($runUnit) {
     Write-Host "Running unit tests..." -ForegroundColor Cyan
     $unitProjects = @(
         "$RepoRoot/tests/Shalimar.Runtime.Tests/Shalimar.Runtime.Tests.csproj",
+        "$RepoRoot/tests/Shalimar.FluentValidation.Tests/Shalimar.FluentValidation.Tests.csproj",
         "$RepoRoot/tests/Shalimar.SourceGenerator.Tests/Shalimar.SourceGenerator.Tests.csproj",
         "$RepoRoot/tests/Shalimar.RoslynAnalyzer.Tests/Shalimar.RoslynAnalyzer.Tests.csproj",
         "$RepoRoot/tests/Shalimar.MSBuildTasks.Tests/Shalimar.MSBuildTasks.Tests.csproj",

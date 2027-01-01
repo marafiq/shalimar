@@ -17,7 +17,7 @@ public class ShellRendererTests
         await using var fixture = await PageServer.Start();
         var html = await fixture.Client.GetStringAsync("/page");
         Assert.Contains("src=\"/@vite/client\"", html);
-        Assert.Contains("src=\"/Client/main.tsx\"", html);
+        Assert.Contains("src=\"/Shared/main.tsx\"", html);
         Assert.Contains("id=\"__SHALIMAR_PAGE__\" type=\"application/json\"", html);
         Assert.DoesNotContain("window.__SHALIMAR", html);
         Assert.Equal("pageProps", Bootstrap(html).GetProperty("component").GetString());

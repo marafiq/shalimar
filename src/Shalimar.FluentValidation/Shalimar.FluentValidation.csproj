@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Shalimar.FluentValidation</PackageId>
+    <Description>FluentValidation rules mapped to Shalimar mutation field errors using the fixed JSON contract.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <ProjectReference Include="../Shalimar.Runtime/Shalimar.Runtime.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>

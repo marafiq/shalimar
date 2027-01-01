@@ -1,0 +1,68 @@
+$ playwright test field-validation.spec.ts --grep "New Deal blank name" "--reporter=list" "--output=/workspace/repair-evidence/inline-red-results"
+
+Running 1 test using 1 worker
+
+(node:10467) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10467) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 field-validation.spec.ts:30:1 › New Deal blank name shows persistent associated inline error and corrects through real save (21.8s)
+
+
+  1) field-validation.spec.ts:30:1 › New Deal blank name shows persistent associated inline error and corrects through real save 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      32 |   const dialog = page.getByRole('dialog'), name = dialog.getByLabel('Name', { exact: true })
+      33 |   await dialog.getByLabel('Notes', { exact: true }).fill('Keep this draft through validation.')
+    > 34 |   expect.soft(await dialog.locator('form').evaluate(form => (form as HTMLFormElement).noValidate)).toBe(true)
+         |                                                                                                    ^
+      35 |   const replies: number[] = []
+      36 |   page.on('response', response => { if (response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/demo/deals')) replies.push(response.status()) })
+      37 |   await dialog.getByRole('button', { name: 'Save deal', exact: true }).click()
+        at /workspace/shalimar/samples/Shalimar.Crm/tests/field-validation.spec.ts:34:100
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('dialog').getByLabel('Name', { exact: true })
+    Expected: [32m"true"[39m
+    Received: [31m""[39m
+    Timeout:  10000ms
+
+    Call log:
+    [2m  - Expect "toHaveAttribute" with timeout 10000ms[22m
+    [2m  - waiting for getByRole('dialog').getByLabel('Name', { exact: true })[22m
+    [2m    12 × locator resolved to <input value="" required="" maxlength="160" placeholder="e.g. Enterprise partnership"/>[22m
+    [2m       - unexpected value "null"[22m
+
+
+      4 |
+      5 | async function inlineError(field: Locator) {
+    > 6 |   await expect(field).toHaveAttribute('aria-invalid', 'true')
+        |                       ^
+      7 |   const ids = (await field.getAttribute('aria-describedby'))?.split(/\s+/).filter(Boolean) ?? []
+      8 |   expect(ids.length, 'Invalid control references persistent error text').toBeGreaterThan(0)
+      9 |   for (const id of ids) {
+        at inlineError (/workspace/shalimar/samples/Shalimar.Crm/tests/field-validation.spec.ts:6:23)
+        at /workspace/shalimar/samples/Shalimar.Crm/tests/field-validation.spec.ts:38:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../repair-evidence/inline-red-results/field-validation-New-Deal--7165b--corrects-through-real-save/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../repair-evidence/inline-red-results/field-validation-New-Deal--7165b--corrects-through-real-save/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../repair-evidence/inline-red-results/field-validation-New-Deal--7165b--corrects-through-real-save/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../repair-evidence/inline-red-results/field-validation-New-Deal--7165b--corrects-through-real-save/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    field-validation.spec.ts:30:1 › New Deal blank name shows persistent associated inline error and corrects through real save 
+error: script "test" exited with code 1

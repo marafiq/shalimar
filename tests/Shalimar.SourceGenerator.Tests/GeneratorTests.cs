@@ -6,6 +6,21 @@ namespace Shalimar.SourceGenerator.Tests;
 public class GeneratorTests
 {
     [Fact]
+    public async Task VirtualRoutesUseSharedBootstrapAndFeatureOwnedViews()
+    {
+        var result = GeneratorTestHarness.Run(GeneratorTestHarness.Source(
+            "public record RootProps(string Message);",
+            "app.MapGet(\"/example\", () => \"ok\").WithJsxFile(\"Features/Example/route.tsx\").AsComponent<RootProps>();"));
+        result.AssertSuccess();
+        var routes = result.TypeScript["shalimar-routes.g.ts"].Replace(
+            "import { rootRoute, index, route } from '@tanstack/virtual-file-routes'",
+            "const rootRoute = (root, children) => ({root, children}); const index = file => ({file}); const route = (path, file) => ({path, file});");
+        Assert.Equal("Shared/root.tsx|example|Features/Example/route.tsx",
+            await GeneratorTestHarness.ExecuteTypeScript(routes +
+                "\nconsole.log([routes.root, routes.children[0].path, routes.children[0].file].join('|'))"));
+    }
+
+    [Fact]
     public void DiscoversActualEndpointAndCompilesGeneratedCSharp()
     {
         var result = GeneratorTestHarness.Run(GeneratorTestHarness.Source(

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "valid-unbuilt-layout",
+    "expected": true,
+    "exit": 0,
+    "output": "  Verified feature-owned layout with Shared bootstrap\n"
+  },
+  {
+    "name": "valid-built-layout",
+    "expected": true,
+    "exit": 0,
+    "output": "  Verified feature-owned layout with Shared bootstrap\n"
+  },
+  {
+    "name": "legacy-client-directory",
+    "expected": false,
+    "exit": 1,
+    "output": "Exception: /workspace/shalimar/scripts/assert-application-layout.ps1:9\nLine |\n   9 |      throw \"Application architecture violation: Client directory is fo \u2026\n     |      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n     | Application architecture violation: Client directory is forbidden;\n     | feature code belongs in Features.\n"
+  },
+  {
+    "name": "legacy-route-root",
+    "expected": false,
+    "exit": 1,
+    "output": "Exception: /workspace/shalimar/scripts/assert-application-layout.ps1:18\nLine |\n  18 |      throw \"Generated routes must use Shared/root.tsx.\"\n     |      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n     | Generated routes must use Shared/root.tsx.\n"
+  },
+  {
+    "name": "legacy-only-manifest",
+    "expected": false,
+    "exit": 1,
+    "output": "Exception: /workspace/shalimar/scripts/assert-application-layout.ps1:23\nLine |\n  23 |          throw \"Production manifest must expose Shared/main.tsx.\"\n     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n     | Production manifest must expose Shared/main.tsx.\n"
+  },
+  {
+    "name": "mixed-legacy-manifest",
+    "expected": false,
+    "exit": 1,
+    "output": "Exception: /workspace/shalimar/scripts/assert-application-layout.ps1:26\nLine |\n  26 |          throw \"Production manifest contains a forbidden legacy Client \u2026\n     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n     | Production manifest contains a forbidden legacy Client entry.\n"
+  },
+  {
+    "name": "clean-source-layout",
+    "expected": true,
+    "exit": 0,
+    "output": "Feature architecture check passed: no Client application or centralized Shared views/forms.\n"
+  },
+  {
+    "name": "nested-client-directory",
+    "expected": false,
+    "exit": 1,
+    "output": "Architecture violation: /tmp/architecture-judge-7tgpzj_b/repo/samples/Shalimar.Crm/Features/Contacts/Client\n"
+  },
+  {
+    "name": "central-shared-views",
+    "expected": false,
+    "exit": 1,
+    "output": "Feature UI must not be centralized in samples/Shalimar.Crm/Shared/views\n"
+  },
+  {
+    "name": "central-shared-forms",
+    "expected": false,
+    "exit": 1,
+    "output": "Feature UI must not be centralized in src/Shalimar.Templates/templates/shalimar/Shared/forms.tsx\n"
+  }
+]

@@ -28,6 +28,7 @@ if ($LASTEXITCODE -ne 0) { throw "dotnet build failed" }
 Write-Host "[2/2] Packing NuGet packages..." -ForegroundColor Cyan
 $projects = @(
     "src/Shalimar.Runtime/Shalimar.Runtime.csproj",
+    "src/Shalimar.FluentValidation/Shalimar.FluentValidation.csproj",
     "src/Shalimar.SourceGenerator/Shalimar.SourceGenerator.csproj",
     "src/Shalimar.MSBuildTasks/Shalimar.MSBuildTasks.csproj",
     "src/Shalimar.RoslynAnalyzer/Shalimar.RoslynAnalyzer.csproj",

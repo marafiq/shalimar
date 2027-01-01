@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { pages } from '../../Client/pages'
+import { pages } from '../../Shared/pages'
 import { QuoteForm } from './QuoteForm'
 export const Route = createFileRoute('/examples/$id')({
     ...pages.route('exampleProps'),

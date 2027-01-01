@@ -23,7 +23,7 @@ internal sealed class ShalimarAssets(IWebHostEnvironment environment, IShalimarA
         string[] css;
         if (environment.IsDevelopment())
         {
-            script = "/Client/main.tsx";
+            script = "/Shared/main.tsx";
             css = [];
         }
         else
@@ -35,8 +35,8 @@ internal sealed class ShalimarAssets(IWebHostEnvironment environment, IShalimarA
             Dictionary<string, ManifestEntry>? entries;
             try { entries = JsonSerializer.Deserialize<Dictionary<string, ManifestEntry>>(manifest, ShalimarProtocol.Json); }
             catch (JsonException ex) { throw new InvalidOperationException($"Shalimar: Invalid Vite manifest at '{path}'.", ex); }
-            if (entries == null || !entries.TryGetValue("Client/main.tsx", out var entry) || entry == null || string.IsNullOrEmpty(entry.File))
-                throw new InvalidOperationException("Shalimar: Vite manifest must contain a Client/main.tsx entry with a file.");
+            if (entries == null || !entries.TryGetValue("Shared/main.tsx", out var entry) || entry == null || string.IsNullOrEmpty(entry.File))
+                throw new InvalidOperationException("Shalimar: Vite manifest must contain a Shared/main.tsx entry with a file.");
             script = AssetPath(entry.File);
             var styles = new List<string>();
             var visited = new HashSet<string>(StringComparer.Ordinal);
@@ -53,7 +53,7 @@ internal sealed class ShalimarAssets(IWebHostEnvironment environment, IShalimarA
                     if (!styles.Contains(asset, StringComparer.Ordinal)) styles.Add(asset);
                 }
             }
-            CollectStyles("Client/main.tsx");
+            CollectStyles("Shared/main.tsx");
             css = styles.ToArray();
         }
         var fingerprint = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(identity).Concat(manifest).ToArray())).ToLowerInvariant();

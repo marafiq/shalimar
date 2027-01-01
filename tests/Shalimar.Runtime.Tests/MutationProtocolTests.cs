@@ -31,6 +31,8 @@ public sealed class TestMutationCatalog : IMutationCatalog
         .Append(new MutationContract("serialization", "/serialization", typeof(WriteRequest), typeof(FragileSuccess), typeof(WriteError),
             new MutationInputSchema(new(MutationSchemaKind.Object, properties:
             [new("name", new(MutationSchemaKind.String)), new("tags", new(MutationSchemaKind.Array, children: [new(MutationSchemaKind.String)]))]), new Dictionary<string, MutationSchemaNode>())))
+        .Append(MutationBindingTests.Contract)
+        .Append(MutationBindingTests.RootContract)
         .ToArray();
 }
 

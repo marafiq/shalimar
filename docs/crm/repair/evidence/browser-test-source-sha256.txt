@@ -1,0 +1,3 @@
+4ff12ea2a90bbc3dcf2b43d4f0fb7f34f739f0d4164eb7caaca014a516b35b58  samples/Shalimar.Crm/tests/field-validation.spec.ts
+fae213d7acecf21cde89eb3d59c5911a072e80422e8a44a8b4c9d20da7b13346  samples/Shalimar.Crm/tests/validation.spec.ts
+8f1d26db7c8209b4932ecc8b42f8cfce9478e0c072630071ce3255fb960938dc  samples/Shalimar.Crm/tests/crud.spec.ts

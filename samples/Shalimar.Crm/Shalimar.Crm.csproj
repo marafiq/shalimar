@@ -4,7 +4,7 @@
     <ShalimarTasksAssembly>$(MSBuildThisFileDirectory)../../src/Shalimar.MSBuildTasks/bin/$(Configuration)/netstandard2.0/Shalimar.MSBuildTasks.dll</ShalimarTasksAssembly>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="FluentValidation" />
+    <ProjectReference Include="../../src/Shalimar.FluentValidation/Shalimar.FluentValidation.csproj" />
     <ProjectReference Include="../../src/Shalimar.Runtime/Shalimar.Runtime.csproj" />
     <ProjectReference Include="../../src/Shalimar.Vite/Shalimar.Vite.csproj" />
     <ProjectReference Include="../../src/Shalimar.SourceGenerator/Shalimar.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />

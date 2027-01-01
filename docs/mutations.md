@@ -67,7 +67,15 @@ Read/write ignore and number-handling attributes have separate semantics.
 Generated structural validation closes the serializer's collection/generic
 nullability gap: `[null]` is rejected for `List<string>`. It also checks declared
 requiredness, nested fields, and tagged shapes. System.Text.Json then checks CLR
-conversion, scalar formats, and numeric ranges. TypeScript `number` and `string`
+conversion, scalar formats, and numeric ranges. Syntactically valid values that cannot bind
+(for example an empty DateOnly, invalid GUID, fractional integer, or out-of-range
+number) return HTTP 422 `validation` with a sanitized `conversion` error. When
+its serializer path uniquely matches the submitted JSON, the error uses that
+field's JSON Pointer, including array indexes and escaped property names. Missing,
+ambiguous, or over-budget path resolution produces a root error (`path: ""`),
+which forms must show in their error summary. Exception messages and submitted
+values are never included. Malformed JSON remains HTTP 400 `invalid` with code
+`malformed_json`; structural validation remains unchanged. TypeScript `number` and `string`
 do not encode every CLR range or format.
 
 Built-in string-enum converters accept more input spellings than they emit,
@@ -93,6 +101,12 @@ and a discriminator assignable to the dictionary value type; otherwise TypeScrip
 cannot express the reserved-key rule without admitting invalid values.
 
 ## Business validation and resource bounds
+
+For FluentValidation, prefer `ShalimarValidator<TRequest>` from the
+[`Shalimar.FluentValidation` package](fluent-validation.md). Declare
+`RuleFor`/`RuleForEach` expressions and register the validator as scoped
+`IMutationValidator<TRequest>`. The adapter derives field paths from the fixed
+JSON contract; applications do not handwrite path strings for those rules.
 
 Register a scoped `IMutationValidator<TRequest>` for additional rules. Its async
 `ValidateAsync(request, http, cancellationToken)` returns

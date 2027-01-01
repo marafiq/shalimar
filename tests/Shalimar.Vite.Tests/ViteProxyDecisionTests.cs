@@ -5,11 +5,21 @@ namespace Shalimar.Vite.Tests;
 
 public class ViteProxyDecisionTests
 {
+    [Fact]
+    public void SharedOwnsBootstrapProxyConventionWithoutLegacyClientPrefix()
+    {
+        var options = new ViteOptions();
+        Assert.Contains("/Shared", options.ProxyPaths);
+        Assert.DoesNotContain("/Client", options.ProxyPaths);
+        Assert.True(ViteProxyDecision.ShouldProxyToVite("/Shared/runtime", options));
+        Assert.False(ViteProxyDecision.ShouldProxyToVite("/Client", options));
+    }
+
     [Theory]
     [InlineData("/__vite_ping")]
     [InlineData("/@vite/client")]
     [InlineData("/@fs/some/path")]
-    [InlineData("/Client/main.tsx")]
+    [InlineData("/Shared/main.tsx")]
     [InlineData("/Features/Home/index.tsx")]
     [InlineData("/Generated/routeTree.gen.ts")]
     public void ShouldProxyToVite_ReturnsTrue_ForKnownDevPaths(string path)

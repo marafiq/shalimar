@@ -1,0 +1,3 @@
+      Now listening on: http://localhost:5099
+      Hosting environment: Production
+      Content root path: /workspace/shalimar/src/Shalimar.IntegrationApp

@@ -86,7 +86,12 @@ internal sealed class MutationRuntime
             if (errors.Count > 0) return new(default, version, new MutationJsonResult<ShalimarMutationProtocol.ValidationEnvelope>(422, new(name, version, errors)));
             TRequest? request;
             try { request = document.RootElement.Deserialize<TRequest>(_json); }
-            catch (JsonException) { return Invalid(400, "invalid_request"); }
+            catch (JsonException exception)
+            {
+                var path = MutationBindingPath.Resolve(document.RootElement, exception.Path, token);
+                MutationValidationError[] bindingErrors = [new(path, "conversion", "Enter a value in the required format and range.")];
+                return new(default, version, new MutationJsonResult<ShalimarMutationProtocol.ValidationEnvelope>(422, new(name, version, bindingErrors)));
+            }
             if (request == null) return Invalid(400, "invalid_request");
             token.ThrowIfCancellationRequested();
             if (http.RequestServices.GetService<IMutationValidator<TRequest>>() is { } validator)

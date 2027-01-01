@@ -53,7 +53,7 @@ test('company, contact, deal and task relationships support a full lifecycle', a
   await page.goto('/pipeline')
   await page.getByRole('button', { name: 'New deal', exact: true }).click()
   await dialog.getByLabel('Name', { exact: true }).fill('Workflow Opportunity')
-  await dialog.getByRole('combobox', { name: 'Company', exact: true }).selectOption({ label: 'Workflow Company' })
+  await dialog.getByRole('combobox', { name: 'Company (optional)', exact: true }).selectOption({ label: 'Workflow Company' })
   await dialog.getByRole('combobox', { name: 'Contact', exact: true }).selectOption({ label: 'Workflow Partner' })
   await dialog.getByLabel('Value (USD)', { exact: true }).fill('25000')
   await save(page, dialog, 'deals')

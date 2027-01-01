@@ -1,6 +1,6 @@
 # Shalimar CRM
 
-A complete, fictional CRM workspace built with Shalimar, React, and Tailwind CSS.
+A fictional CRM workspace built with Shalimar, React, and Tailwind CSS.
 Explore overview analytics, contacts, companies, deal boards, tasks, reports, and
 local preferences. Create/edit records, follow relationships, change deal stages,
 complete tasks, filter/sort tables, search globally, export CSV, and reset the demo.
@@ -47,12 +47,20 @@ Business rules use FluentValidation's typed property expressions, for example:
 RuleFor(x => x.Name).NotEmpty().MaximumLength(120);
 ```
 
-The sample's `CrmValidator<T>` adapter maps CLR property paths and numeric array/list
-indexes to JSON Pointers, respecting `JsonPropertyName` and pointer escaping. It is
-not a general-purpose FluentValidation adapter: `OverridePropertyName`, dictionary
-paths, and root-collection paths are unsupported. Property-name overrides can cause
-a configuration exception rather than a validation response. Current CRM rules do
-not use these features. Extend the mapping policy and tests before adopting them.
+The reusable `Shalimar.FluentValidation` package supplies `ShalimarValidator<T>`.
+It maps FluentValidation property paths through serializer metadata into structured
+JSON Pointer errors. See [its supported paths and limits](../../docs/fluent-validation.md).
+
+Screens, forms, domain contracts, validators and normalization live together under
+`Features/<Feature>/`. `Shared` holds bootstrap, shell, transport, generic UI and
+demo persistence infrastructure; there is no separate `Client` application.
+
+Forms preserve server field errors, display persistent messages below their
+controls and focus the first invalid field. Correction clears that field's errors
+without clearing unrelated errors or losing the draft. Browser validation does not
+intercept submission. Blank numeric drafts stay blank instead of becoming zero;
+the deal company is optional, matching its C# contract. C# business rules remain
+authoritative; browser helpers bind input and display errors.
 
 ## Build and run
 
