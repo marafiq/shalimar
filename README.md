@@ -74,6 +74,7 @@ What it does:
 - **restore**: `dotnet restore` + `bun install`
 - **build**: `dotnet build`
 - **unit tests**: runs each unit test project under `tests/` (excludes Playwright by design)
+- **benchmark fixture checks**: starts the production page/mutation benchmark hosts and checks their outputs without collecting timings
 - **integration pipeline**: pack local NuGets → `dotnet new shalimar` → build IntegrationApp → run Playwright
 
 Playwright artifacts:

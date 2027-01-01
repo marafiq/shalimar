@@ -50,6 +50,8 @@ if ($runUnit) {
         dotnet test @args
         if ($LASTEXITCODE -ne 0) { throw "Unit tests failed: $project" }
     }
+
+    & "$PSScriptRoot/validate-benchmarks.ps1" -NoBuild:$NoBuild
 }
 
 if ($runIntegration) {

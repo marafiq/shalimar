@@ -1,0 +1,23 @@
+{
+  "manifestEntry": "Shared/main.tsx",
+  "files": {
+    "Shalimar.Crm.dll": "f062421111c964e4477ec135fa1b8fc2eb8a3f49b6657fe91334036ff7f2b256",
+    "Shalimar.FluentValidation.dll": "0fc4dcd4f689148f0ae8f71328d00177a4d3e85720e0c446a5fb5e7e8a5f3a8e",
+    "Shalimar.Runtime.dll": "25959b80f23e4f01d2089587bfe29cd726ca6ffe59f0441b345bc52ab16464f0",
+    "wwwroot/dist/.vite/manifest.json": "fbed046762c73fc77286f767d71fbfed1ac0568100280e3036c48f19ca536193",
+    "wwwroot/dist/assets/Contacts-Bs8xx7S1.js": "4ea658b5d9fd41064d0b7163ab515b87252c04b79bc61c43b04a7d8d9ec809cb",
+    "wwwroot/dist/assets/Pipeline-CuxFSmAP.js": "6c0c8a7c2a0311dfcb8f73d6c8559ede42e82809b46bb3dcae67f9b46622d9ed",
+    "wwwroot/dist/assets/Reports-D_DLweMG.js": "086988ee238835d47b7582567d66ce130e185fe92ca5bea6630f52e35381aea7",
+    "wwwroot/dist/assets/index-CFi-WFFK.js": "0ffb24b868a2e54063fdd5d683f89d932ea9c7efe8d93cd53ff72e13bac38b6b",
+    "wwwroot/dist/assets/index-C_TS70y4.js": "25bbdaeb525db4375a2757e5ef8fef15fa9a48097a0842a1ce3a99d5c6be1371",
+    "wwwroot/dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+    "wwwroot/dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+    "wwwroot/dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190",
+    "wwwroot/dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6",
+    "wwwroot/dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+    "wwwroot/dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "wwwroot/dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2",
+    "wwwroot/dist/assets/main-Cz1Q6a8l.js": "997fd4f5d23fc46db2b83f645902e51b3ac6bcd387c225dd9f9b648d6d6eb977",
+    "wwwroot/dist/assets/main-RxGIeI9e.css": "a83640864a20b7cd1dcf355e6e255219cc2da7789cdeca58e20f958e9fe05b33"
+  }
+}

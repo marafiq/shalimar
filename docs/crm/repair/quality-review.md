@@ -1,8 +1,24 @@
 # Independent validation and feature-ownership review
 
-**Verdict: PASS for the reviewed validation repair, typed form/result handling, reusable adapter and feature-ownership scope. No unresolved source or observed workflow blocker remains.** This reviewer made no production edits and ran no builds or competing browser tests. Source inspection is independent; execution evidence below was produced by root and the independent browser/architecture reviewers and inspected before acceptance.
+**Final revised verdict: PASS within the documented validation repair, typed form/result handling, reusable adapter and feature-ownership scope.** No unresolved source or observed workflow blocker remains after the tagged-collection correction and renewed verification. The prior PASS was withdrawn when GitHub review found the genuine mapping defect described below. This verdict covers the identified corrected source and published preview, not universal compatibility or an unobserved public rollout.
 
-Reviewed the repair working tree on base `22d829595a665278672e44a616566dd8ddb266bc`. It was not yet a committed release at review time. Exact inspected implementation hashes are recorded in `judge-quality-source-sha256.txt` and were rechecked unchanged after final browser execution. Published application/runtime/adapter/asset identities are in `final-preview-assets.json`.
+This reviewer made no production edits and ran no builds or competing browser tests. Source inspection was independent. Root and the independent browser/architecture reviewers produced the execution evidence, which was inspected before acceptance.
+
+The corrected source freeze is `docs/crm/repair/evidence/reviewed-source-revision.json`, branch `fix/feature-owned-validation`, base `909f284824e4daeeab56fdd0c9ac0581709dc1a9`. `judge-quality-revision-sha256.txt` identifies the corrected adapter/tests/docs and was rechecked unchanged after the revised browser run. Published identities are in `revision-preview-assets.json`. The older `judge-quality-source-sha256.txt` and `final-preview-assets.json` identify source A, not the corrected adapter.
+
+## Post-review correction and renewed acceptance
+
+The tagged-collection defect was missed by this review and is a genuine correctness issue, not an unsupported-shape exception. A CLR path such as `Items[0]` must resolve to `/items/$values/0` when the declared polymorphic collection serializes a discriminator envelope. Plain collections and untagged subtypes still use `/items/0`.
+
+The revised implementation was independently read: it follows each request instance through the declared serializer contract, chooses only registered runtime subtype metadata, inserts `$values` only for tagged enumerable indexes, caches member reads and incremental sequence traversal per mapping pass, checks cancellation and disposes enumerators. Root collection parameter aliases come from actual FluentValidation identity-rule metadata, not guessed error strings. No additional concrete source blocker was identified.
+
+The tests compare error pointers with actual serialized documents for tagged/plain/untagged/root/nested/declared-concrete collections and derived-only renamed members. Traversal tests count reads, advances and disposal. An initial revised fixture exposed two distinct serialized fields for a renamed CLR override; the mapper correctly refuses that ambiguity, and the revised test verifies actual metadata/JSON plus explicit rejection. Documentation now states that bound. `tagged-collections-final.log` records all 25 adapter tests passing on the frozen correction. `tagged-collections-red.log` preserves the pre-fix four failures; `tagged-collections-green.log` retains the intermediate 23/24 result and its actual ambiguity finding. `judge-quality-revision-sha256.txt` identifies the reviewed correction/tests/docs.
+
+The fresh `framework-revision.log` completed successfully: 493 .NET unit tests (including all 25 adapter cases), 86 TypeScript tests, fresh packaging/template creation, Shared layout/marker checks and 24 production integration browser cases. Both benchmark startup preflight fixtures also passed with the new Shared manifest entry.
+
+**The complete revised CRM run passed 55/55 in 4.4 minutes**, including all 13 field cases and the existing full workflow regression suite (`browser-revision.log`). `crm-revision.log` records the revised Release/strict TypeScript/typed-field negative compile probe/publish.
+
+The unchanged JavaScript alone does not identify the backend correction; `revision-preview-assets.json` records adapter DLL SHA-256 `0fc4dcd4f689148f0ae8f71328d00177a4d3e85720e0c446a5fb5e7e8a5f3a8e`, runtime DLL `25959b80f23e4f01d2089587bfe29cd726ca6ffe59f0441b345bc52ab16464f0`, and CRM DLL `f062421111c964e4477ec135fa1b8fc2eb8a3f49b6657fe91334036ff7f2b256`. The Shared entry `main-Cz1Q6a8l.js` remains SHA-256 `997fd4f5d23fc46db2b83f645902e51b3ac6bcd387c225dd9f9b648d6d6eb977`. This evidence closes the HOLD for code and published-preview acceptance.
 
 ## Source findings
 
@@ -18,13 +34,13 @@ The feature split is substantive: feature forms, views, DTOs, validators and nor
 
 `Shalimar.FluentValidation` supplies a reusable `ShalimarValidator<T>` over actual FluentValidation rules. It maps CLR member paths through the fixed input serializer metadata, preserves codes/messages, escapes pointer names, supports root/nested/indexed paths and checks cancellation before/after async validation and during mapping. Package/project references, packing and test registration are present, including the actual template dependency.
 
-The adapter is deliberately bounded: arbitrary overridden paths, dictionary enumeration indexes and derived-only members reached through polymorphic base declarations are not inferred. `docs/fluent-validation.md` documents those limits. It does not supply generated Zod schemas, JavaScript rule translation or form defaults.
+In source A, derived-only polymorphic members were not inferred. The revised mapper supports registered runtime subtype metadata. Arbitrary overridden paths, dictionary enumeration indexes, ambiguous CLR-to-wire member names and unregistered subtype fallback remain explicit unsupported bounds. `docs/fluent-validation.md` documents those limits. It does not supply generated Zod schemas, JavaScript rule translation or form defaults.
 
 This review identified another concrete defect after native popup blocking was removed: a blank DateOnly string or a fractional integer reached System.Text.Json conversion and produced generic HTTP 400, leaving no inline field association. The independent browser run reproduced it: Close date expected 422, received 400. The first repaired preview therefore was not sufficient for acceptance.
 
 The subsequent source correction changes scalar conversion exceptions after syntactic/structural acceptance to sanitized HTTP 422 validation errors. `MutationBindingPath` matches complete actual JSON property names and array positions, rather than splitting punctuation in exception paths. Different possible pointers, unavailable paths and search-budget exhaustion fall back to the root summary. Search is bounded to 8192 work steps, with cancellation; parsed body/depth limits already bound input. Malformed JSON remains 400. No raw exception or input value is exposed by the conversion message. The final canonical run passed all 109 runtime tests, including the real HTTP conversion cases for dates, GUIDs, fractional/overflow integers, nested arrays, dictionaries and renamed punctuation-bearing properties with zero handler execution. Root/ambiguity, bounded-work and cancellation cases also passed.
 
-## Executed evidence
+## Earlier source-A execution evidence (superseded by revised runs above)
 
 - `inline-red.log` preserves the original native-popup/absent-inline-error regression.
 - `inline-green-initial.log`: 18 passed, 1 failed on the first repaired preview. The failure is the real blank-date scalar issue, not a harness failure. `initial-preview-assets.json` identifies that bundle.
@@ -39,4 +55,4 @@ The subsequent source correction changes scalar conversion exceptions after synt
 
 This review assesses the repair's code, typed result flow, error mapping and maintenance boundaries. Actual browser focus, persistent inline feedback, correction/retry, mutation responses and template delivery are supported by the separate execution records above. Compilation was not accepted as UX proof. Earlier quality PASS reports did not establish inline required-field UX; the original acceptance missed that requirement. These new maintained tests close that specific gap without retroactively reinterpreting the old evidence. No performance, cross-browser, complete screen-reader, public deployment or universal FluentValidation coverage claim is made.
 
-Generated FluentValidation-to-Zod/client rule translation and generated defaults remain unfinished and outside this repair. Public post-deployment replay remains a separate delivery gate; this verdict accepts the exact published preview, not an unobserved public rollout.
+Generated FluentValidation-to-Zod/client rule translation and generated defaults remain unfinished and outside this repair. Public post-deployment replay of the corrected build remains a separate delivery gate; this verdict accepts the exact revised published preview, not an unobserved public rollout. Source-A public results do not certify the corrected adapter.

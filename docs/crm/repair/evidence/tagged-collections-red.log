@@ -1,0 +1,58 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.Runtime -> /workspace/shalimar/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.FluentValidation -> /workspace/shalimar/src/Shalimar.FluentValidation/bin/Debug/net10.0/Shalimar.FluentValidation.dll
+  Shalimar.FluentValidation.Tests -> /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/bin/Debug/net10.0/Shalimar.FluentValidation.Tests.dll
+Test run for /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/bin/Debug/net10.0/Shalimar.FluentValidation.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.70]     Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.RuntimeDerivedObjectUsesItsRenamedMemberAndInheritedCollection [FAIL]
+[xUnit.net 00:00:00.72]     Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.RootTaggedCollectionUsesValuesEnvelopeWithCustomDiscriminator [FAIL]
+[xUnit.net 00:00:00.73]     Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.TaggedEnumerableUsesActualValuesEnvelope [FAIL]
+[xUnit.net 00:00:00.75]     Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.NestedCollectionsFollowEachDeclaredElementContract [FAIL]
+  Failed Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.RuntimeDerivedObjectUsesItsRenamedMemberAndInheritedCollection [46 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                                                               ↓ (pos 0)
+Expected: string[]                                            ["/changed~1value~0", "/items/$values/0"]
+Actual:   ListSelectIterator<MutationValidationError, string> ["/value", "/items/0"]
+                                                               ↑ (pos 0)
+  Stack Trace:
+     at Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.AssertErrors[T](T request, ShalimarValidator`1 validator, String[] expected) in /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/PolymorphicCollectionTests.cs:line 57
+   at Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.RuntimeDerivedObjectUsesItsRenamedMemberAndInheritedCollection() in /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/PolymorphicCollectionTests.cs:line 43
+--- End of stack trace from previous location ---
+  Failed Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.RootTaggedCollectionUsesValuesEnvelopeWithCustomDiscriminator [6 ms]
+  Error Message:
+   System.InvalidOperationException : FluentValidation path 'value[0]' cannot be mapped to the Shalimar JSON contract: 'value' is not an unambiguous serialized CLR member of 'Shalimar.FluentValidation.Tests.PolymorphicCollectionTests+Items'. Use CLR member expressions and WithName for display labels.
+  Stack Trace:
+     at Shalimar.ValidationJsonPointer.For(Type rootType, String propertyPath) in /workspace/shalimar/src/Shalimar.FluentValidation/ShalimarValidator.cs:line 61
+   at Shalimar.ShalimarValidator`1.ValidateAsync(T request, HttpContext http, CancellationToken cancellationToken) in /workspace/shalimar/src/Shalimar.FluentValidation/ShalimarValidator.cs:line 33
+   at Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.AssertErrors[T](T request, ShalimarValidator`1 validator, String[] expected) in /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/PolymorphicCollectionTests.cs:line 56
+   at Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.RootTaggedCollectionUsesValuesEnvelopeWithCustomDiscriminator() in /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/PolymorphicCollectionTests.cs:line 29
+--- End of stack trace from previous location ---
+  Failed Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.TaggedEnumerableUsesActualValuesEnvelope [2 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                                                               ↓ (pos 0)
+Expected: string[]                                            ["/items/$values/0"]
+Actual:   ListSelectIterator<MutationValidationError, string> ["/items/0"]
+                                                               ↑ (pos 0)
+  Stack Trace:
+     at Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.AssertErrors[T](T request, ShalimarValidator`1 validator, String[] expected) in /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/PolymorphicCollectionTests.cs:line 57
+   at Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.TaggedEnumerableUsesActualValuesEnvelope() in /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/PolymorphicCollectionTests.cs:line 15
+--- End of stack trace from previous location ---
+  Failed Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.NestedCollectionsFollowEachDeclaredElementContract [14 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+                                                               ↓ (pos 0)
+Expected: string[]                                            ["/groups/$values/0/$values/0", "/groups/$values/1/0"]
+Actual:   ListSelectIterator<MutationValidationError, string> ["/groups/0/0"]
+                                                               ↑ (pos 0)
+  Stack Trace:
+     at Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.AssertErrors[T](T request, ShalimarValidator`1 validator, String[] expected) in /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/PolymorphicCollectionTests.cs:line 57
+   at Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.NestedCollectionsFollowEachDeclaredElementContract() in /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/PolymorphicCollectionTests.cs:line 36
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     4, Passed:     2, Skipped:     0, Total:     6, Duration: 263 ms - Shalimar.FluentValidation.Tests.dll (net10.0)

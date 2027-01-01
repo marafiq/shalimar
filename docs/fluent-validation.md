@@ -37,9 +37,24 @@ Rule chains stop at their first failure while other fields continue validating.
 `OverridePropertyName` must still identify an unambiguous serialized CLR member
 path. Unresolvable overrides and dictionary enumeration indexes fail explicitly;
 the adapter does not invent dictionary keys or silently drop those failures.
-Paths through derived-only members of a polymorphic base are not inferred from
-the runtime instance. Use a declared supported contract and test the actual
-validator shape. This adapter does not translate arbitrary rules to JavaScript,
+Mapping follows each submitted instance through its declared serializer contract.
+Registered polymorphic subtypes supply their effective member names. If a hidden
+or renamed override exposes multiple serialized properties for the same CLR
+member name, mapping fails explicitly because the validation path cannot
+distinguish them; use unambiguous DTO members instead. Tagged
+root and nested enumerable subtypes include the serializer's `$values` envelope
+in indexed pointers (for example `/items/$values/0`); plain collections and
+registered subtypes without a discriminator retain ordinary array paths.
+Dictionary properties remain objects, and dictionary enumeration indexes still
+fail explicitly rather than being treated as array indexes. Unregistered subtype
+fallback policies remain outside the compiler/adapter's supported surface.
+
+Member values are read once per mapping pass and non-indexable collections are
+advanced only as far as requested indexes, with caching across failures,
+cancellation checks, and enumerator disposal. Validators and DTO getters should
+not mutate the submitted graph during validation/mapping. Root collection aliases
+are obtained from actual FluentValidation identity-rule metadata; arbitrary
+property-name overrides are not treated as inferred root aliases. This adapter does not translate arbitrary rules to JavaScript,
 generate Zod schemas or supply generated form defaults.
 
 ## Browser form behavior

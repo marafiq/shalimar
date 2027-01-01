@@ -1,0 +1,100 @@
+{
+  "Shalimar.FluentValidation": {
+    "sha256": "119d543f5e16d7dc991135e2b880e1ba6418428150d2e6a4640e853d71f4eca6",
+    "modifiedNs": 1798836267578397147,
+    "nuspec": "\ufeff<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd\">\n  <metadata>\n    <id>Shalimar.FluentValidation</id>\n    <version>1.0.0-local</version>\n    <authors>Shalimar.FluentValidation</authors>\n    <description>FluentValidation rules mapped to Shalimar mutation field errors using the fixed JSON contract.</description>\n    <repository type=\"git\" commit=\"909f284824e4daeeab56fdd0c9ac0581709dc1a9\" />\n    <dependencies>\n      <group targetFramework=\"net10.0\">\n        <dependency id=\"Shalimar.Runtime\" version=\"1.0.0-local\" exclude=\"Build,Analyzers\" />\n        <dependency id=\"FluentValidation\" version=\"11.11.0\" exclude=\"Build,Analyzers\" />\n      </group>\n    </dependencies>\n    <frameworkReferences>\n      <group targetFramework=\"net10.0\">\n        <frameworkReference name=\"Microsoft.AspNetCore.App\" />\n      </group>\n    </frameworkReferences>\n  </metadata>\n</package>",
+    "legacyClientPaths": []
+  },
+  "Shalimar.Templates": {
+    "sha256": "1ed7c20d29a39b44906cd5a85096e3f86b57434a179ad0733aa8db96b89e08b1",
+    "modifiedNs": 1798836286574880845,
+    "nuspec": "\ufeff<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://schemas.microsoft.com/packaging/2011/10/nuspec.xsd\">\n  <metadata>\n    <id>Shalimar.Templates</id>\n    <version>1.0.0-local</version>\n    <authors>Shalimar.Templates</authors>\n    <description>Project templates for Shalimar framework</description>\n    <packageTypes>\n      <packageType name=\"Template\" />\n    </packageTypes>\n    <repository type=\"git\" commit=\"909f284824e4daeeab56fdd0c9ac0581709dc1a9\" />\n  </metadata>\n</package>",
+    "legacyClientPaths": [],
+    "ownedPaths": [
+      "content/templates/shalimar/Features/Example/ExampleProps.cs",
+      "content/templates/shalimar/Features/Example/QuoteContracts.cs",
+      "content/templates/shalimar/Features/Example/QuoteForm.tsx",
+      "content/templates/shalimar/Features/Home/HomeProps.cs",
+      "content/templates/shalimar/Shared/main.tsx",
+      "content/templates/shalimar/Shared/root.tsx"
+    ]
+  },
+  "freshApp": {
+    "clientExists": false,
+    "requiredFeatures": {
+      "Features/Home/HomeProps.cs": true,
+      "Features/Example/ExampleProps.cs": true,
+      "Features/Example/QuoteContracts.cs": true,
+      "Features/Example/QuoteForm.tsx": true
+    },
+    "manifest": {
+      "Shared/main.tsx": {
+        "file": "assets/main-C4kQlHFy.js",
+        "name": "main",
+        "src": "Shared/main.tsx",
+        "isEntry": true
+      }
+    },
+    "project": "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net10.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n    <!-- Template is standalone, not using repo's CPM -->\n    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>\n    <!-- Enable source generator output to disk for TypeScript extraction -->\n    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Shalimar.Runtime\" Version=\"1.0.0-local\" />\n    <PackageReference Include=\"Shalimar.FluentValidation\" Version=\"1.0.0-local\" />\n    <PackageReference Include=\"Shalimar.Vite\" Version=\"1.0.0-local\" />\n    <PackageReference Include=\"Shalimar.SourceGenerator\" Version=\"1.0.0-local\" OutputItemType=\"Analyzer\" ReferenceOutputAssembly=\"false\" />\n    <PackageReference Include=\"Shalimar.RoslynAnalyzer\" Version=\"1.0.0-local\" OutputItemType=\"Analyzer\" ReferenceOutputAssembly=\"false\" />\n    <PackageReference Include=\"Shalimar.MSBuildTasks\" Version=\"1.0.0-local\" />\n  </ItemGroup>\n</Project>\n",
+    "rootUsesShared": true
+  },
+  "sourceHashes": {
+    "scripts/assert-application-layout.ps1": "7f0471e455ef858b24abf43cf34e7ebf26da9fc8a2577f1e6d422c07ae1026ba",
+    "scripts/verify-architecture.sh": "8e82a574cae36bd4a30cf0def9e97cd8e470cfd367985e29347ec6fc67212a0c",
+    "scripts/validate-benchmarks.ps1": "2d97c964ff900d2efe7689e09e89a52085b62154a78fddca08a494e80d990c39",
+    "scripts/test.ps1": "78372bda9422255e8302e7d2c428e06bbe1c0c956d783ff5389aee2a6bf6cf37",
+    "benchmarks/Shalimar.Runtime.Benchmarks/Program.cs": "d1a0cfd71a03a1dd5cd92e5bd2a03d25bbfa33dcf73cefe7b395c60dc4bcad3a",
+    "benchmarks/Shalimar.Mutation.Benchmarks/Program.cs": "21c89b90daa2a9d5ef8f8105c86e1520ced2c1be9e564d4da369609632b7896f",
+    "src/Shalimar.Runtime/ShalimarAssets.cs": "c1b47d5e10ce3335ae5a23c20fb766a8e1ce99692583033d1c1bee67a45bd074",
+    "src/Shalimar.FluentValidation/ShalimarValidator.cs": "968cf3f38138b56b15118367bd0a1a1313a1dd6549f62bbd7cb166617c8d9bfb",
+    "docs/fluent-validation.md": "894141aae4c2a8454f46640e6616938be3e2d8893ff3af0d3341e0520a5a0e16"
+  },
+  "observedProcesses": [
+    {
+      "pid": 17776,
+      "args": "/home/agent/.dotnet/dotnet Shalimar.Crm.dll --urls http://0.0.0.0:3000 "
+    },
+    {
+      "pid": 21296,
+      "args": "/home/agent/.dotnet/dotnet /home/agent/.dotnet/sdk/10.0.101/MSBuild.dll /noautoresponse /nologo /nodemode:1 /nodeReuse:true /low:false "
+    },
+    {
+      "pid": 21297,
+      "args": "/home/agent/.dotnet/dotnet /home/agent/.dotnet/sdk/10.0.101/MSBuild.dll /noautoresponse /nologo /nodemode:1 /nodeReuse:true /low:false "
+    },
+    {
+      "pid": 21298,
+      "args": "/home/agent/.dotnet/dotnet /home/agent/.dotnet/sdk/10.0.101/MSBuild.dll /noautoresponse /nologo /nodemode:1 /nodeReuse:true /low:false "
+    },
+    {
+      "pid": 25353,
+      "args": "/home/agent/.dotnet/dotnet exec /workspace/shalimar/scripts/../src/Shalimar.IntegrationApp/bin/Debug/net10.0/Shalimar.IntegrationApp.dll "
+    },
+    {
+      "pid": 25376,
+      "args": "/home/agent/.dotnet/dotnet test /workspace/shalimar/scripts/../tests/Shalimar.IntegrationPlaywrightTests --filter Category=Integration "
+    },
+    {
+      "pid": 25403,
+      "args": "/home/agent/.dotnet/dotnet /home/agent/.dotnet/sdk/10.0.101/MSBuild.dll /noautoresponse /nologo /nodemode:1 /nodeReuse:false /low:false "
+    },
+    {
+      "pid": 25435,
+      "args": "dotnet exec /home/agent/.dotnet/sdk/10.0.101/vstest.console.dll --framework:.NETCoreApp,Version=v10.0 --testCaseFilter:Category=Integration /workspace/shalimar/tests/Shalimar.IntegrationPlaywrightTests/bin/Debug/net10.0/Shalimar.IntegrationPlaywrightTests.dll --logger:Console;Verbosity=minimal --artifactsProcessingMode-collect --testSessionCorrelationId:25376_83c2b47a-811d-451d-8fb0-95898c7b4931 "
+    },
+    {
+      "pid": 25447,
+      "args": "/home/agent/.dotnet/dotnet exec --runtimeconfig /workspace/shalimar/tests/Shalimar.IntegrationPlaywrightTests/bin/Debug/net10.0/Shalimar.IntegrationPlaywrightTests.runtimeconfig.json --depsfile /workspace/shalimar/tests/Shalimar.IntegrationPlaywrightTests/bin/Debug/net10.0/Shalimar.IntegrationPlaywrightTests.deps.json /workspace/shalimar/tests/Shalimar.IntegrationPlaywrightTests/bin/Debug/net10.0/testhost.dll --port 35007 --endpoint 127.0.0.1:035007 --role client --parentprocessid 25435 --telemetryoptedin false "
+    },
+    {
+      "pid": 25471,
+      "args": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node /workspace/shalimar/tests/Shalimar.IntegrationPlaywrightTests/bin/Release/net10.0/.playwright/package/cli.js run-driver "
+    }
+  ],
+  "listeners": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                   \nLISTEN 0      0            0.0.0.0:9001       0.0.0.0:*    users:((\"codex\",pid=614,fd=13))          \nLISTEN 0      0          127.0.0.1:43089      0.0.0.0:*    users:((\"dotnet\",pid=25447,fd=174))      \nLISTEN 0      0            0.0.0.0:3000       0.0.0.0:*    users:((\"dotnet\",pid=17776,fd=215))      \nLISTEN 0      0          127.0.0.1:5099       0.0.0.0:*    users:((\"dotnet\",pid=25353,fd=213))      \nLISTEN 0      0            0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=230,fd=6))            \nLISTEN 0      0          127.0.0.1:8001       0.0.0.0:*    users:((\"cloud-agent-mcp\",pid=678,fd=10))\nLISTEN 0      0            0.0.0.0:1040       0.0.0.0:*    users:((\"caas-prefix-tra\",pid=3,fd=3))   \nLISTEN 0      0            0.0.0.0:8085       0.0.0.0:*    users:((\"cloud-agent-bro\",pid=669,fd=12))\nLISTEN 0      0          127.0.0.1:35007      0.0.0.0:*    users:((\"dotnet\",pid=25435,fd=128))      \nLISTEN 0      0              [::1]:5099             *:*    users:((\"dotnet\",pid=25353,fd=214))      \nLISTEN 0      0                  *:22               *:*    users:((\"sshd\",pid=230,fd=7))            \n",
+  "adapterDelivery": {
+    "packagedDllSha256": "0fc4dcd4f689148f0ae8f71328d00177a4d3e85720e0c446a5fb5e7e8a5f3a8e",
+    "freshApplicationDllSha256": "0fc4dcd4f689148f0ae8f71328d00177a4d3e85720e0c446a5fb5e7e8a5f3a8e",
+    "equal": true
+  }
+}

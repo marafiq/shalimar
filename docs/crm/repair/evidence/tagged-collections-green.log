@@ -1,0 +1,22 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shalimar.Runtime -> /workspace/shalimar/src/Shalimar.Runtime/bin/Debug/net10.0/Shalimar.Runtime.dll
+  Shalimar.FluentValidation -> /workspace/shalimar/src/Shalimar.FluentValidation/bin/Debug/net10.0/Shalimar.FluentValidation.dll
+  Shalimar.FluentValidation.Tests -> /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/bin/Debug/net10.0/Shalimar.FluentValidation.Tests.dll
+Test run for /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/bin/Debug/net10.0/Shalimar.FluentValidation.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.06]     Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.RuntimeDerivedObjectUsesItsRenamedMemberAndInheritedCollection [FAIL]
+  Failed Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.RuntimeDerivedObjectUsesItsRenamedMemberAndInheritedCollection [45 ms]
+  Error Message:
+   System.InvalidOperationException : FluentValidation path 'Value' cannot be mapped to the Shalimar JSON contract: 'Value' is not an unambiguous serialized CLR member of 'Shalimar.FluentValidation.Tests.PolymorphicCollectionTests+SpecialEnvelope'. Use CLR member expressions and WithName for display labels.
+  Stack Trace:
+     at Shalimar.ValidationJsonPointer.For(String propertyPath) in /workspace/shalimar/src/Shalimar.FluentValidation/ShalimarValidator.cs:line 87
+   at Shalimar.ShalimarValidator`1.ValidateAsync(T request, HttpContext http, CancellationToken cancellationToken) in /workspace/shalimar/src/Shalimar.FluentValidation/ShalimarValidator.cs:line 46
+   at Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.AssertErrors[T](T request, ShalimarValidator`1 validator, String[] expected) in /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/PolymorphicCollectionTests.cs:line 69
+   at Shalimar.FluentValidation.Tests.PolymorphicCollectionTests.RuntimeDerivedObjectUsesItsRenamedMemberAndInheritedCollection() in /workspace/shalimar/tests/Shalimar.FluentValidation.Tests/PolymorphicCollectionTests.cs:line 43
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:    23, Skipped:     0, Total:    24, Duration: 347 ms - Shalimar.FluentValidation.Tests.dll (net10.0)
