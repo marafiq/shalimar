@@ -1,0 +1,218 @@
+{
+  "count": 500,
+  "mode": "warm",
+  "grouped": true,
+  "runtime": ".NET 10.0.1",
+  "processors": 4,
+  "referenceCount": 318,
+  "sourceFiles": 3,
+  "sourceChars": 155414,
+  "generatedChars": {
+    "Routes.g.cs": 218880,
+    "ShalimarTypes.g.cs": 253686,
+    "ShalimarPaths.g.cs": 357431,
+    "ShalimarRouteDefs.g.cs": 30440,
+    "ShalimarRoutes.g.cs": 42026
+  },
+  "measurements": [
+    {
+      "name": "metadata_references",
+      "sample": 0,
+      "ms": 281.8808,
+      "allocatedBytes": 496368
+    },
+    {
+      "name": "parse_and_create_compilation",
+      "sample": 0,
+      "ms": 259.1248,
+      "allocatedBytes": 9086072
+    },
+    {
+      "name": "initial_binding_and_diagnostics",
+      "sample": 0,
+      "ms": 5115.9791,
+      "allocatedBytes": 91948928
+    },
+    {
+      "name": "first_generator_prebound",
+      "sample": 0,
+      "ms": 12065.0913,
+      "allocatedBytes": 425458616
+    },
+    {
+      "name": "validate_generated_csharp",
+      "sample": 0,
+      "ms": 3500.9446,
+      "allocatedBytes": 118962352
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 0,
+      "ms": 9215.8922,
+      "allocatedBytes": 406964096
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 1,
+      "ms": 7628.6134,
+      "allocatedBytes": 405715104
+    },
+    {
+      "name": "retained_noop",
+      "sample": 0,
+      "ms": 7.2567,
+      "allocatedBytes": 7192
+    },
+    {
+      "name": "retained_noop",
+      "sample": 1,
+      "ms": 0.3208,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 2,
+      "ms": 0.0862,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 3,
+      "ms": 0.0728,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 4,
+      "ms": 0.1062,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 5,
+      "ms": 0.0683,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 6,
+      "ms": 0.0552,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 7,
+      "ms": 0.3213,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 8,
+      "ms": 0.1493,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 9,
+      "ms": 0.2261,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 10,
+      "ms": 0.064,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 11,
+      "ms": 0.109,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 12,
+      "ms": 0.1099,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 13,
+      "ms": 0.0698,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 14,
+      "ms": 0.0616,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 15,
+      "ms": 0.0549,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 16,
+      "ms": 0.0608,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 17,
+      "ms": 0.0656,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 18,
+      "ms": 0.0604,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "retained_noop",
+      "sample": 19,
+      "ms": 0.5154,
+      "allocatedBytes": 7000
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 0,
+      "ms": 7611.6462,
+      "allocatedBytes": 446250776
+    },
+    {
+      "name": "unrelated_edit",
+      "sample": 1,
+      "ms": 7425.8773,
+      "allocatedBytes": 446134640
+    },
+    {
+      "name": "dto_edit",
+      "sample": 0,
+      "ms": 8825.7241,
+      "allocatedBytes": 447598688
+    },
+    {
+      "name": "dto_edit",
+      "sample": 1,
+      "ms": 8775.077,
+      "allocatedBytes": 447640768
+    },
+    {
+      "name": "route_edit",
+      "sample": 0,
+      "ms": 8892.7578,
+      "allocatedBytes": 446716232
+    },
+    {
+      "name": "route_edit",
+      "sample": 1,
+      "ms": 8782.9329,
+      "allocatedBytes": 446727160
+    }
+  ],
+  "tracking": {}
+}

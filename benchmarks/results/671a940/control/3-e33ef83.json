@@ -1,0 +1,140 @@
+{
+  "count": 500,
+  "grouped": false,
+  "cold": false,
+  "samples": 15,
+  "runtime": ".NET 10.0.1",
+  "processors": 4,
+  "referenceCount": 318,
+  "sourceFiles": 502,
+  "sourceChars": 245090,
+  "generatedChars": {
+    "Routes.g.cs": 201380,
+    "ShalimarTypes.g.cs": 253686,
+    "ShalimarPaths.g.cs": 344431,
+    "ShalimarRouteDefs.g.cs": 25940,
+    "ShalimarRoutes.g.cs": 37526
+  },
+  "measurements": [
+    {
+      "name": "metadata_references",
+      "sample": 0,
+      "ms": 78.3341,
+      "allocatedBytes": 489936
+    },
+    {
+      "name": "parse_and_create_compilation",
+      "sample": 0,
+      "ms": 211.1901,
+      "allocatedBytes": 12358672
+    },
+    {
+      "name": "initial_binding_and_diagnostics",
+      "sample": 0,
+      "ms": 3990.6683,
+      "allocatedBytes": 102521864
+    },
+    {
+      "name": "first_generator_prebound",
+      "sample": 0,
+      "ms": 2987.4557,
+      "allocatedBytes": 126019768
+    },
+    {
+      "name": "validate_generated_csharp",
+      "sample": 0,
+      "ms": 3430.7847,
+      "allocatedBytes": 124447096
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 0,
+      "ms": 1035.7162,
+      "allocatedBytes": 107713600
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 1,
+      "ms": 583.5982,
+      "allocatedBytes": 107566656
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 2,
+      "ms": 546.9275,
+      "allocatedBytes": 107553008
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 3,
+      "ms": 544.24,
+      "allocatedBytes": 107553056
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 4,
+      "ms": 628.8719,
+      "allocatedBytes": 107553032
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 5,
+      "ms": 558.0095,
+      "allocatedBytes": 107489136
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 6,
+      "ms": 435.4932,
+      "allocatedBytes": 107489008
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 7,
+      "ms": 517.3927,
+      "allocatedBytes": 107487248
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 8,
+      "ms": 616.9272,
+      "allocatedBytes": 107490528
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 9,
+      "ms": 331.8107,
+      "allocatedBytes": 107021136
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 10,
+      "ms": 468.3256,
+      "allocatedBytes": 105748176
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 11,
+      "ms": 222.9164,
+      "allocatedBytes": 105746416
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 12,
+      "ms": 267.1373,
+      "allocatedBytes": 105748176
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 13,
+      "ms": 398.1888,
+      "allocatedBytes": 105748176
+    },
+    {
+      "name": "fresh_driver_prebound_warm",
+      "sample": 14,
+      "ms": 264.1405,
+      "allocatedBytes": 105748176
+    }
+  ]
+}

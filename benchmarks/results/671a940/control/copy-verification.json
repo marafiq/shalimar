@@ -1,0 +1,12 @@
+{
+  "changedFilesBetweenCopies": [
+    "Shalimar.SourceGenerator.dll"
+  ],
+  "runtimeSourceChanges": "",
+  "runtimeDllSha256": "62376abc2dd9cc1ba8dbbedb2e060cd092d3103a81b750d3203543c69c877599",
+  "benchmarkDllSha256": "1503283e1f7f74faec97bf5004ac967dccc96ba4db171200fbce84934d3c62c9",
+  "generatorDllSha256": {
+    "e33ef83": "a891784fc48363139bd56c48db84d92018050eeb1d9d0738b8928c772408debd",
+    "671a940": "cbf9ce1d1e1a4f354c44042f34ea7c0c4fb2fb16aef540f8b3f1de0f7413ec99"
+  }
+}

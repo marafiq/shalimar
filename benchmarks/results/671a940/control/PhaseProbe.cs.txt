@@ -1,0 +1,15 @@
+using System.Diagnostics;
+using System.Collections.Immutable;
+using System.Text.Json;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Shalimar.SourceGenerator;
+var parse = new CSharpParseOptions(LanguageVersion.CSharp12);
+var refs = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator).Append(typeof(Shalimar.RouteBuilderExtensions).Assembly.Location).Distinct(StringComparer.OrdinalIgnoreCase).Select(p=>MetadataReference.CreateFromFile(p)).ToImmutableArray<MetadataReference>();
+var compilation=CSharpCompilation.Create("Bench",Fixture.Create(500,false).Select((s,i)=>CSharpSyntaxTree.ParseText(s,parse,"input"+i+".cs")),refs,new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary,nullableContextOptions:NullableContextOptions.Enable,optimizationLevel:OptimizationLevel.Release));
+if(compilation.GetDiagnostics().Any(d=>d.Severity==DiagnosticSeverity.Error))throw new Exception("Invalid fixture");
+GeneratorDriver Driver(bool track)=>CSharpGeneratorDriver.Create([new ShalimarGenerator().AsSourceGenerator()],parseOptions:parse,driverOptions:new GeneratorDriverOptions(IncrementalGeneratorOutputKind.None,track));
+for(int i=0;i<3;i++) { var warm=Driver(false).RunGenerators(compilation).GetRunResult();if(warm.GeneratedTrees.Length!=5)throw new Exception(); }
+var watch=Stopwatch.StartNew();var result=Driver(true).RunGenerators(compilation).GetRunResult();var generated=result.GeneratedTrees.Length;watch.Stop();
+if(generated!=5||result.Diagnostics.Any(d=>d.Severity==DiagnosticSeverity.Error))throw new Exception();
+Console.WriteLine(JsonSerializer.Serialize(new {revision="671a940",routes=500,shape="flat",tieredCompilation=Environment.GetEnvironmentVariable("DOTNET_TieredCompilation"),referenceCount=refs.Length,wholeDriverMs=watch.Elapsed.TotalMilliseconds,steps=result.Results.Single().TrackedSteps.ToDictionary(p=>p.Key,p=>new{ms=p.Value.Sum(s=>s.ElapsedTime.TotalMilliseconds),outputs=p.Value.SelectMany(s=>s.Outputs).GroupBy(o=>o.Reason).ToDictionary(g=>g.Key.ToString(),g=>g.Count())})},new JsonSerializerOptions{WriteIndented=true}));
