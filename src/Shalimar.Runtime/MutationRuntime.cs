@@ -77,7 +77,7 @@ internal sealed class MutationRuntime
         using (document)
         {
             token.ThrowIfCancellationRequested();
-            var errors = contract.Input.Validate(document.RootElement, token);
+            var errors = contract.Input.ValidateParsed(document.RootElement, token);
             if (errors.Count > 0) return new(default, version, new MutationJsonResult<ShalimarMutationProtocol.ValidationEnvelope>(422, new(name, version, errors)));
             TRequest? request;
             try { request = document.RootElement.Deserialize<TRequest>(_json); }

@@ -45,13 +45,13 @@ internal static partial class RouteContractCompiler
             if (string.IsNullOrWhiteSpace(operation) || operation.Any(char.IsControl)) throw new ContractException("Mutation operation names must be nonempty and contain no control characters.");
             var path = resolver.ConstantArgument(invocation, method, "pattern");
             if (!path.StartsWith("/", StringComparison.Ordinal)) throw new ContractException("Mutation route patterns must start with '/'.");
-            path = Join(resolver.Prefix(access.Expression), path);
+            path = Join(resolver.MutationPrefix(access.Expression), path);
             resolver.RejectMutationMetadata(access.Expression);
             InvocationExpressionSyntax outer = invocation;
             while (outer.Parent is MemberAccessExpressionSyntax chained && chained.Parent is InvocationExpressionSyntax next)
             {
                 var convention = model.GetSymbolInfo(next, token).Symbol as IMethodSymbol;
-                if (convention == null || !Resolver.IsAspNetConvention(convention)) throw new ContractException("Mutation endpoint conventions must be supported ASP.NET metadata in the registration chain.");
+                if (convention == null || !Resolver.IsMutationConvention(convention)) throw new ContractException("Mutation endpoint conventions must be supported ASP.NET metadata in the registration chain.");
                 if (convention.Name == "WithMetadata") throw new ContractException("Arbitrary WithMetadata can change mutation HTTP methods or binding policy; use supported named ASP.NET conventions.");
                 if (convention.Name == "WithOrder") throw new ContractException("Explicit WithOrder is not supported on mutation endpoints.");
                 outer = next;
