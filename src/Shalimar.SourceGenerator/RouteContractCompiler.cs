@@ -110,6 +110,7 @@ internal static partial class RouteContractCompiler
                 throw new ContractException("Use a directly resolvable MapGet(...).AsComponent<T>() endpoint; the endpoint receiver cannot be resolved statically.");
             var method = _model.GetSymbolInfo(invocation, _token).Symbol as IMethodSymbol;
             if (method is null) throw new ContractException("The endpoint method could not be resolved. Fix C# compilation errors before generating contracts.");
+            RejectExplicitOrder(method);
             if (IsAspNet(method) && method.Name.StartsWith("Map", StringComparison.Ordinal) && method.Name != "MapGroup")
             {
                 if (method.Name != "MapGet") throw new ContractException("Component routes must use MapGet. Use a separate endpoint for mutations.");
@@ -145,6 +146,7 @@ internal static partial class RouteContractCompiler
             if (expression is InvocationExpressionSyntax invocation && invocation.Expression is MemberAccessExpressionSyntax member)
             {
                 var method = _model.GetSymbolInfo(invocation, _token).Symbol as IMethodSymbol;
+                RejectExplicitOrder(method);
                 if (method != null && IsAspNet(method) && method.Name == "MapGroup")
                 {
                     var prefix = ConstantArgument(invocation, method, "prefix");
@@ -220,6 +222,12 @@ internal static partial class RouteContractCompiler
                 throw new ContractException($"The '{parameter}' argument must be a compile-time constant string. Runtime route values cannot produce a trustworthy client contract.");
             return text;
         }
+        private static void RejectExplicitOrder(IMethodSymbol? method)
+        {
+            if (method != null && IsAspNet(method) && method.Name == "WithOrder")
+                throw new ContractException("Explicit WithOrder is not supported for component endpoints or groups: ASP.NET endpoint order cannot be represented by the client router. Remove WithOrder and use the verified default route precedence.");
+        }
+
         private static bool IsAspNet(IMethodSymbol method) => method.ContainingNamespace.ToDisplayString() == "Microsoft.AspNetCore.Builder" && method.ContainingAssembly.Name.StartsWith("Microsoft.AspNetCore.", StringComparison.Ordinal);
         private static ExpressionSyntax Unwrap(ExpressionSyntax expression) => expression is ParenthesizedExpressionSyntax p ? Unwrap(p.Expression) : expression;
     }

@@ -107,7 +107,10 @@ or a required parameter versus catch-all. For example, `/users/new` alongside
 `/users/{id}` and `/users/{id}` alongside `/users/{**rest}` are supported. Other
 intersections, including constrained alternatives and optional-versus-required pairs,
 fail explicitly. Disjoint patterns remain supported. Additional precedence categories
-need actual ASP.NET and TanStack matching tests before admission.
+need actual ASP.NET and TanStack matching tests before admission. Explicit
+`WithOrder` on component endpoints or groups is rejected, including order zero: the
+client router cannot express ASP.NET endpoint ordering, so precedence proofs apply
+only to the default ordering.
 
 Double-star helper arguments must not begin with `/`. Both C# and TypeScript reject
 such inputs so a local root catch-all cannot become a protocol-relative external URL.
