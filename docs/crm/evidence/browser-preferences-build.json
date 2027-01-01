@@ -1,0 +1,31 @@
+{
+  "red": {
+    "productionCommit": "114f04b023fb5aa2538311018a4d0b5690729b61",
+    "script": {
+      "file": "main-CKhVffzt.js",
+      "sha256": "7b6d98de9b028ff0a292f1289e8f64eb62a51f30ff7596b2b20b92d52c010fc9"
+    },
+    "result": "1 failed as expected: unsaved draft replaced by persisted preference",
+    "durationSeconds": 41.6,
+    "exitCode": 1,
+    "log": "browser-preferences-red.log"
+  },
+  "green": {
+    "productionCommit": "ac482e475b320d08a6298824f607760334085601",
+    "script": {
+      "file": "main-CHeDlH1A.js",
+      "sha256": "6df45f435cb5ded153e67ffa95b22c51d21e4ca9c9476357b2765c9e901e110a"
+    },
+    "stylesheet": {
+      "file": "main-C2KSIkuT.css",
+      "sha256": "abadcdbc6b05dde95923b7c8dea4cd17f863f404eebac977209534448402edb5"
+    },
+    "result": "5 passed",
+    "durationSeconds": 15.9,
+    "newRegressionDurationSeconds": 2.7,
+    "exitCode": 0,
+    "log": "browser-preferences-green.log"
+  },
+  "testFile": "settings-storage.spec.ts",
+  "baseUrl": "http://127.0.0.1:3000"
+}

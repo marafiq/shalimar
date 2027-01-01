@@ -12,16 +12,20 @@ messages. This is not a production CRM persistence or account system.
 | Check | Evidence |
 | --- | --- |
 | Canonical framework verification: 449 .NET tests, 86 TypeScript tests, 23 framework browser tests passed | [Full log](evidence/framework-verify.log) |
-| Release .NET build, Vite build, strict TypeScript check and publish passed | [Build log](evidence/production-build.log) |
+| Release .NET build, Vite build, strict TypeScript check and publish passed | [Latest build log](evidence/production-build-storage.log) |
 | Independent C# types, serializer/compiler parity and FluentValidation review passed | [Review and additional probes](reviews/types-and-api.md) |
 | Browser workflows, concurrency, responsive layouts and final keyboard checks | [Workflow review](reviews/workflows.md) and [final targeted run](evidence/browser-targeted.log) |
-| Container build and independent delivery checks | [Build log](evidence/container-build.log) and [delivery review](reviews/delivery.md) |
+| Cross-tab Settings draft regression reproduced before the fix; all five settings/storage cases passed afterward | [Failing regression](evidence/browser-preferences-red.log) and [passing suite](evidence/browser-preferences-green.log) |
+| Container build and independent delivery checks | [Latest build log](evidence/container-build-storage.log) and [delivery review](reviews/delivery.md) |
 
 The browser suite was verified across a broad run and targeted reruns after fixes;
 the review records preserve the initial failures and the exact tested bundles.
-Do not interpret the combined evidence as one uninterrupted green run. The final
+Do not interpret the combined evidence as one uninterrupted green run. The focused
 six-case run verifies both dialog focus fixes, all seven routes at 320/390 pixels,
 desktop navigation visibility, global search, and production asset loading.
+The later Settings fix was verified with a real contact save in a second tab,
+preservation of the unsaved draft, genuine preference synchronization, and storage
+clearing. All 32 maintained cases have passing evidence across these runs.
 
 The local Docker build used a temporary Dockerfile that mounted the environment's
 certificate bundle as a BuildKit secret for package restore. TLS verification

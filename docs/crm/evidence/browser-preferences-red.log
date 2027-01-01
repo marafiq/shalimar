@@ -1,0 +1,45 @@
+$ playwright test settings-storage.spec.ts "--grep=CRM changes in another tab" "--reporter=list" "--trace=off" "--output=/workspace/shalimar-crm/docs/crm/evidence/browser-preferences-red"
+
+Running 1 test using 1 worker
+
+(node:93780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:93780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 settings-storage.spec.ts:139:1 › CRM changes in another tab preserve unsaved settings while preference changes still sync (41.6s)
+
+
+  1) settings-storage.spec.ts:139:1 › CRM changes in another tab preserve unsaved settings while preference changes still sync 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveValue[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByLabel('Workspace name', { exact: true })
+    Expected: [32m"[7mUnsaved[27m workspace[7m draft[27m"[39m
+    Received: [31m"[7mPersisted cross-tab[27m workspace"[39m
+    Timeout:  10000ms
+
+    Call log:
+    [2m  - Expect "toHaveValue" with timeout 10000ms[22m
+    [2m  - waiting for getByLabel('Workspace name', { exact: true })[22m
+    [2m    10 × locator resolved to <input required="" maxlength="60" value="Persisted cross-tab workspace" class="min-h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100 mt-2 block w-full"/>[22m
+    [2m       - unexpected value "Persisted cross-tab workspace"[22m
+
+
+      86 |     // The changed count proves tab A processed the other tab's real CRM storage write.
+      87 |     await expect(page.getByText('21 contacts · 8 companies', { exact: true })).toBeVisible()
+    > 88 |     await expect(workspace).toHaveValue('Unsaved workspace draft')
+         |                             ^
+      89 |     await expect(page.getByRole('button', { name: 'Save preferences', exact: true })).toBeEnabled()
+      90 |
+      91 |     // Genuine preference writes must still synchronize between tabs.
+        at /workspace/shalimar-crm/samples/Shalimar.Crm/tests/settings-storage.spec.ts:88:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../docs/crm/evidence/browser-preferences-red/settings-storage-CRM-chang-e3389-eference-changes-still-sync/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../docs/crm/evidence/browser-preferences-red/settings-storage-CRM-chang-e3389-eference-changes-still-sync/error-context.md
+
+  1 failed
+    settings-storage.spec.ts:139:1 › CRM changes in another tab preserve unsaved settings while preference changes still sync 
+error: script "test" exited with code 1

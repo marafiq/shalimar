@@ -1,0 +1,249 @@
+{
+  "sourceCommit": "ac482e475b320d08a6298824f607760334085601",
+  "imageId": "sha256:add2cb5bd59a4ebe58c352e54f4ca4e0d6ee4a3926480aa74c88c5bec431fc7f",
+  "containerUser": "1654",
+  "runtimeId": "uid=1654(app) gid=1654(app) groups=1654(app)",
+  "manifest": {
+    "Client/main.tsx": {
+      "file": "assets/main-CHeDlH1A.js",
+      "name": "main",
+      "src": "Client/main.tsx",
+      "isEntry": true,
+      "css": [
+        "assets/main-C2KSIkuT.css"
+      ],
+      "assets": [
+        "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+        "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+        "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+        "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+        "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+        "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+        "assets/inter-latin-wght-normal-Dx4kXJAl.woff2"
+      ]
+    },
+    "node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-wght-normal.woff2": {
+      "file": "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+      "src": "node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-wght-normal.woff2"
+    },
+    "node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2": {
+      "file": "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+      "src": "node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2"
+    },
+    "node_modules/@fontsource-variable/inter/files/inter-greek-ext-wght-normal.woff2": {
+      "file": "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+      "src": "node_modules/@fontsource-variable/inter/files/inter-greek-ext-wght-normal.woff2"
+    },
+    "node_modules/@fontsource-variable/inter/files/inter-greek-wght-normal.woff2": {
+      "file": "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+      "src": "node_modules/@fontsource-variable/inter/files/inter-greek-wght-normal.woff2"
+    },
+    "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2": {
+      "file": "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "src": "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2"
+    },
+    "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": {
+      "file": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "src": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+    },
+    "node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2": {
+      "file": "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+      "src": "node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2"
+    }
+  },
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 27,
+      "sha256": "e14c86515b8b9ec61479ab815431d93c554f83181bbf21431582e41ab20ca14c"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27493,
+      "sha256": "54c6ca41d2b7b24b204c933776fcd0faa24f88632cd9281f08fcfefc40a5dfba"
+    },
+    {
+      "path": "/contacts",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27500,
+      "sha256": "93d878f2cdd1d05c03696c8fff09e8f51a6e64cbffdff2d7e0541c3cb8aa4b81"
+    },
+    {
+      "path": "/companies",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27504,
+      "sha256": "a8ceb7f430c7eb6f2a78aaa02b949f0fda4ec86c04585286e9368dbe743cd475"
+    },
+    {
+      "path": "/pipeline",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27500,
+      "sha256": "d2ff7e2a6537722a1a7d272dfabc367d15abdb0f66f561c0ada20a60151e8e3c"
+    },
+    {
+      "path": "/tasks",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27488,
+      "sha256": "c9a450a1170adad0d8545afd5fe1480e46610b360daff08eb3ba6e50240cae16"
+    },
+    {
+      "path": "/reports",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27496,
+      "sha256": "93fb6d0e5df2f3984647f52fc119294fe713218a2b707bae0e05e957d73e2d96"
+    },
+    {
+      "path": "/settings",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27500,
+      "sha256": "2da0d71624350be4b06a4c002ab95c3afc01bb94676944dabff067f499d96f85"
+    },
+    {
+      "path": "/dist/assets/main-CHeDlH1A.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 402959,
+      "sha256": "6df45f435cb5ded153e67ffa95b22c51d21e4ca9c9476357b2765c9e901e110a"
+    },
+    {
+      "path": "/dist/assets/main-C2KSIkuT.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 39602,
+      "sha256": "abadcdbc6b05dde95923b7c8dea4cd17f863f404eebac977209534448402edb5"
+    },
+    {
+      "path": "/dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 25960,
+      "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd"
+    },
+    {
+      "path": "/dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 18748,
+      "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075"
+    },
+    {
+      "path": "/dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 11232,
+      "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190"
+    },
+    {
+      "path": "/dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 18996,
+      "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6"
+    },
+    {
+      "path": "/dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 10252,
+      "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2"
+    },
+    {
+      "path": "/dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 85068,
+      "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+    },
+    {
+      "path": "/dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "status": 200,
+      "contentType": "font/woff2",
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "path": "/_shalimar/mutation-token",
+      "status": 200,
+      "contentType": "application/vnd.shalimar.mutation.v1+json",
+      "bytes": 277,
+      "sha256": "dfd4c96a979d2120a730025530e02de5884af085cc4aa799e80ad36f81963dc8"
+    },
+    {
+      "path": "/contacts",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27500,
+      "sha256": "93d878f2cdd1d05c03696c8fff09e8f51a6e64cbffdff2d7e0541c3cb8aa4b81"
+    }
+  ],
+  "mutations": [
+    {
+      "case": "typed-success",
+      "status": 200,
+      "cacheControl": "private, no-store",
+      "envelope": {
+        "mutation": "saveContact",
+        "assetVersion": "d318545e8645e19b679776c626188b0337d4a4e9d0120fb237428be0af12aa9a",
+        "data": {
+          "id": "00000003-0000-0000-0000-000000000001",
+          "name": "Maya Chen container check",
+          "email": "maya@company1.example",
+          "phone": "+1 202-555-0101",
+          "role": "Head of Product",
+          "companyId": "00000002-0000-0000-0000-000000000001",
+          "status": "Customer",
+          "ownerId": "00000001-0000-0000-0000-000000000001",
+          "lastContact": "2026-06-17",
+          "notes": "Prefers a short written agenda before meetings. Exploring a second product team rollout.",
+          "tags": [
+            "Champion",
+            "Expansion"
+          ]
+        },
+        "protocol": 1,
+        "kind": "success"
+      }
+    },
+    {
+      "case": "invalid-enum",
+      "status": 422,
+      "cacheControl": "private, no-store",
+      "envelope": {
+        "mutation": "saveContact",
+        "assetVersion": "d318545e8645e19b679776c626188b0337d4a4e9d0120fb237428be0af12aa9a",
+        "errors": [
+          {
+            "path": "/status",
+            "code": "type",
+            "message": "Value does not match the declared input type."
+          }
+        ],
+        "protocol": 1,
+        "kind": "validation"
+      }
+    },
+    {
+      "case": "missing-csrf",
+      "status": 400,
+      "cacheControl": "private, no-store",
+      "envelope": {
+        "mutation": "saveContact",
+        "assetVersion": "d318545e8645e19b679776c626188b0337d4a4e9d0120fb237428be0af12aa9a",
+        "code": "invalid_csrf",
+        "protocol": 1,
+        "kind": "invalid"
+      }
+    }
+  ],
+  "serverSeedUnchanged": true
+}
