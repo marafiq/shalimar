@@ -24,6 +24,12 @@ public class ExtractTypeScript : MSBuildTask
     [Required]
     public string IntermediateDirectory { get; set; } = "";
 
+    public string GeneratorDirectory { get; set; } = "";
+    public string CompletionFile { get; set; } = "";
+    public string Fingerprint { get; set; } = "";
+    public bool CompilationSucceeded { get; set; }
+    public string IntermediateAssemblyPath { get; set; } = "";
+
     public override bool Execute()
     {
         try
@@ -35,10 +41,17 @@ public class ExtractTypeScript : MSBuildTask
                 Log.LogMessage(MessageImportance.Normal, "Shalimar: Created directory {0}", OutputDirectory);
             }
 
+            if (string.IsNullOrEmpty(Fingerprint) || string.IsNullOrEmpty(CompletionFile) ||
+                (!CompilationSucceeded && (!File.Exists(CompletionFile) || File.ReadAllText(CompletionFile) != Fingerprint)))
+            {
+                Log.LogError("Shalimar: No successful compilation matches the current contract inputs. Build the project before extracting contracts.");
+                return false;
+            }
+
             // Read only this generator's output. Broad recursive fallback scans can
             // accidentally publish artifacts from another target framework or build.
-            var generatorOutputDir = Path.Combine(IntermediateDirectory, "generated",
-                "Shalimar.SourceGenerator", "Shalimar.SourceGenerator.ShalimarGenerator");
+            var generatorOutputDir = string.IsNullOrEmpty(GeneratorDirectory) ? Path.Combine(IntermediateDirectory, "generated",
+                "Shalimar.SourceGenerator", "Shalimar.SourceGenerator.ShalimarGenerator") : GeneratorDirectory;
             if (!Directory.Exists(generatorOutputDir))
             {
                 Log.LogError("Shalimar: Contract generator output is missing at {0}. Enable EmitCompilerGeneratedFiles and compile before extraction.", generatorOutputDir);
@@ -81,6 +94,17 @@ public class ExtractTypeScript : MSBuildTask
                 var targetPath = Path.Combine(OutputDirectory, artifact.Key);
                 if (!File.Exists(targetPath) || File.ReadAllText(targetPath) != artifact.Value)
                     File.WriteAllText(targetPath, artifact.Value);
+            }
+            if (!File.Exists(CompletionFile) || File.ReadAllText(CompletionFile) != Fingerprint)
+                File.WriteAllText(CompletionFile, Fingerprint);
+            // A timestamp-only input change can run CoreCompile without changing the
+            // content fingerprint. Advance its custom output to that completed compile
+            // so MSBuild can skip the next build, while preserving unchanged TS files.
+            if (CompilationSucceeded && File.Exists(IntermediateAssemblyPath))
+            {
+                var assemblyTime = File.GetLastWriteTimeUtc(IntermediateAssemblyPath);
+                if (assemblyTime > File.GetLastWriteTimeUtc(CompletionFile))
+                    File.SetLastWriteTimeUtc(CompletionFile, assemblyTime);
             }
             Log.LogMessage(MessageImportance.Normal, "Shalimar: Published {0} validated contract artifacts", artifacts.Count);
 

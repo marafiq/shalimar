@@ -52,16 +52,18 @@ public sealed class ShalimarGenerator : IIncrementalGenerator
         var contracts = candidates.Where(c => c.Contract != null).Select(c => c.Contract!)
             .OrderBy(c => c.Path, StringComparer.Ordinal)
             .ThenBy(c => c.PropsType.ToDisplayString(), StringComparer.Ordinal).ToList();
-        var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var checkedRoutes = new List<ComponentContract>();
         var names = new HashSet<string>(StringComparer.Ordinal);
         var types = new TypeContractCompiler(compilation, Report);
         var propsMap = new StringBuilder("export interface ComponentProps {\n");
         foreach (var contract in contracts)
         {
             context.CancellationToken.ThrowIfCancellationRequested();
-            if (!paths.Add(RouteShape(contract)))
-                Report(Diagnostic.Create(Conflict, contract.Location,
-                    $"Multiple component endpoints map to client route '{contract.ClientPath}'. Use a unique client route."));
+            foreach (var previous in checkedRoutes)
+                if (RouteCompatibility.Overlaps(previous, contract) && !RouteCompatibility.HasVerifiedPrecedence(previous, contract))
+                    Report(Diagnostic.Create(Conflict, contract.Location,
+                        $"Component routes '{previous.Path}' and '{contract.Path}' have overlapping client path languages. Their server constraints and routing precedence cannot be faithfully represented. Use disjoint component routes."));
+            checkedRoutes.Add(contract);
             var helperName = char.ToLowerInvariant(contract.PropsType.Name[0]) + contract.PropsType.Name.Substring(1);
             if (contract.PropsType.Name is "Routes" or "Equals" or "ReferenceEquals" or "GetHashCode" or "GetType" or "ToString" or "MemberwiseClone" or "Finalize")
                 Report(Diagnostic.Create(Conflict, contract.Location,
@@ -104,9 +106,6 @@ public sealed class ShalimarGenerator : IIncrementalGenerator
         AddTypeScript(context, "ShalimarRouteDefs", "shalimar-route-defs.g.ts", definitions.ToString());
         AddTypeScript(context, "ShalimarRoutes", "shalimar-routes.g.ts", routes.ToString());
     }
-
-    private static string RouteShape(ComponentContract contract) => "/" + string.Join("/",
-        contract.Segments.Select(s => s.Parameter == null ? s.Literal : s.Parameter.CatchAll != 0 ? "*" : s.Parameter.Optional ? "?" : "$"));
 
     private static string Quote(string value) => TypeContractCompiler.Quote(value);
 

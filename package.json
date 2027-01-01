@@ -7,6 +7,8 @@
     "clean": "rm -rf artifacts"
   },
   "devDependencies": {
+    "@tanstack/react-router": "1.172.1",
+    "@tanstack/virtual-file-routes": "1.162.1",
     "typescript": "5.9.3"
   }
 }

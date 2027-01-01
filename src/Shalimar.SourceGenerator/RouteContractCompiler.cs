@@ -288,6 +288,8 @@ internal static class RouteContractCompiler
                 sb.AppendLine("      if (value.split('/').some(v => v === '.' || v === '..')) throw new TypeError('Dot segments are not valid route parameter values.');");
                 sb.AppendLine("      if (/[\\u0000-\\u001f\\u007f-\\u009f]/.test(value)) throw new TypeError('Control characters are not valid route parameter values.');");
                 }
+            if (p.CatchAll == 2)
+                sb.AppendLine("      if (value.startsWith('/')) throw new TypeError('Catch-all values must not start with a slash.');");
             sb.Append("      segments.push(");
             if (p.CatchAll == 2) sb.Append("String(value).split('/').map(v => encodeURIComponent(v).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase())).join('/')");
             else sb.Append("encodeURIComponent(String(value)).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase())");
@@ -350,6 +352,8 @@ internal static class RouteContractCompiler
                 var floatingValue = value + (p.Optional ? ".Value" : "");
                 sb.Append("    if (").Append(p.Kind).Append(".IsNaN(").Append(floatingValue).Append(") || ").Append(p.Kind).Append(".IsInfinity(").Append(floatingValue).Append(")) throw new global::System.ArgumentException(\"Route parameter must be finite.\", ").Append(Quote(p.Name)).AppendLine(");");
             }
+            if (p.CatchAll == 2)
+                sb.Append("    if (").Append(value).Append("!.StartsWith(\"/\", global::System.StringComparison.Ordinal)) throw new global::System.ArgumentException(\"Catch-all values must not start with a slash.\", ").Append(Quote(p.Name)).AppendLine(");");
             var converted = "global::System.Convert.ToString(" + value + ", global::System.Globalization.CultureInfo.InvariantCulture)!";
             if (p.Kind == "bool") converted += ".ToLowerInvariant()";
             if (p.CatchAll == 2)

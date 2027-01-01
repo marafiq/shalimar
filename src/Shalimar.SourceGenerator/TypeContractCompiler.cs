@@ -97,6 +97,10 @@ internal sealed class TypeContractCompiler
         if (named.TypeKind == TypeKind.Enum) return Enum(named, converter != null, location);
         if (Attribute(type, "JsonNumberHandlingAttribute") != null)
             return Fail(type, location, "type-level JsonNumberHandling changes nested wire values; apply supported handling to individual numeric properties");
+        var derived = named.GetAttributes().Where(a => a.AttributeClass?.ToDisplayString() == JsonNamespace + "JsonDerivedTypeAttribute").ToArray();
+        if (derived.Length != 0) return Polymorphic(named, derived, location);
+        if (Attribute(named, "JsonPolymorphicAttribute") != null)
+            return Fail(named, location, "JsonPolymorphic must declare at least one tagged derived type");
         if (named.OriginalDefinition.ToDisplayString() is "System.Memory<T>" or "System.ReadOnlyMemory<T>")
             return named.TypeArguments[0].SpecialType == SpecialType.System_Byte ? "string" : "Array<" + Resolve(named.TypeArguments[0], location) + ">";
         var dictionary = FindGeneric(named, "System.Collections.Generic.IDictionary<TKey, TValue>") ?? FindGeneric(named, "System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>");
@@ -115,38 +119,71 @@ internal sealed class TypeContractCompiler
         var name = Name(named);
         if (!RegisterName(named, name, location)) return "never";
         _names.Add(named, name); // Register before traversing to support recursive graphs.
-        var body = ObjectBody(named, location);
-        var derived = named.GetAttributes().Where(a => a.AttributeClass?.ToDisplayString() == JsonNamespace + "JsonDerivedTypeAttribute").ToArray();
-        if (derived.Length == 0)
-            _declarations[name] = "export interface " + name + " " + body;
-        else
-        {
-            var polymorphic = Attribute(named, "JsonPolymorphicAttribute");
-            var discriminator = polymorphic?.NamedArguments.FirstOrDefault(a => a.Key == "TypeDiscriminatorPropertyName").Value.Value as string ?? "$type";
-            if (polymorphic?.NamedArguments.FirstOrDefault(a => a.Key == "UnknownDerivedTypeHandling").Value.Value is int fallback && fallback != 0)
-                Fail(named, location, "polymorphic fallback serialization requires a separately declared wire contract");
-            if (HasWireProperty(named, discriminator)) Fail(named, location, "polymorphic discriminator collides with a serialized property");
-            var variants = new List<string>();
-            if (!named.IsAbstract && named.TypeKind != TypeKind.Interface) variants.Add(body + " & { " + Quote(discriminator) + "?: never }");
-            var tags = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var attribute in derived)
-            {
-                if (attribute.ConstructorArguments.Length != 2 || attribute.ConstructorArguments[0].Value is not INamedTypeSymbol subtype || attribute.ConstructorArguments[1].Value is not object tag)
-                { Fail(named, location, "every polymorphic derived type must declare a string or integer discriminator"); continue; }
-                if (SymbolEqualityComparer.Default.Equals(subtype, named) ||
-                    !Hierarchy(subtype).Concat(subtype.AllInterfaces).Any(t => SymbolEqualityComparer.Default.Equals(t, named)))
-                { Fail(named, location, "polymorphic derived types must be distinct subtypes of the declared contract"); continue; }
-                var literal = tag is string text ? Quote(text) : Convert.ToString(tag, CultureInfo.InvariantCulture)!;
-                if (!tags.Add(literal)) Fail(named, location, "polymorphic discriminator values must be unique");
-                if (HasWireProperty(subtype, discriminator)) Fail(named, location, "polymorphic discriminator collides with a serialized property");
-                // A derived type's own polymorphism configuration applies when it is the
-                // declared contract, not when selected by this base's discriminator.
-                ResolveNonNullable(subtype, location);
-                variants.Add("(" + ObjectBody(subtype, location) + " & { " + Quote(discriminator) + ": " + literal + " })");
-            }
-            _declarations[name] = "export type " + name + " = " + string.Join(" | ", variants) + ";";
-        }
+        _declarations[name] = "export interface " + name + " " + ObjectBody(named, location);
         return name;
+    }
+
+    private string Polymorphic(INamedTypeSymbol named, AttributeData[] derived, Location location)
+    {
+        if (_names.TryGetValue(named, out var known)) return known;
+        var name = Name(named);
+        if (!RegisterName(named, name, location)) return "never";
+        _names.Add(named, name);
+        var polymorphic = Attribute(named, "JsonPolymorphicAttribute");
+        var discriminator = polymorphic?.NamedArguments.FirstOrDefault(a => a.Key == "TypeDiscriminatorPropertyName").Value.Value as string ?? "$type";
+        if (polymorphic?.NamedArguments.FirstOrDefault(a => a.Key == "UnknownDerivedTypeHandling").Value.Value is int fallback && fallback != 0)
+            Fail(named, location, "polymorphic fallback serialization requires a separately declared wire contract");
+        if (discriminator is "$id" or "$ref" or "$values")
+            Fail(named, location, "the discriminator conflicts with reserved JSON metadata");
+        var variants = new List<string>();
+        if (!named.IsAbstract && named.TypeKind != TypeKind.Interface)
+            variants.Add(PolymorphicShape(named, discriminator, null, location));
+        var tags = new HashSet<string>(StringComparer.Ordinal);
+        var subtypes = new HashSet<ITypeSymbol>(SymbolEqualityComparer.Default);
+        foreach (var attribute in derived)
+        {
+            if (attribute.ConstructorArguments.Length != 2 || attribute.ConstructorArguments[0].Value is not INamedTypeSymbol subtype || attribute.ConstructorArguments[1].Value is not object tag)
+            { Fail(named, location, "every polymorphic derived type must declare a string or integer discriminator"); continue; }
+            if (SymbolEqualityComparer.Default.Equals(subtype, named) ||
+                !Hierarchy(subtype).Concat(subtype.AllInterfaces).Any(t => SymbolEqualityComparer.Default.Equals(t, named)))
+            { Fail(named, location, "polymorphic derived types must be distinct subtypes of the declared contract"); continue; }
+            if (subtype.IsAbstract || subtype.TypeKind == TypeKind.Interface || subtype.IsUnboundGenericType)
+            { Fail(named, location, "tagged derived types must be concrete closed types under the default unknown-derived-type policy"); continue; }
+            if (!subtypes.Add(subtype)) Fail(named, location, "polymorphic derived types must be unique");
+            if (Attribute(subtype, "JsonConverterAttribute") != null)
+            { Fail(subtype, location, "polymorphic derived types cannot use custom JSON converters"); continue; }
+            if (Attribute(subtype, "JsonNumberHandlingAttribute") != null)
+            { Fail(subtype, location, "type-level JsonNumberHandling needs an explicit wire contract"); continue; }
+            var literal = tag is string text ? Quote(text) : Convert.ToString(tag, CultureInfo.InvariantCulture)!;
+            if (!tags.Add(literal)) Fail(named, location, "polymorphic discriminator values must be unique");
+            variants.Add(PolymorphicShape(subtype, discriminator, literal, location));
+        }
+        _declarations[name] = "export type " + name + " = " + string.Join(" | ", variants) + ";";
+        return name;
+    }
+
+    private string PolymorphicShape(INamedTypeSymbol type, string discriminator, string? tag, Location location)
+    {
+        var dictionary = FindGeneric(type, "System.Collections.Generic.IDictionary<TKey, TValue>") ?? FindGeneric(type, "System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>");
+        if (dictionary != null)
+        {
+            if (!DictionaryKeySupported(dictionary.TypeArguments[0])) return Fail(type, location, "dictionary keys need a built-in JSON property-name converter");
+            var value = Resolve(dictionary.TypeArguments[1], location);
+            if (tag == null) return "Record<string, " + value + ">";
+            // JSON metadata shares the dictionary's key space. TypeScript cannot exclude
+            // one literal key from string; indexed access must include the tag's type.
+            return "{ " + Quote(discriminator) + ": " + tag + " | " + value + "; [key: string]: " + value + " | " + tag + " }";
+        }
+        var enumerable = FindGeneric(type, "System.Collections.Generic.IEnumerable<T>");
+        if (enumerable != null)
+        {
+            var values = "Array<" + Resolve(enumerable.TypeArguments[0], location) + ">";
+            return tag == null ? values : "{ " + Quote(discriminator) + ": " + tag + "; \"$values\": " + values + " }";
+        }
+        if (type.AllInterfaces.Any(i => i.ToDisplayString() == "System.Collections.IEnumerable"))
+            return Fail(type, location, "non-generic polymorphic collections need a statically known element contract");
+        if (HasWireProperty(type, discriminator)) Fail(type, location, "polymorphic discriminator collides with a serialized property");
+        return "(" + ObjectBody(type, location) + " & { " + Quote(discriminator) + (tag == null ? "?: never" : ": " + tag) + " })";
     }
 
     private string ObjectBody(INamedTypeSymbol type, Location location)
@@ -201,7 +238,7 @@ internal sealed class TypeContractCompiler
             if (converter != null)
             {
                 if (IsStringEnumConverter(converter, actualType) && actualType is INamedTypeSymbol enumType)
-                    tsType = StringEnumValues(enumType) + (SymbolEqualityComparer.Default.Equals(actualType, memberType) ? "" : " | null");
+                    tsType = StringEnumValues(enumType, member.Locations.FirstOrDefault() ?? location) + (SymbolEqualityComparer.Default.Equals(actualType, memberType) ? "" : " | null");
                 else tsType = Fail(memberType, member.Locations.FirstOrDefault() ?? location, "custom property converters require an explicit wire contract");
             }
             else tsType = Resolve(memberType, member.Locations.FirstOrDefault() ?? location);
@@ -233,7 +270,7 @@ internal sealed class TypeContractCompiler
         if (!RegisterName(type, name, location)) return "never";
         _names.Add(type, name);
         // Numeric enums accept unnamed values; string converters allow integer fallback by default.
-        _declarations[name] = "export type " + name + " = " + (strings ? StringEnumValues(type) : "number") + ";";
+        _declarations[name] = "export type " + name + " = " + (strings ? StringEnumValues(type, location) : "number") + ";";
         return name;
     }
 
@@ -249,8 +286,15 @@ internal sealed class TypeContractCompiler
         return true;
     }
 
-    private static string StringEnumValues(INamedTypeSymbol type)
+    private string StringEnumValues(INamedTypeSymbol type, Location location)
     {
+        foreach (var field in type.GetMembers().OfType<IFieldSymbol>().Where(f => f.HasConstantValue))
+        {
+            var attribute = Attribute(field, "JsonStringEnumMemberNameAttribute");
+            if (attribute != null && (attribute.ConstructorArguments.FirstOrDefault().Value is not string text ||
+                string.IsNullOrWhiteSpace(text) || text.Trim() != text))
+                Fail(type, field.Locations.FirstOrDefault() ?? location, "string enum member names must be nonempty and have no leading or trailing whitespace");
+        }
         if (type.GetAttributes().Any(a => a.AttributeClass?.ToDisplayString() == "System.FlagsAttribute"))
             return "string | number"; // Flags serialize arbitrary comma-separated combinations.
         var names = type.GetMembers().OfType<IFieldSymbol>().Where(f => f.HasConstantValue)
@@ -259,12 +303,13 @@ internal sealed class TypeContractCompiler
         return string.Join(" | ", names.Concat(new[] { "number" }));
     }
 
-    private static bool IsStringEnumConverter(AttributeData attribute, ITypeSymbol type) => type.TypeKind == TypeKind.Enum &&
+    private static bool IsStringEnumConverter(AttributeData attribute, ITypeSymbol type) => attribute.AttributeClass?.ToDisplayString() == JsonNamespace + "JsonConverterAttribute" && type.TypeKind == TypeKind.Enum &&
         attribute.ConstructorArguments.FirstOrDefault().Value is INamedTypeSymbol converter &&
         converter.ContainingNamespace.ToDisplayString() == "System.Text.Json.Serialization" && converter.Name == "JsonStringEnumConverter" &&
         !converter.IsUnboundGenericType && (converter.Arity == 0 || converter.Arity == 1 &&
             SymbolEqualityComparer.Default.Equals(converter.TypeArguments[0], type));
-    private static AttributeData? Attribute(ISymbol symbol, string name) => symbol.GetAttributes().FirstOrDefault(a => a.AttributeClass?.ToDisplayString() == JsonNamespace + name);
+    private static AttributeData? Attribute(ISymbol symbol, string name) => symbol.GetAttributes().FirstOrDefault(a =>
+        a.AttributeClass != null && Hierarchy(a.AttributeClass).Any(t => t.ToDisplayString() == JsonNamespace + name));
     private static INamedTypeSymbol? FindGeneric(INamedTypeSymbol type, string definition) => new[] { type }.Concat(type.AllInterfaces).FirstOrDefault(i => i.OriginalDefinition.ToDisplayString() == definition);
     private static IEnumerable<INamedTypeSymbol> Hierarchy(INamedTypeSymbol type)
     { for (var current = type; current != null && current.SpecialType != SpecialType.System_Object; current = current.BaseType) yield return current; }

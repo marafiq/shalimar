@@ -13,7 +13,8 @@ The build fails rather than substituting `/`, inventing a type name, or emitting
 3. Construct component contracts and check client-route/name conflicts.
 4. Walk the complete reachable props graph using Roslyn symbols and JSON metadata.
 5. Emit deterministic artifacts only when every contract is valid.
-6. Extract the complete artifact set from this generator's output directory.
+6. Bind extraction to a successful compilation fingerprint, then publish the complete
+   artifact set from this generator's output directory.
 
 Generated declarations use collision-safe, encoded fully qualified CLR identities.
 Constructed generics receive distinct declarations. Recursive references reuse the
@@ -46,6 +47,13 @@ GUID/date/time/URI/version strings, base64 byte buffers, enums, JSON values, and
 explicitly tagged polymorphic hierarchies. JSON names, ignores, supported number
 handling, and supported enum converters affect the emitted wire shape.
 
+Tagged enumerable hierarchies include the serializer's discriminator/`$values`
+envelope, while untagged concrete base values remain arrays. Tagged dictionaries
+include discriminator values in their index signature. Dictionary data can itself use
+the discriminator key: after JSON parsing that property's type is the dictionary
+value type or tag, rather than an unconditional literal discriminator. This models
+actual JSON behavior without claiming a stronger narrowing guarantee.
+
 Numeric enums include unnamed numeric values. String enum converters include
 integer fallback; flags may serialize combinations and therefore require a broader
 string type. Dictionaries have string JSON keys regardless of CLR key type.
@@ -55,7 +63,7 @@ cannot preserve every CLR value. Use a string-valued wire DTO or supported
 `JsonNumberHandling.WriteAsString` for exact identifiers and monetary values.
 Generated TypeScript does not silently promise lossless numeric transport.
 
-Arbitrary converters, unknown `object`/`dynamic` shapes, open generics, multidimensional
+Arbitrary converters (including custom subclasses of `JsonConverterAttribute`), unknown `object`/`dynamic` shapes, open generics, multidimensional
 arrays, non-generic collections, and unsupported serialization metadata fail with
 `SHALIMAR103`. A custom converter must eventually supply an explicit verified wire
 contract; inspecting arbitrary converter code is not a sound substitute.
@@ -82,13 +90,39 @@ strings so URL construction does not first round through JavaScript numbers.
 
 Runtime route expressions, unresolved builder indirection, complex segments, and
 unverified constraints fail with `SHALIMAR101`. Conflicting client-route shapes or
-component helper names fail with `SHALIMAR102`. Constraint-overloaded routes that
-collapse to the same client route are rejected. This supported grammar is deliberate;
-additional ASP.NET routing constructs need behavioral parity tests before admission.
+component helper names fail with `SHALIMAR102`. The compiler checks intersection of
+client path patterns with optional/default and catch-all segments included. Constraints
+cannot narrow client matching because TanStack does not evaluate ASP.NET constraints.
+
+Overlapping routes are accepted only for tested precedence categories: equal segment
+counts, identical unconstrained prefixes, and a final literal versus parameter/catch-all,
+or a required parameter versus catch-all. For example, `/users/new` alongside
+`/users/{id}` and `/users/{id}` alongside `/users/{**rest}` are supported. Other
+intersections, including constrained alternatives and optional-versus-required pairs,
+fail explicitly. Disjoint patterns remain supported. Additional precedence categories
+need actual ASP.NET and TanStack matching tests before admission.
+
+Double-star helper arguments must not begin with `/`. Both C# and TypeScript reject
+such inputs so a local root catch-all cannot become a protocol-relative external URL.
+The route parity tests use pinned TanStack React Router 1.172.1 and virtual-file-routes
+1.162.1, also selected by the template.
 
 Arbitrary endpoint conventions that mutate the route or response after registration
 cannot be inferred by this compiler. Likewise, generated client navigation metadata
 does not implement a data-fetch/navigation protocol by itself.
+
+## Build freshness
+
+Contract extraction requires `EmitCompilerGeneratedFiles=true`. A fingerprint covers
+compiler source, references, analyzers, configuration files, project inputs and relevant
+compiler settings. Changed inputs or missing generated outputs invalidate the completion
+marker and force compilation; failed compilation cannot establish a new marker.
+Standalone extraction requires a marker matching the current inputs. An unchanged build
+can reuse valid artifacts without rewriting their timestamps.
+
+Process-level MSBuild regressions cover disabled emission and recovery, invalid builds
+followed by explicit extraction, missing output repair, no-op builds and rebuilds. This
+is a build freshness guarantee, not a transaction across arbitrary filesystem failures.
 
 ## Verification
 

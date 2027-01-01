@@ -1,10 +1,42 @@
 <Project>
-  <UsingTask TaskName="ExtractTypeScript" AssemblyFile="$(MSBuildThisFileDirectory)..\tasks\Shalimar.MSBuildTasks.dll" />
-
-  <!-- Run after CoreCompile when source generator has produced output -->
-  <Target Name="ShalimarExtractTypeScript" AfterTargets="CoreCompile">
-    <ExtractTypeScript
-      OutputDirectory="$(ProjectDir)Generated"
-      IntermediateDirectory="$(IntermediateOutputPath)" />
+  <PropertyGroup>
+    <_ShalimarCompilationPrepared>false</_ShalimarCompilationPrepared>
+    <ShalimarTasksAssembly Condition="'$(ShalimarTasksAssembly)' == ''">$(MSBuildThisFileDirectory)..\tasks\Shalimar.MSBuildTasks.dll</ShalimarTasksAssembly>
+  </PropertyGroup>
+  <UsingTask TaskName="ExtractTypeScript" AssemblyFile="$(ShalimarTasksAssembly)" />
+  <UsingTask TaskName="ContractBuildFingerprint" AssemblyFile="$(ShalimarTasksAssembly)" />
+  <Target Name="ShalimarIdentifyContractBuild" DependsOnTargets="ResolveReferences;GenerateGlobalUsings;GenerateMSBuildEditorConfigFile;GenerateTargetFrameworkMonikerAttribute;CoreGenerateAssemblyInfo">
+    <Error Condition="'$(EmitCompilerGeneratedFiles)' != 'true'" Text="Shalimar requires EmitCompilerGeneratedFiles=true. Contract extraction cannot use previous compiler output." />
+    <PropertyGroup>
+      <_ShalimarCompletionFile>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'shalimar-contracts.complete'))</_ShalimarCompletionFile>
+      <_ShalimarGeneratorDirectory>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(CompilerGeneratedFilesOutputPath)', 'Shalimar.SourceGenerator', 'Shalimar.SourceGenerator.ShalimarGenerator'))</_ShalimarGeneratorDirectory>
+    </PropertyGroup>
+    <!-- The SDK adds this derived cache only while BuildingProject=true. Its
+         underlying sources, references, resources and settings are hashed directly,
+         so including the cache would make standalone extraction disagree with Build. -->
+    <ItemGroup>
+      <_ShalimarCustomCompileInputs Include="@(CustomAdditionalCompileInputs)"
+        Exclude="$(IntermediateOutputPath)$(MSBuildProjectFile).CoreCompileInputs.cache;$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', '$(MSBuildProjectFile).CoreCompileInputs.cache'))" />
+    </ItemGroup>
+    <ContractBuildFingerprint Inputs="@(Compile);@(ReferencePath);@(Analyzer);@(AdditionalFiles);@(_ShalimarCustomCompileInputs);@(EmbeddedResource);@(EditorConfigFiles);@(AnalyzerConfigFiles);$(GeneratedMSBuildEditorConfigFile);$(MSBuildAllProjects);$(MSBuildProjectFullPath)"
+      Settings="$(Configuration)|$(TargetFramework)|$(DefineConstants)|$(LangVersion)|$(Nullable)|$(AllowUnsafeBlocks)|$(Optimize)|$(CompilerGeneratedFilesOutputPath)|$(TreatWarningsAsErrors)|$(WarningsAsErrors)|$(NoWarn)|$(RunAnalyzers)|$(RunAnalyzersDuringBuild)|$(Deterministic)|$(PathMap)"
+      CompletionFile="$(_ShalimarCompletionFile)">
+      <Output TaskParameter="Fingerprint" PropertyName="_ShalimarFingerprint" />
+      <Output TaskParameter="RequiresCompilation" PropertyName="_ShalimarRequiresCompilation" />
+    </ContractBuildFingerprint>
+  </Target>
+  <Target Name="ShalimarPrepareContractBuild" BeforeTargets="CoreCompile" DependsOnTargets="ShalimarIdentifyContractBuild">
+    <PropertyGroup Condition="!Exists('$(_ShalimarGeneratorDirectory)/ShalimarTypes.g.cs') Or !Exists('$(_ShalimarGeneratorDirectory)/ShalimarPaths.g.cs') Or !Exists('$(_ShalimarGeneratorDirectory)/ShalimarRoutes.g.cs') Or !Exists('$(_ShalimarGeneratorDirectory)/ShalimarRouteDefs.g.cs')"><_ShalimarRequiresCompilation>true</_ShalimarRequiresCompilation></PropertyGroup>
+    <PropertyGroup Condition="!Exists('$(IntermediateOutputPath)$(TargetName).dll')"><_ShalimarRequiresCompilation>true</_ShalimarRequiresCompilation></PropertyGroup>
+    <ItemGroup><FileWrites Include="$(_ShalimarCompletionFile)" /><CustomAdditionalCompileOutputs Include="$(_ShalimarCompletionFile)" /></ItemGroup>
+    <Delete Files="$(_ShalimarCompletionFile);@(IntermediateAssembly)" Condition="'$(_ShalimarRequiresCompilation)' == 'true'" />
+    <RemoveDir Directories="$(_ShalimarGeneratorDirectory)" Condition="'$(_ShalimarRequiresCompilation)' == 'true'" />
+    <PropertyGroup><_ShalimarCompilationPrepared>true</_ShalimarCompilationPrepared></PropertyGroup>
+  </Target>
+  <Target Name="ShalimarExtractTypeScript" AfterTargets="CoreCompile" DependsOnTargets="ShalimarIdentifyContractBuild">
+    <ExtractTypeScript OutputDirectory="$(ProjectDir)Generated" IntermediateDirectory="$(IntermediateOutputPath)"
+      GeneratorDirectory="$(_ShalimarGeneratorDirectory)" CompletionFile="$(_ShalimarCompletionFile)"
+      Fingerprint="$(_ShalimarFingerprint)" CompilationSucceeded="$(_ShalimarCompilationPrepared)"
+      IntermediateAssemblyPath="@(IntermediateAssembly->'%(FullPath)')" />
   </Target>
 </Project>

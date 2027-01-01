@@ -56,7 +56,7 @@ public sealed class ExtractionPublicationTests : IDisposable
         foreach (var name in Names) File.WriteAllText(Path.Combine(GeneratorDirectory, name + ".cs"), Block(name, content));
     }
     private static string Block(string name, string content) => $"/*\nSHALIMAR_TS: {name}\n{content}\nEND_SHALIMAR_TS\n*/";
-    private ExtractTypeScript Task() => new() { IntermediateDirectory = Path.Combine(root, "obj"), OutputDirectory = Path.Combine(root, "out"), BuildEngine = new Engine() };
+    private ExtractTypeScript Task() => new() { IntermediateDirectory = Path.Combine(root, "obj"), OutputDirectory = Path.Combine(root, "out"), BuildEngine = new Engine(), Fingerprint = "fixture", CompletionFile = Path.Combine(root, "complete"), CompilationSucceeded = true };
     public void Dispose() { if (Directory.Exists(root)) Directory.Delete(root, true); }
     private sealed class Engine : IBuildEngine
     {
